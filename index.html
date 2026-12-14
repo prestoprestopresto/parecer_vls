@@ -331,6 +331,29 @@ textarea{ text-align:justify; overflow-wrap:normal; word-break:normal; hyphens:n
 .main-menu-list .btn:disabled{opacity:.6;cursor:progress}
 .main-menu-separator{height:1px;background:#d7e1e9;margin:5px 3px}
 @media(max-width:540px){.toolbar{gap:11px;padding:10px 12px}.brand{font-size:14px}.main-menu-trigger{font-size:13px;padding:8px 11px}}
+
+/* 1.86 — Configurações do salvamento automático, independente da área de edição. */
+.autosave-overlay{position:fixed;inset:0;z-index:5200;background:#0b253bb8;display:grid;place-items:center;padding:16px}
+.autosave-overlay[hidden]{display:none!important}
+.autosave-dialog{width:min(580px,100%);max-height:min(92vh,850px);overflow:auto;border-radius:12px;background:#fff;color:#1c2935;
+ border:1px solid #b4cbd9;box-shadow:0 22px 70px #0006;padding:22px;line-height:1.45}
+.autosave-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.autosave-head h2{font-size:21px;margin:0;color:#003857}
+.autosave-intro{color:#526575;font-size:12px;margin:8px 0 20px}
+.autosave-close{background:#eaf3f8;border:1px solid #c2d4e1;border-radius:7px;color:#003857;padding:6px 12px}
+.autosave-row{margin:0 0 16px}
+.autosave-row label:not(.autosave-check){display:block;font-weight:700;color:#003857;margin-bottom:7px}
+.autosave-check{display:flex!important;gap:10px;align-items:center;cursor:pointer;font-weight:700;color:#003857;margin:0}
+.autosave-check input[type=checkbox]{width:19px!important;height:19px;min-width:19px;accent-color:#003857;margin:0;flex:0 0 auto}
+.autosave-dialog input[type=number]{max-width:145px}
+.autosave-dir-select{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.autosave-dir-label{font-size:12px;color:#365265;overflow-wrap:anywhere;max-width:100%}
+.autosave-help{font-size:12px;color:#536879;margin:6px 0 0;line-height:1.45}
+.autosave-bottom{border-top:1px solid #d7e1ea;margin-top:18px;padding-top:15px;display:flex;flex-wrap:wrap;gap:9px}
+.autosave-bottom .btn{font-size:13px}
+.autosave-notice{border:1px solid #cddde8;border-radius:7px;background:#f2f7fa;padding:10px 12px;color:#2d4b60;
+ font-size:12px;margin-top:13px;overflow-wrap:anywhere;white-space:pre-wrap}
+@media(max-width:550px){.autosave-dialog{padding:15px}.autosave-bottom .btn{flex:1 1 auto}}
 </style><style id="padrao-fonte-botoes-v183">
 /* 1.83 — tipografia uniforme para todos os controles de ação, sem modificar o restante da interface. */
 :root { --button-font-size: 13px; }
@@ -347,15 +370,32 @@ input[type="button"], input[type="submit"], input[type="reset"],
   <nav class="main-menu-list" aria-label="Ações do parecer">
    <button class="btn" id="newBtn" type="button">Novo</button>
    <button class="btn" id="openBkpBtn" type="button">Abrir</button>
-   <button class="btn" id="saveBkpBtn" type="button">Salvar</button>
+   <button class="btn" id="saveBkpBtn" type="button">Baixar BackUp</button>
    <button class="btn primary" id="pdfBtn" type="button">Gerar PDF</button>
    <div class="main-menu-separator" role="separator"></div>
    <button class="btn" id="expandAllBtn" type="button">Abrir todos os itens</button>
    <button class="btn" id="togglePreviewBtn" type="button" aria-pressed="false" aria-controls="report">Mostrar prévia</button>
+   <div class="main-menu-separator" role="separator"></div>
+   <button class="btn" id="configBtn" type="button" aria-haspopup="dialog" aria-controls="autosaveOverlay">Configurações</button>
   </nav>
  </details>
- <div class="brand">PARECER TÉCNICO <small>Versão 1.84</small></div>
+ <div class="brand">PARECER TÉCNICO <small>Versão 1.86</small></div>
 </div><input id="bkpPicker" type="file" accept=".bkp,.json,application/json" hidden>
+<div id="autosaveOverlay" class="autosave-overlay" hidden>
+ <section class="autosave-dialog" role="dialog" aria-modal="true" aria-labelledby="autosaveTitle" aria-describedby="autosaveDescription">
+  <div class="autosave-head"><h2 id="autosaveTitle">Configurações</h2><button id="autosaveCloseBtn" class="autosave-close" type="button" aria-label="Fechar configurações">✕</button></div>
+  <p class="autosave-intro" id="autosaveDescription">Defina como o formulário será salvo automaticamente, incluindo fotografias, anotações e todos os demais dados do arquivo BKP.</p>
+  <div class="autosave-row"><label class="autosave-check" for="autosaveEnabled"><input id="autosaveEnabled" type="checkbox"> Ativar salvamento automático do formulário</label></div>
+  <div class="autosave-row"><label for="autosaveMinutes">Tempo entre os salvamentos (minutos)</label><input id="autosaveMinutes" type="number" min="1" max="120" step="1" value="5"><p class="autosave-help">Intervalo de 1 a 120 minutos. O salvamento ocorre enquanto o site estiver aberto.</p></div>
+  <div class="autosave-row"><label>Pasta para as cópias automáticas</label><div class="autosave-dir-select"><button id="autosaveFolderBtn" class="btn" type="button">Selecionar / alterar pasta</button><button id="autosaveAuthorizeBtn" class="btn" type="button" hidden>Autorizar acesso à pasta</button><span class="autosave-dir-label" id="autosaveFolderLabel">Nenhuma pasta selecionada</span></div>
+   <p class="autosave-help" id="autosaveFolderHelp">Quando disponível, o navegador grava arquivos BKP com prefixo AUTO_ na pasta escolhida. Uma cópia de recuperação também é guardada localmente pelo navegador, quando permitido.</p>
+  </div>
+  <div class="autosave-bottom">
+   <button id="autosaveApplyBtn" class="btn primary" type="button">Salvar configuração</button>
+  </div>
+  <div class="autosave-notice" id="autosaveNotice" role="status" aria-live="polite">Nenhum salvamento automático efetuado nesta sessão.</div>
+ </section>
+</div>
 <div id="backupDownloadNotice" class="backup-download-notice" hidden role="status">
  <span>Backup preparado. Caso o download não tenha iniciado, clique neste link:</span>
  <a id="backupDownloadLink" href="#" download="parecer.bkp">Baixar arquivo .bkp</a>
@@ -672,7 +712,7 @@ function item4ContatoEditor(){
  return container;
 }
 let data=blank(),handle=null;
-function blank(){const d={versao:'1.84',revisao:'R0',...FIXED_HEADER,dataParecer:new Date().toLocaleDateString('en-CA'),subordinada:'00',dataScap:'',mciCliente:'',numeroQL:'',valorImovel:'',logradouro:'',numero:'',complemento:'',bairro:'',municipio:'',enderecoUf:'',cep:'',documentos:[],areas:[],areaColunas:[{id:'area_principal',titulo:'Área (m²)'}],areaTerreno:{},areaTotaisEditados:{},qtdPavimentos:0,observacoesResumo:'',dataConsultaInfra4all:'',responsaveisTecnicos:[{matricula:'',nome:''},{matricula:'',nome:''}],benfeitoriasRegistros:[],resumoRManual:false,retornoAgencia:'',justificativaRetorno:'',areasSubutilizadasStatus:'',fotos:[],subitensAnalise:[],obrasRegistros:{obrasScap:[],fluxo:[],rede:[],planejamento:[],projetos:[]},historicoEdicao:[],potencialStatus:'',acessibilidadeStatus:'',avcbStatus:'',avcbVigencia:'',locationMapDataUrl:'',locationMapKey:'',locationMapError:'',locationMapSource:'',locationMapCredit:'',locationMapZoom:16,resumo:SUMMARY_LABELS.map(rotulo=>({rotulo,valor:''}))};ensureSummaryChoices(d);return d}
+function blank(){const d={versao:'1.85',revisao:'R0',...FIXED_HEADER,dataParecer:new Date().toLocaleDateString('en-CA'),subordinada:'00',dataScap:'',mciCliente:'',numeroQL:'',valorImovel:'',logradouro:'',numero:'',complemento:'',bairro:'',municipio:'',enderecoUf:'',cep:'',documentos:[],areas:[],areaColunas:[{id:'area_principal',titulo:'Área (m²)'}],areaTerreno:{},areaTotaisEditados:{},qtdPavimentos:0,observacoesResumo:'',dataConsultaInfra4all:'',responsaveisTecnicos:[{matricula:'',nome:''},{matricula:'',nome:''}],benfeitoriasRegistros:[],resumoRManual:false,retornoAgencia:'',justificativaRetorno:'',areasSubutilizadasStatus:'',fotos:[],subitensAnalise:[],obrasRegistros:{obrasScap:[],fluxo:[],rede:[],planejamento:[],projetos:[]},historicoEdicao:[],potencialStatus:'',acessibilidadeStatus:'',avcbStatus:'',avcbVigencia:'',locationMapDataUrl:'',locationMapKey:'',locationMapError:'',locationMapSource:'',locationMapCredit:'',locationMapZoom:16,resumo:SUMMARY_LABELS.map(rotulo=>({rotulo,valor:''}))};ensureSummaryChoices(d);return d}
 function example(){let d=blank();Object.assign(d,{dataParecer:'2026-11-06',scap:'90552675426',prefixo:'0938',subordinada:'00',dependencia:'JUNQUEIRÓPOLIS',logradouro:'Praça Álvaro Oliveira Junqueira',numero:'85',complemento:'',bairro:'Centro',municipio:'Junqueirópolis',enderecoUf:'SP',cep:'17890-008',descricao:'Imóvel comercial de três pavimentos (subsolo, térreo e 1º andar).',bemTerreno:'1022124',bemEdificacao:'1022125',perfil:'C',archibus:'SP0000193_001',latitude:'-21.511303',longitude:'-51.435462',retornoAgencia:'SIM',areasSubutilizadasStatus:'SIM',contato:'ANA LUCIA PELEGRINO',cargo:'GER MODULO UA',dataContato:'2026-11-05',relato:'O prédio da Agência está sendo totalmente utilizado pela Agência. Temos no subsolo uma sala de almoxarifado, que está ocupada com alguns móveis e documentos antigos, desde a fusão das Agências no nosso município. No segundo andar temos a sala de suporte que é utilizada diariamente por alguns funcionários e temos também a sala de reuniões.',analise:'Ocupação integral.',mercado:'Liquidez do imóvel é BAIXA (segundo o laudo de avaliações finalidade alienação número 260160120).',potencial:'O laudo 260160120 não apresentou parâmetros construtivos. Não localizado material na internet para definição do potencial construtivo. Prejudicado — existência de edificações de mais de dois pavimentos na região, indicando possível potencial construtivo.',acessibilidade:'Dependência acessível.',avcb:'A dependência não possui AVCB vigente.',padrao:'Varejo 2.0',obrasScap:'90992643012 — Manutenção no telhado: surgimento de goteiras em chuvas fortes.\n90992594670 — Subestação: OS 250161710, envolvendo transformador provisório.',fluxo:'Sem registros relevantes.',rede:'Sem registros relevantes.',planejamento:'Sem registros relevantes.',projetos:'2026-002259 PPCI / AVCB RENOVAÇÃO;\n2026001687 REFORMA DE TELHADO COBERTURA.',benfeitorias:'Sinais de infiltração.',documentos:[['Laudo de Avaliação final. Alienação','260160120','13/10/2026'],['Laudo de Avaliação final. Locação','260160120','13/10/2026'],['Laudo Circunstanciado','260160313','20/10/2026'],['Certidão de inteiro teor','2.001','07/08/2025'],['Certidão Negativa','001080000','2025'],['AVCB - CLCB','-','-'],['Projetos em DWG (mapoteca)','','']].map(x=>({nome:canonicalDoc(x[0]),descricao:[x[1]&&'Registro: '+x[1],x[2]&&'Data: '+x[2]].filter(Boolean).join(' | ')})),areas:[['1º Andar','Banco do Brasil','-','-','400,00','-','408,95','391,24','-','405,00'],['Térreo','Banco do Brasil','-','-','412,90','-','408,95','444,20','-','435,00'],['Subsolo','Banco do Brasil','-','-','135,00','-','130,00','137,30','-','-'],['Construída total','','947,90','947,90','947,90','947,90','947,90','972,74','948,00','-'],['Terreno','','988,00','988,00','-','988,00','988,00','988,00','988,00','988,00']].map(x=>Object.fromEntries(['pavimento','ocupacao',...LEGACY_AREA_KEYS].map((k,i)=>[k,x[i]])))});const vals=['3','988,00 m²','972,74 m²','947,90 m²','972,74 m²','100%','0,00 m²','SIM','-','-','-','-','-','-','-','NÃO','SIM','SIM','SIM','PREJUDICADO','SIM','NÃO','BAIXA'];d.resumo.forEach((x,i)=>x.valor=vals[i]);d.documentos=d.documentos.map(normalizeDocument);setupArea(d,{areas:d.areas});d.potencialStatus='Prejudicado';d.acessibilidadeStatus='Agencia acessível';d.liquidez='BAIXA';d.laudoAlienacaoNumero='260160120';return d}
 function el(tag,attrs={},children=[]){const e=document.createElement(tag);Object.entries(attrs).forEach(([k,v])=>{if(k==='class')e.className=v;else if(k==='text')e.textContent=v;else e.setAttribute(k,v)});children.forEach(c=>e.append(c));return e}
 // Máscaras locais, sem bibliotecas externas. Evitar remonta do formulário a cada tecla.
@@ -735,7 +775,7 @@ function formattedAddress(d){const street=[d.logradouro,d.numero].filter(Boolean
 function normalizeImportedData(parsed){
  const d={...blank(),...parsed};
  // Campos institucionais são imutáveis mesmo nos arquivos de versões anteriores.
- Object.assign(d,FIXED_HEADER);d.versao='1.84';d.revisao=String(parsed.revisao??parsed.numeroRevisao??'R0');
+ Object.assign(d,FIXED_HEADER);d.versao='1.85';d.revisao=String(parsed.revisao??parsed.numeroRevisao??'R0');
  d.dataConsultaInfra4all=String(parsed.dataConsultaInfra4all||'');
  d.responsaveisTecnicos=[0,1].map(i=>{
   const r=Array.isArray(parsed.responsaveisTecnicos)?parsed.responsaveisTecnicos[i]:null;
@@ -2268,7 +2308,7 @@ galleryReport.addEventListener('click',e=>{
 function compressImage(file){return new Promise((resolve,reject)=>{const img=new Image(),url=URL.createObjectURL(file);img.onload=()=>{try{const scale=Math.min(1,1800/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale));c.getContext('2d').drawImage(img,0,0,c.width,c.height);resolve(c.toDataURL('image/jpeg',0.82))}catch(e){reject(e)}finally{URL.revokeObjectURL(url)}};img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('Formato de imagem não suportado'))};img.src=url})}
 // Arquivo BKP: JSON textual completo (inclui fotografias Base64, originais, camadas,
 // histórico, mapa e parâmetros do parecer). Somente o BKP permite recuperar a edição.
-function exportableParecerData(){const snapshot={...data,versao:'1.84'};delete snapshot.locationMapError;return snapshot}
+function exportableParecerData(){const snapshot={...data,versao:'1.85'};delete snapshot.locationMapError;return snapshot}
 function backupFileName(){return pdfFileBase().replace(/\.pdf$/i,'.bkp')}
 function backupBlob(){return new Blob([JSON.stringify(exportableParecerData(),null,2)],{type:'application/json;charset=utf-8'})}
 // No PDF, o anexo JSON preserva todo o conteúdo descritivo e as camadas vetoriais,
@@ -2317,10 +2357,236 @@ function saveBackup(){
   console.error('Erro no salvamento do BKP',error);
   status('Erro ao preparar o BKP: '+String(error?.message||error));
   alert('Não foi possível preparar o backup: '+String(error?.message||error));
- }finally{button.disabled=false;button.textContent='Salvar'}
+ }finally{button.disabled=false;button.textContent='Baixar BackUp'}
 }
 document.getElementById('backupNoticeClose').onclick=()=>{document.getElementById('backupDownloadNotice').hidden=true};
 window.addEventListener('beforeunload',()=>{if(activeBackupUrl)URL.revokeObjectURL(activeBackupUrl)});
+
+// v1.86 — Salvamento automático do mesmo BKP completo do botão "Baixar BackUp".
+// File System Access API só pode ser autorizada por uma ação do usuário; quando
+// indisponível, guardamos cópias de recuperação no IndexedDB do navegador.
+const AUTO_DB_NAME='bb-parecer-autosave', AUTO_DB_VERSION=1;
+const AUTO_PREFS_FALLBACK='bb-parecer-autosave-preferencias-v1';
+const autoState={enabled:false,minutes:5,folder:null,dbAvailable:false,timer:null,saving:false,lastRun:'',initDone:false};
+const autoUI=id=>document.getElementById(id);
+function autoNotice(message){
+ autoUI('autosaveNotice').textContent=message;
+}
+function autoOpenDatabase(){
+ return new Promise((resolve,reject)=>{
+  if(!('indexedDB' in window))return reject(Error('IndexedDB não disponível neste navegador.'));
+  let request;
+  try{request=indexedDB.open(AUTO_DB_NAME,AUTO_DB_VERSION)}catch(error){return reject(error)}
+  request.onupgradeneeded=()=>{
+   const db=request.result;
+   if(!db.objectStoreNames.contains('settings'))db.createObjectStore('settings',{keyPath:'key'});
+   if(!db.objectStoreNames.contains('snapshots'))db.createObjectStore('snapshots',{keyPath:'key'});
+  };
+  request.onsuccess=()=>resolve(request.result);
+  request.onerror=()=>reject(request.error||Error('Erro ao abrir armazenamento local.'));
+  request.onblocked=()=>reject(Error('Armazenamento local bloqueado por outra guia.'));
+ });
+}
+async function autoDatabaseRequest(storeName,method,...args){
+ const db=await autoOpenDatabase();
+ return new Promise((resolve,reject)=>{
+  let transaction,request,doneValue;
+  try{
+   transaction=db.transaction(storeName,method==='get'||method==='getAll'?'readonly':'readwrite');
+   request=transaction.objectStore(storeName)[method](...args);
+  }catch(error){db.close();reject(error);return}
+  request.onsuccess=()=>{doneValue=request.result};
+  transaction.oncomplete=()=>{db.close();resolve(doneValue)};
+  transaction.onerror=()=>{const error=transaction.error||Error('Falha no armazenamento local.');db.close();reject(error)};
+  transaction.onabort=()=>{const error=transaction.error||Error('Gravação local cancelada.');db.close();reject(error)};
+ });
+}
+function autoReadFallbackPreferences(){
+ try{return JSON.parse(localStorage.getItem(AUTO_PREFS_FALLBACK)||'null')}catch{return null}
+}
+function autoWriteFallbackPreferences(){
+ try{localStorage.setItem(AUTO_PREFS_FALLBACK,JSON.stringify({enabled:autoState.enabled,minutes:autoState.minutes}))}catch{}
+}
+function autoRenderSettings(){
+ autoUI('autosaveEnabled').checked=autoState.enabled;
+ autoUI('autosaveMinutes').value=autoState.minutes;
+ autoUI('autosaveFolderLabel').textContent=autoState.folder?'Pasta: '+autoState.folder.name:'Nenhuma pasta selecionada';
+ const supportsPicker=typeof window.showDirectoryPicker==='function';
+ autoUI('autosaveFolderBtn').disabled=!supportsPicker;
+ autoUI('autosaveFolderBtn').textContent='Selecionar / alterar pasta';
+ autoUI('autosaveAuthorizeBtn').hidden=!autoState.folder||!supportsPicker;
+ autoUI('autosaveFolderHelp').textContent=supportsPicker
+  ? 'Os backups AUTO_*.bkp serão gravados na pasta escolhida, se a permissão estiver ativa. Ao reabrir o site, pode ser necessário autorizar a pasta novamente. Também tentamos manter uma cópia no navegador.'
+  : 'Este navegador não permite escolher uma pasta para gravação direta. O salvamento automático usará o armazenamento interno do navegador (quando disponível). Para obter um arquivo BKP da edição atual, use Menu → Baixar BackUp; para escolher pasta automática, abra o site no Chrome ou Edge.';
+}
+async function autoReadLatest(){
+ const records=await autoDatabaseRequest('snapshots','getAll');
+ return records.sort((a,b)=>String(b.savedAt).localeCompare(String(a.savedAt)))[0]||null;
+}
+function autoDocumentKey(){
+ return [data.prefixo,data.subordinada,data.scap,data.dependencia].map(v=>String(v||'').trim().toUpperCase()).join('|')||'RASCUNHO';
+}
+function autoFilename(){return 'AUTO_'+backupFileName().replace(/[^a-zA-Z0-9À-ž_.()\-]/g,'_')}
+async function autoKeepSnapshots(){
+ // Até dez pareceres distintos, um backup completo mais recente de cada um.
+ try{
+  const all=await autoDatabaseRequest('snapshots','getAll');
+  const sorted=all.sort((a,b)=>String(b.savedAt).localeCompare(String(a.savedAt)));
+  for(const item of sorted.slice(10))await autoDatabaseRequest('snapshots','delete',item.key);
+ }catch(error){console.warn('Não foi possível limpar cópias antigas',error)}
+}
+async function autoFolderPermission(){
+ const folder=autoState.folder;
+ if(!folder)return 'none';
+ try{
+  if(typeof folder.queryPermission==='function')return await folder.queryPermission({mode:'readwrite'});
+  return 'granted'; // tentativa de escrita; erros são tratados em autoSaveSnapshot
+ }catch{return 'denied'}
+}
+async function autoSaveSnapshot(trigger='timer'){
+ if(autoState.saving)return;
+ autoState.saving=true;
+ const now=new Date();
+ let storedBrowser=false,storedFolder=false,browserError=null,folderError=null,permission='none';
+ try{
+  trackChanges();
+  const blob=backupBlob(),filename=autoFilename(),savedAt=now.toISOString();
+  if(autoState.dbAvailable){
+   try{
+    await autoDatabaseRequest('snapshots','put',{key:autoDocumentKey(),filename,savedAt,blob});
+    storedBrowser=true;
+    autoKeepSnapshots();
+   }catch(error){browserError=error;console.warn('Falha ao salvar cópia interna',error)}
+  }
+  if(autoState.folder){
+   permission=await autoFolderPermission();
+   if(permission==='granted'){
+    try{
+     const fileHandle=await autoState.folder.getFileHandle(filename,{create:true});
+     const writer=await fileHandle.createWritable();
+     try{await writer.write(blob);await writer.close();storedFolder=true}
+     catch(error){try{await writer.abort()}catch{}throw error}
+    }catch(error){folderError=error;console.warn('Falha ao gravar na pasta selecionada',error)}
+   }
+  }
+  const stamp=now.toLocaleString('pt-BR');
+  const savedTo=[storedFolder&&'pasta selecionada',storedBrowser&&'armazenamento do navegador'].filter(Boolean);
+  if(savedTo.length){
+   autoState.lastRun=stamp;
+   let msg='Cópia completa do formulário salva em '+stamp+'. Destino: '+savedTo.join(' e ')+'.';
+   if(autoState.folder&&!storedFolder)msg+=' Atenção: não foi possível gravar na pasta. '+(permission==='granted'?(folderError?.message||'Verifique a pasta.'):'Clique em “Autorizar acesso à pasta” para renovar o acesso.');
+   if(browserError)msg+=' A cópia interna não pôde ser atualizada ('+browserError.message+').';
+   autoNotice(msg);
+   status('Salvamento automático: '+stamp+' ('+savedTo.join(' e ')+').');
+  }else{
+   let problem='O salvamento automático não foi concluído: ';
+   if(permission!=='none'&&permission!=='granted')problem+='a pasta necessita de autorização. ';
+   if(folderError)problem+='Falha na pasta: '+folderError.message+'. ';
+   if(browserError)problem+='Falha no armazenamento interno: '+browserError.message+'. ';
+   if(!autoState.dbAvailable)problem+='o navegador não ofereceu armazenamento interno. ';
+   if(!autoState.folder)problem+='nenhuma pasta compatível foi selecionada.';
+   autoNotice(problem);
+   status(problem);
+  }
+ }catch(error){
+  autoNotice('Erro no salvamento automático: '+error.message);
+  status('Erro no salvamento automático: '+error.message);
+  console.error(error);
+ }finally{autoState.saving=false}
+}
+function autoSchedule(){
+ if(autoState.timer!==null){clearInterval(autoState.timer);autoState.timer=null}
+ if(autoState.enabled){autoState.timer=setInterval(()=>autoSaveSnapshot('timer'),autoState.minutes*60*1000)}
+}
+function autoOpenModal(){
+ autoRenderSettings();autoUI('autosaveOverlay').hidden=false;autoUI('autosaveEnabled').focus();
+}
+function autoCloseModal(){autoUI('autosaveOverlay').hidden=true;autoUI('configBtn').focus()}
+async function autoChooseFolder(){
+ if(typeof window.showDirectoryPicker!=='function')return;
+ try{
+  // Chamada direta da API pelo clique, sem aguardar outra promessa antes.
+  const folder=await window.showDirectoryPicker({id:'bb-parecer-autosave',mode:'readwrite'});
+  autoState.folder=folder;
+  try{await autoDatabaseRequest('settings','put',{key:'folder',handle:folder})}
+  catch(error){console.warn('A pasta não pôde ser lembrada para a próxima sessão',error)}
+  autoRenderSettings();autoNotice('Pasta “'+folder.name+'” selecionada. Salve a configuração para ativar o intervalo.');
+ }catch(error){if(error?.name!=='AbortError')autoNotice('Não foi possível selecionar a pasta: '+error.message)}
+}
+async function autoAuthorizeFolder(){
+ if(!autoState.folder)return;
+ try{
+  let permission=await autoFolderPermission();
+  if(permission!=='granted'&&typeof autoState.folder.requestPermission==='function'){
+   permission=await autoState.folder.requestPermission({mode:'readwrite'});
+  }
+  autoNotice(permission==='granted'
+   ?'Pasta “'+autoState.folder.name+'” autorizada para os próximos salvamentos.'
+   :'Acesso à pasta não autorizado. A cópia local no navegador continuará disponível, se permitida.');
+ }catch(error){autoNotice('Não foi possível autorizar a pasta: '+error.message)}
+}
+async function autoApplySettings(){
+ const n=Number(autoUI('autosaveMinutes').value);
+ if(!Number.isInteger(n)||n<1||n>120){alert('Informe um intervalo de 1 a 120 minutos.');autoUI('autosaveMinutes').focus();return}
+ const enabled=autoUI('autosaveEnabled').checked;
+ if(enabled&&!autoState.dbAvailable&&!autoState.folder){
+  alert('Não foi possível ativar: o navegador não oferece armazenamento interno e nenhuma pasta foi autorizada.');return;
+ }
+ autoState.enabled=enabled;autoState.minutes=n;
+ autoWriteFallbackPreferences();
+ if(autoState.dbAvailable){
+  try{await autoDatabaseRequest('settings','put',{key:'preferences',enabled,minutes:n})}
+  catch(error){console.warn('Falha ao persistir configuração no IndexedDB',error)}
+ }
+ autoSchedule();
+ const msg=enabled?'Salvamento automático ativado a cada '+n+' minuto(s).':'Salvamento automático desativado.';
+ autoNotice(msg+(autoState.folder?' Pasta: '+autoState.folder.name+'.':autoState.dbAvailable?' Cópias no armazenamento do navegador.':''));
+ status(msg);
+}
+async function autoRecoverSnapshot(downloadOnly=false){
+ try{
+  const latest=await autoReadLatest();
+  if(!latest){autoNotice('Nenhuma cópia automática está disponível no armazenamento deste navegador.');return}
+  if(downloadOnly){download(latest.blob,latest.filename);autoNotice('Download solicitado: '+latest.filename);return}
+  const date=new Date(latest.savedAt).toLocaleString('pt-BR');
+  if(!confirm('Restaurar a cópia automática “'+latest.filename+'” de '+date+'? Isso substituirá os dados atuais do formulário.'))return;
+  const parsed=JSON.parse(await latest.blob.text());
+  if(!parsed||!Array.isArray(parsed.fotos)||!Array.isArray(parsed.resumo)||!Array.isArray(parsed.documentos))throw Error('Cópia automática inválida.');
+  data=normalizeImportedData(parsed);handle=null;
+  Object.keys(groupOpenState).forEach(k=>delete groupOpenState[k]);
+  resetTracking();renderEditor();renderReport();
+  autoNotice('Cópia automática restaurada ('+date+'). Fotografias e campos recuperados.');
+  status('Cópia automática restaurada: '+latest.filename);
+ }catch(error){console.error(error);autoNotice('Falha na recuperação da cópia: '+error.message)}
+}
+async function autoInit(){
+ const fallback=autoReadFallbackPreferences();
+ if(fallback){autoState.enabled=!!fallback.enabled;autoState.minutes=Number(fallback.minutes)||5}
+ try{
+  const stored=await autoDatabaseRequest('settings','get','preferences');
+  autoState.dbAvailable=true;
+  if(stored){autoState.enabled=!!stored.enabled;autoState.minutes=Number(stored.minutes)||5}
+  try{
+   const savedFolder=await autoDatabaseRequest('settings','get','folder');
+   if(savedFolder?.handle)autoState.folder=savedFolder.handle;
+  }catch(error){console.warn('A pasta selecionada não pôde ser restaurada',error)}
+ }catch(error){
+  autoState.dbAvailable=false;
+  console.warn('Armazenamento interno indisponível:',error);
+  autoNotice('Armazenamento interno não está disponível. Para salvar automaticamente, use um navegador com suporte à seleção de pasta.');
+ }
+ if(!Number.isInteger(autoState.minutes)||autoState.minutes<1||autoState.minutes>120)autoState.minutes=5;
+ if(autoState.enabled&&!autoState.dbAvailable&&!autoState.folder){autoState.enabled=false;autoNotice('Salvamento automático pausado: não há armazenamento disponível. Abra Configurações para escolher uma pasta compatível.')}
+ autoState.initDone=true;autoRenderSettings();autoSchedule();
+}
+autoUI('configBtn').onclick=autoOpenModal;
+autoUI('autosaveCloseBtn').onclick=autoCloseModal;
+autoUI('autosaveFolderBtn').onclick=autoChooseFolder;
+autoUI('autosaveAuthorizeBtn').onclick=autoAuthorizeFolder;
+autoUI('autosaveApplyBtn').onclick=autoApplySettings;
+autoUI('autosaveOverlay').addEventListener('click',event=>{if(event.target===autoUI('autosaveOverlay'))autoCloseModal()});
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!autoUI('autosaveOverlay').hidden)autoCloseModal()});
+
 async function restoreBackup(file){
  if(!file)return;
  try{
@@ -2842,8 +3108,9 @@ document.getElementById('pdfBtn').onclick=async()=>{
   console.error(e);alert('Falha ao gerar PDF: '+e.message);
  }finally{btn.disabled=false;btn.textContent='Gerar PDF'}
 };
-document.getElementById('newBtn').onclick=()=>{if(confirm('Criar novo relatório? Clique em Salvar para conservar os dados no BKP antes de criar um novo parecer.')){data=blank();handle=null;Object.keys(groupOpenState).forEach(k=>delete groupOpenState[k]);resetTracking();renderEditor();renderReport();status('Novo parecer iniciado.')}};
+document.getElementById('newBtn').onclick=()=>{if(confirm('Criar novo relatório? Clique em Baixar BackUp para conservar os dados no BKP antes de criar um novo parecer.')){data=blank();handle=null;Object.keys(groupOpenState).forEach(k=>delete groupOpenState[k]);resetTracking();renderEditor();renderReport();status('Novo parecer iniciado.')}};
 renderEditor();renderReport();fitPreviewWidth();
+autoInit().catch(error=>{console.error(error);autoNotice('Não foi possível inicializar o salvamento automático: '+error.message)});
 window.addEventListener('resize',fitPreviewWidth);
 </script>
 </body></html>
