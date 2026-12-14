@@ -332,7 +332,7 @@ textarea{ text-align:justify; overflow-wrap:normal; word-break:normal; hyphens:n
 .main-menu-separator{height:1px;background:#d7e1e9;margin:5px 3px}
 @media(max-width:540px){.toolbar{gap:11px;padding:10px 12px}.brand{font-size:14px}.main-menu-trigger{font-size:13px;padding:8px 11px}}
 
-/* 1.86 — Configurações do salvamento automático, independente da área de edição. */
+/* 1.85 — Configuração do salvamento automático, independente da área de edição. */
 .autosave-overlay{position:fixed;inset:0;z-index:5200;background:#0b253bb8;display:grid;place-items:center;padding:16px}
 .autosave-overlay[hidden]{display:none!important}
 .autosave-dialog{width:min(580px,100%);max-height:min(92vh,850px);overflow:auto;border-radius:12px;background:#fff;color:#1c2935;
@@ -353,6 +353,9 @@ textarea{ text-align:justify; overflow-wrap:normal; word-break:normal; hyphens:n
 .autosave-bottom .btn{font-size:13px}
 .autosave-notice{border:1px solid #cddde8;border-radius:7px;background:#f2f7fa;padding:10px 12px;color:#2d4b60;
  font-size:12px;margin-top:13px;overflow-wrap:anywhere;white-space:pre-wrap}
+.autosave-secondary{border-top:1px solid #e0e7ec;padding-top:13px;margin-top:16px}
+.autosave-secondary .btn{margin:4px 6px 4px 0}
+.autosave-secondary-title{font-size:13px;font-weight:bold;color:#003857;margin-bottom:6px}
 @media(max-width:550px){.autosave-dialog{padding:15px}.autosave-bottom .btn{flex:1 1 auto}}
 </style><style id="padrao-fonte-botoes-v183">
 /* 1.83 — tipografia uniforme para todos os controles de ação, sem modificar o restante da interface. */
@@ -370,20 +373,20 @@ input[type="button"], input[type="submit"], input[type="reset"],
   <nav class="main-menu-list" aria-label="Ações do parecer">
    <button class="btn" id="newBtn" type="button">Novo</button>
    <button class="btn" id="openBkpBtn" type="button">Abrir</button>
-   <button class="btn" id="saveBkpBtn" type="button">Baixar BackUp</button>
+   <button class="btn" id="saveBkpBtn" type="button">Salvar</button>
    <button class="btn primary" id="pdfBtn" type="button">Gerar PDF</button>
    <div class="main-menu-separator" role="separator"></div>
    <button class="btn" id="expandAllBtn" type="button">Abrir todos os itens</button>
    <button class="btn" id="togglePreviewBtn" type="button" aria-pressed="false" aria-controls="report">Mostrar prévia</button>
    <div class="main-menu-separator" role="separator"></div>
-   <button class="btn" id="configBtn" type="button" aria-haspopup="dialog" aria-controls="autosaveOverlay">Configurações</button>
+   <button class="btn" id="configBtn" type="button" aria-haspopup="dialog" aria-controls="autosaveOverlay">Configuração</button>
   </nav>
  </details>
- <div class="brand">PARECER TÉCNICO <small>Versão 1.86</small></div>
+ <div class="brand">PARECER TÉCNICO <small>Versão 1.85</small></div>
 </div><input id="bkpPicker" type="file" accept=".bkp,.json,application/json" hidden>
 <div id="autosaveOverlay" class="autosave-overlay" hidden>
  <section class="autosave-dialog" role="dialog" aria-modal="true" aria-labelledby="autosaveTitle" aria-describedby="autosaveDescription">
-  <div class="autosave-head"><h2 id="autosaveTitle">Configurações</h2><button id="autosaveCloseBtn" class="autosave-close" type="button" aria-label="Fechar configurações">✕</button></div>
+  <div class="autosave-head"><h2 id="autosaveTitle">Configuração</h2><button id="autosaveCloseBtn" class="autosave-close" type="button" aria-label="Fechar configurações">✕</button></div>
   <p class="autosave-intro" id="autosaveDescription">Defina como o formulário será salvo automaticamente, incluindo fotografias, anotações e todos os demais dados do arquivo BKP.</p>
   <div class="autosave-row"><label class="autosave-check" for="autosaveEnabled"><input id="autosaveEnabled" type="checkbox"> Ativar salvamento automático do formulário</label></div>
   <div class="autosave-row"><label for="autosaveMinutes">Tempo entre os salvamentos (minutos)</label><input id="autosaveMinutes" type="number" min="1" max="120" step="1" value="5"><p class="autosave-help">Intervalo de 1 a 120 minutos. O salvamento ocorre enquanto o site estiver aberto.</p></div>
@@ -392,8 +395,15 @@ input[type="button"], input[type="submit"], input[type="reset"],
   </div>
   <div class="autosave-bottom">
    <button id="autosaveApplyBtn" class="btn primary" type="button">Salvar configuração</button>
+   <button id="autosaveSaveNowBtn" class="btn" type="button">Salvar cópia agora</button>
   </div>
   <div class="autosave-notice" id="autosaveNotice" role="status" aria-live="polite">Nenhum salvamento automático efetuado nesta sessão.</div>
+  <div class="autosave-secondary">
+   <div class="autosave-secondary-title">Recuperação de formulário</div>
+   <button id="autosaveRestoreBtn" type="button" class="btn">Restaurar última cópia</button>
+   <button id="autosaveExportBtn" type="button" class="btn">Baixar última cópia</button>
+   <p class="autosave-help">As cópias de recuperação ficam no armazenamento do navegador. Não são o mesmo que os arquivos gravados na pasta selecionada. Para abrir qualquer BKP da pasta, use Menu → Abrir.</p>
+  </div>
  </section>
 </div>
 <div id="backupDownloadNotice" class="backup-download-notice" hidden role="status">
@@ -2357,12 +2367,12 @@ function saveBackup(){
   console.error('Erro no salvamento do BKP',error);
   status('Erro ao preparar o BKP: '+String(error?.message||error));
   alert('Não foi possível preparar o backup: '+String(error?.message||error));
- }finally{button.disabled=false;button.textContent='Baixar BackUp'}
+ }finally{button.disabled=false;button.textContent='Salvar'}
 }
 document.getElementById('backupNoticeClose').onclick=()=>{document.getElementById('backupDownloadNotice').hidden=true};
 window.addEventListener('beforeunload',()=>{if(activeBackupUrl)URL.revokeObjectURL(activeBackupUrl)});
 
-// v1.86 — Salvamento automático do mesmo BKP completo do botão "Baixar BackUp".
+// v1.85 — Salvamento automático do mesmo BKP completo do botão "Salvar".
 // File System Access API só pode ser autorizada por uma ação do usuário; quando
 // indisponível, guardamos cópias de recuperação no IndexedDB do navegador.
 const AUTO_DB_NAME='bb-parecer-autosave', AUTO_DB_VERSION=1;
@@ -2417,7 +2427,7 @@ function autoRenderSettings(){
  autoUI('autosaveAuthorizeBtn').hidden=!autoState.folder||!supportsPicker;
  autoUI('autosaveFolderHelp').textContent=supportsPicker
   ? 'Os backups AUTO_*.bkp serão gravados na pasta escolhida, se a permissão estiver ativa. Ao reabrir o site, pode ser necessário autorizar a pasta novamente. Também tentamos manter uma cópia no navegador.'
-  : 'Este navegador não permite escolher uma pasta para gravação direta. O salvamento automático usará o armazenamento interno do navegador (quando disponível). Para obter um arquivo BKP da edição atual, use Menu → Baixar BackUp; para escolher pasta automática, abra o site no Chrome ou Edge.';
+  : 'Este navegador não permite escolher uma pasta para gravação direta. O salvamento automático usará o armazenamento interno do navegador (quando disponível); use “Baixar última cópia” para obter o BKP, ou abra o site no Chrome ou Edge para escolher uma pasta.';
 }
 async function autoReadLatest(){
  const records=await autoDatabaseRequest('snapshots','getAll');
@@ -2576,7 +2586,7 @@ async function autoInit(){
   autoNotice('Armazenamento interno não está disponível. Para salvar automaticamente, use um navegador com suporte à seleção de pasta.');
  }
  if(!Number.isInteger(autoState.minutes)||autoState.minutes<1||autoState.minutes>120)autoState.minutes=5;
- if(autoState.enabled&&!autoState.dbAvailable&&!autoState.folder){autoState.enabled=false;autoNotice('Salvamento automático pausado: não há armazenamento disponível. Abra Configurações para escolher uma pasta compatível.')}
+ if(autoState.enabled&&!autoState.dbAvailable&&!autoState.folder){autoState.enabled=false;autoNotice('Salvamento automático pausado: não há armazenamento disponível. Abra Configuração para escolher uma pasta compatível.')}
  autoState.initDone=true;autoRenderSettings();autoSchedule();
 }
 autoUI('configBtn').onclick=autoOpenModal;
@@ -2584,6 +2594,9 @@ autoUI('autosaveCloseBtn').onclick=autoCloseModal;
 autoUI('autosaveFolderBtn').onclick=autoChooseFolder;
 autoUI('autosaveAuthorizeBtn').onclick=autoAuthorizeFolder;
 autoUI('autosaveApplyBtn').onclick=autoApplySettings;
+autoUI('autosaveSaveNowBtn').onclick=()=>autoSaveSnapshot('manual');
+autoUI('autosaveRestoreBtn').onclick=()=>autoRecoverSnapshot(false);
+autoUI('autosaveExportBtn').onclick=()=>autoRecoverSnapshot(true);
 autoUI('autosaveOverlay').addEventListener('click',event=>{if(event.target===autoUI('autosaveOverlay'))autoCloseModal()});
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!autoUI('autosaveOverlay').hidden)autoCloseModal()});
 
@@ -3108,7 +3121,7 @@ document.getElementById('pdfBtn').onclick=async()=>{
   console.error(e);alert('Falha ao gerar PDF: '+e.message);
  }finally{btn.disabled=false;btn.textContent='Gerar PDF'}
 };
-document.getElementById('newBtn').onclick=()=>{if(confirm('Criar novo relatório? Clique em Baixar BackUp para conservar os dados no BKP antes de criar um novo parecer.')){data=blank();handle=null;Object.keys(groupOpenState).forEach(k=>delete groupOpenState[k]);resetTracking();renderEditor();renderReport();status('Novo parecer iniciado.')}};
+document.getElementById('newBtn').onclick=()=>{if(confirm('Criar novo relatório? Clique em Salvar para conservar os dados no BKP antes de criar um novo parecer.')){data=blank();handle=null;Object.keys(groupOpenState).forEach(k=>delete groupOpenState[k]);resetTracking();renderEditor();renderReport();status('Novo parecer iniciado.')}};
 renderEditor();renderReport();fitPreviewWidth();
 autoInit().catch(error=>{console.error(error);autoNotice('Não foi possível inicializar o salvamento automático: '+error.message)});
 window.addEventListener('resize',fitPreviewWidth);
