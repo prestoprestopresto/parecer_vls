@@ -331,7 +331,17 @@ textarea{ text-align:justify; overflow-wrap:normal; word-break:normal; hyphens:n
 .main-menu-list .btn:disabled{opacity:.6;cursor:progress}
 .main-menu-separator{height:1px;background:#d7e1e9;margin:5px 3px}
 @media(max-width:540px){.toolbar{gap:11px;padding:10px 12px}.brand{font-size:14px}.main-menu-trigger{font-size:13px;padding:8px 11px}}
-</style></head>
+</style><style id="padrao-fonte-botoes-v183">
+/* 1.83 — tipografia uniforme para todos os controles de ação, sem modificar o restante da interface. */
+:root { --button-font-size: 13px; }
+button,
+input[type="button"], input[type="submit"], input[type="reset"],
+.main-menu-trigger, .color-preset-trigger,
+.location-map-buttons a, .location-map-buttons label {
+  font-size: var(--button-font-size) !important;
+}
+</style>
+</head>
 <body class="preview-hidden"><div class="toolbar">
  <details id="mainMenu" class="main-menu"><summary class="main-menu-trigger" aria-label="Abrir menu de ações"><span aria-hidden="true">☰</span> Menu</summary>
   <nav class="main-menu-list" aria-label="Ações do parecer">
@@ -344,7 +354,7 @@ textarea{ text-align:justify; overflow-wrap:normal; word-break:normal; hyphens:n
    <button class="btn" id="togglePreviewBtn" type="button" aria-pressed="false" aria-controls="report">Mostrar prévia</button>
   </nav>
  </details>
- <div class="brand">PARECER TÉCNICO <small>Versão 1.81</small></div>
+ <div class="brand">PARECER TÉCNICO <small>Versão 1.84</small></div>
 </div><input id="bkpPicker" type="file" accept=".bkp,.json,application/json" hidden>
 <div id="backupDownloadNotice" class="backup-download-notice" hidden role="status">
  <span>Backup preparado. Caso o download não tenha iniciado, clique neste link:</span>
@@ -362,6 +372,19 @@ textarea{ text-align:justify; overflow-wrap:normal; word-break:normal; hyphens:n
 .summary-table td:nth-child(2){width:66%;text-align:left}
 .summary-table td:nth-child(3){width:27%;text-align:center}
 .summary-observations{margin-top:12px;break-inside:avoid}
+/* 1.82 — perguntas condicionais do item 4 (a prévia acompanha a resposta na versão 1.84). */
+.item4-contact-editor{display:grid;gap:12px;min-width:0}
+.item4-question-panel{border:1px solid #d3e0ea;border-radius:8px;background:#f7fafc;padding:12px;min-width:0}
+.item4-question-panel > label{display:block;font-weight:700;margin:0 0 7px;color:#003857;line-height:1.35}
+.item4-question-panel > select{width:100%;max-width:340px}
+.item4-conditional-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.item4-conditional-fields > .wide{grid-column:1/-1}
+.item4-conditional-fields[hidden]{display:none!important}
+.item4-question-panel .mini{margin:8px 0 0;color:#526b7d}
+/* 1.84 — justificativa longa respeita quebras de linha no quadro da prévia e do PDF. */
+.preview .item4-justification-table td{white-space:pre-wrap;overflow-wrap:anywhere}
+.preview .item4-report-question{margin:5px 0 8px}
+@media(max-width:570px){.item4-conditional-fields{grid-template-columns:1fr}}
 /* 1.42 — controle explícito de matrícula manual e melhoria fotográfica. */
 .responsavel-manual{display:flex;align-items:center;gap:6px;margin:7px 0 0;font-size:12px;color:#37516a;cursor:pointer}
 .responsavel-manual input{width:auto!important;min-width:16px;accent-color:#003857;margin:0}
@@ -424,7 +447,7 @@ const FIELD_GROUPS=[
 {title:'2. Ocupação e áreas',repeat:'areas',type:'areas',fields:[['observacoesAreas','Observações sobre ocupação e áreas','textarea']]},
 {title:'3. Ocupação / acessos e plantas',repeat:'fotos',type:'photos',photoGroup:'acessos'},
 {title:'Registro fotográfico complementar',repeat:'fotos',type:'photos',photoGroup:'galeria'},
-{title:'4. Áreas subutilizadas e/ou ociosas',fields:[['contato','Nome do contato','text'],['cargo','Cargo','text'],['dataContato','Data do contato','date'],['relato','Breve relato','textarea']],repeat:'fotos',type:'photos',photoGroup:'item4'},
+{title:'4. Áreas subutilizadas e/ou ociosas',item4Contact:true,fields:[['contato','Nome do contato','text'],['cargo','Cargo','text'],['dataContato','Data do contato','date'],['relato','Breve relato','textarea']],repeat:'fotos',type:'photos',photoGroup:'item4'},
 {title:'5. Análise',fields:[['analise','Análise técnica da ocupação','textarea']],repeat:'fotos',type:'photos',photoGroup:'analise',analysisSubitems:true},
 {title:'6. Características do imóvel',fields:[['situacaoMercadologica','Situação mercadológica','market-controls'],['potencialStatus','Possui potencial construtivo?','potencial-select'],['potencial','Anotações sobre potencial construtivo','textarea'],['acessibilidadeStatus','Condição de acessibilidade','acessibilidade-select'],['acessibilidade','Comentários sobre acessibilidade','textarea'],['avcbStatus','Situação do AVCB','avcb-select'],['avcbVigencia','Data de vigência do AVCB','date'],['avcb','Comentários sobre AVCB','textarea'],['padrao','Padrão da dependência','padrao-select']]},
 {title:'7. Obras em execução ou em previsão',fields:[['dataConsultaInfra4all','Data da consulta ao Infra4all','date']],type:'obra-registros'},
@@ -435,11 +458,11 @@ const FIXED_HEADER={cidadeData:'São Paulo/SP',unidade:'BANCO DO BRASIL S.A.\nVI
 const DOCUMENT_TYPES=['Laudo de avaliação final alienação','Laudo de avaliação final locação','Laudo circunstanciado','Habite-se','AVCB-CLCB','Matrícula','Certidão de inteiro teor','Cadastro imobiliário','Projetos','Fotos','IPTU','Alvará de licença e inscrição','Outros'];
 const BRAZIL_STATES=['AC','AL','AP','AM','BA','CE','DF','ES','GO','MA','MT','MS','MG','PA','PB','PR','PE','PI','RJ','RN','RS','RO','RR','SC','SP','SE','TO'];
 function summaryLetter(index){let n=index+1,out='';do{out=String.fromCharCode(65+(n-1)%26)+out;n=Math.floor((n-1)/26)}while(n>0);return out}
-const SUMMARY_LABELS=['Quantidade de pavimentos edificação','Área do terreno (item 2)','Área total construída (item 2)','Área averbada em matrícula (item 2)','Área ocupada pelo Banco (item 2)','Percentual de área ocupada pelo BB','Área ociosa (item 5)','Possui estacionamento? (item 5)','Individualização de acessos? (item 5)','Isolamento área ociosa? (item 5)','O isolamento da área ociosa é viável? (item 5)','Segregação Luz (Energia Elétrica)? (item 5)','Segregação Água (hidráulica)? (item 5)','Área ociosa contém mobiliário BB? (item 5)','Estado de conservação da área ociosa? (item 5)','Possui AVCB? (item 6)','O imóvel é acessível? (item 6)','Obras em execução ou em previsão? (item 7)','Benfeitorias necessárias? (item 8)','Possui potencial construtivo? (item 6)','Possui áreas subutilizadas? (item 4)','Registro de relocalização no RedeBB?','Liquidez do imóvel (item 6)'];
+const SUMMARY_LABELS=['Quantidade de pavimentos edificação','Área do terreno (item 2)','Área total construída (item 2)','Área averbada em matrícula (item 2)','Área ocupada pelo Banco (item 2)','Percentual de área ocupada pelo BB','Área ociosa (item 5)','Possui estacionamento? (item 5)','Individualização de acessos? (item 5)','Isolamento área ociosa? (item 5)','O isolamento da área ociosa é viável? (item 5)','Segregação Luz (Energia Elétrica)? (item 5)','Segregação Água (hidráulica)? (item 5)','Área ociosa contém mobiliário BB? (item 5)','Estado de conservação da área ociosa? (item 5)','Possui AVCB? (item 6)','O imóvel é acessível? (item 6)','Obras em execução ou em previsão? (item 7)','Benfeitorias necessárias? (item 8)','Possui potencial construtivo? (item 6)','Possui áreas subutilizadas?','Registro de relocalização no RedeBB?','Liquidez do imóvel (item 6)'];
 // Seleções diretas do item 9: preservar os quatro indicadores com 'Pendente'
 // e acrescentar sete indicadores binários (o isolamento viável aparece uma única vez).
 const SUMMARY_PENDING_LABELS=[SUMMARY_LABELS[8],SUMMARY_LABELS[9],SUMMARY_LABELS[11],SUMMARY_LABELS[12]];
-const SUMMARY_BINARY_LABELS=[SUMMARY_LABELS[7],SUMMARY_LABELS[10],SUMMARY_LABELS[13],SUMMARY_LABELS[20],SUMMARY_LABELS[21]];
+const SUMMARY_BINARY_LABELS=[SUMMARY_LABELS[7],SUMMARY_LABELS[10],SUMMARY_LABELS[13],SUMMARY_LABELS[21]]; // U: resposta controlada exclusivamente pelo item 4.
 const SUMMARY_CONDITION_LABEL=SUMMARY_LABELS[14]; // O. Estado de conservação da área ociosa? (item 5)
 const SUMMARY_CONDITION_VALUES=['-','Ótimo','Bom','Regular','Ruim','Em ruínas'];
 const SUMMARY_SELECT_LABELS=[...SUMMARY_PENDING_LABELS,...SUMMARY_BINARY_LABELS,SUMMARY_CONDITION_LABEL];
@@ -462,6 +485,14 @@ function normalizeSummaryChoice(v,label){
  if(s.toUpperCase()==='NÃO'||s.toUpperCase()==='NAO')return options.includes('NÃO')?'NÃO':'-';
  if(s.toLowerCase()==='pendente')return options.includes('Pendente')?'Pendente':'-';
  return '-';
+}
+// A linha U também admite PREJUDICADO; não é uma seleção direta na tabela-resumo.
+function normalizeAreasSubutilizadasStatus(value){
+ const v=String(value??'').trim().toUpperCase();
+ if(v==='SIM')return 'SIM';
+ if(v==='NÃO'||v==='NAO')return 'NÃO';
+ if(v==='PREJUDICADO')return 'PREJUDICADO';
+ return '';
 }
 function ensureSummaryChoices(d){
  d.resumo??=[];
@@ -555,7 +586,7 @@ function updateSummaryAreaControls(){
 }
 function syncSummaryFields(){
  data.resumo??=[];
- for(const [label,value] of [[SUMMARY_LABELS[0],String(data.areas?.length??0)],[SUMMARY_LABELS[22],data.liquidez||''],[SUMMARY_LABELS[17],(filledObrasCategory('fluxo')||filledObrasCategory('projetos'))?'SIM':'NÃO'],[SUMMARY_LABELS[18],filledBenfeitorias()?'SIM':'NÃO'],[SUMMARY_LABELS[19],potencialResumo(data.potencialStatus)],[SUMMARY_LABELS[16],acessibilidadeResumo(data.acessibilidadeStatus)],[SUMMARY_LABELS[15],avcbResumo(data.avcbStatus)]]){
+ for(const [label,value] of [[SUMMARY_LABELS[0],String(data.areas?.length??0)],[SUMMARY_LABELS[22],data.liquidez||''],[SUMMARY_LABELS[17],(filledObrasCategory('fluxo')||filledObrasCategory('projetos'))?'SIM':'NÃO'],[SUMMARY_LABELS[18],filledBenfeitorias()?'SIM':'NÃO'],[SUMMARY_LABELS[19],potencialResumo(data.potencialStatus)],[SUMMARY_LABELS[20],normalizeAreasSubutilizadasStatus(data.areasSubutilizadasStatus)||'-'],[SUMMARY_LABELS[16],acessibilidadeResumo(data.acessibilidadeStatus)],[SUMMARY_LABELS[15],avcbResumo(data.avcbStatus)]]){
   let item=data.resumo.find(r=>r.rotulo===label);
   if(!item){item={rotulo:label,valor:''};data.resumo.push(item)}
   // A linha R conserva a escolha feita no quadro-resumo, mesmo que o item 7 seja modificado.
@@ -597,9 +628,52 @@ function marketEditor(){
 }
 function areaPdfRows(){const cols=data.areaColunas||[];return [...(data.areas||[]).map(a=>[a.pavimento,a.ocupacao,...cols.map(c=>a.valores?.[c.id]||'')]),['Construída total','—',...cols.map(c=>displayAreaTotal(c)||'—')],['Terreno','—',...cols.map(c=>data.areaTerreno?.[c.id]||'')]]}
 
+const ITEM4_RETORNO_QUESTION='Houve retorno da agência quanto ao contato realizado sobre as áreas subutilizadas e/ou ociosas?';
+// Editor do item 4: o contato é condicional, mas U e as fotos permanecem independentes.
+function item4ContatoEditor(){
+ const container=el('div',{class:'wide item4-contact-editor'});
+ const responsePanel=el('section',{class:'item4-question-panel'});
+ const responseLabel=el('label',{text:ITEM4_RETORNO_QUESTION});
+ const response=el('select',{id:'item4RetornoAgencia','aria-label':responseLabel.textContent});
+ for(const [value,label] of [['','Selecione...'],['SIM','SIM'],['NÃO','NÃO']])response.append(el('option',{value,text:label}));
+ response.value=data.retornoAgencia||'';
+ responsePanel.append(responseLabel,response);
+ const yesPanel=el('div',{class:'item4-conditional-fields',id:'item4CamposRetornoSim'});
+ for(const f of FIELD_GROUPS.find(g=>g.item4Contact).fields)yesPanel.append(field(...f));
+ const noPanel=el('div',{class:'item4-conditional-fields',id:'item4CamposRetornoNao'});
+ noPanel.append(field('justificativaRetorno','Justificativa','textarea'));
+ const updateContactVisibility=()=>{
+  const yes=response.value==='SIM',no=response.value==='NÃO';
+  yesPanel.hidden=!yes;noPanel.hidden=!no;
+  yesPanel.querySelectorAll('input,select,textarea').forEach(input=>input.disabled=!yes);
+  noPanel.querySelectorAll('input,select,textarea').forEach(input=>input.disabled=!no);
+ };
+ response.addEventListener('change',()=>{
+  data.retornoAgencia=response.value;
+  updateContactVisibility();
+  preserveEditScroll(renderReport); // Exibe SIM/NÃO e alterna o quadro de contato e justificativa na prévia.
+ });
+ responsePanel.append(yesPanel,noPanel);
+ container.append(responsePanel);
+ const subutilizadasPanel=el('section',{class:'item4-question-panel'});
+ const subutilizadasLabel=el('label',{text:SUMMARY_LABELS[20]});
+ const subutilizadas=el('select',{id:'item4AreasSubutilizadas','aria-label':SUMMARY_LABELS[20]});
+ for(const [value,label] of [['','Selecione...'],['SIM','SIM'],['NÃO','NÃO'],['PREJUDICADO','PREJUDICADO']])subutilizadas.append(el('option',{value,text:label}));
+ subutilizadas.value=normalizeAreasSubutilizadasStatus(data.areasSubutilizadasStatus);
+ subutilizadas.addEventListener('change',()=>{
+  data.areasSubutilizadasStatus=normalizeAreasSubutilizadasStatus(subutilizadas.value);
+  syncSummaryFields();
+  updateSummaryReadonly();
+  preserveEditScroll(renderReport); // Atualiza somente o valor U já existente na prévia.
+ });
+ subutilizadasPanel.append(subutilizadasLabel,subutilizadas,el('p',{class:'mini',text:'Preenche automaticamente a linha U da Tabela Resumo (item 9).'}));
+ container.append(subutilizadasPanel);
+ updateContactVisibility();
+ return container;
+}
 let data=blank(),handle=null;
-function blank(){const d={versao:'1.81',revisao:'R0',...FIXED_HEADER,dataParecer:new Date().toLocaleDateString('en-CA'),subordinada:'00',dataScap:'',mciCliente:'',numeroQL:'',valorImovel:'',logradouro:'',numero:'',complemento:'',bairro:'',municipio:'',enderecoUf:'',cep:'',documentos:[],areas:[],areaColunas:[{id:'area_principal',titulo:'Área (m²)'}],areaTerreno:{},areaTotaisEditados:{},qtdPavimentos:0,observacoesResumo:'',dataConsultaInfra4all:'',responsaveisTecnicos:[{matricula:'',nome:''},{matricula:'',nome:''}],benfeitoriasRegistros:[],resumoRManual:false,fotos:[],subitensAnalise:[],obrasRegistros:{obrasScap:[],fluxo:[],rede:[],planejamento:[],projetos:[]},historicoEdicao:[],potencialStatus:'',acessibilidadeStatus:'',avcbStatus:'',avcbVigencia:'',locationMapDataUrl:'',locationMapKey:'',locationMapError:'',locationMapSource:'',locationMapCredit:'',locationMapZoom:16,resumo:SUMMARY_LABELS.map(rotulo=>({rotulo,valor:''}))};ensureSummaryChoices(d);return d}
-function example(){let d=blank();Object.assign(d,{dataParecer:'2026-11-06',scap:'90552675426',prefixo:'0938',subordinada:'00',dependencia:'JUNQUEIRÓPOLIS',logradouro:'Praça Álvaro Oliveira Junqueira',numero:'85',complemento:'',bairro:'Centro',municipio:'Junqueirópolis',enderecoUf:'SP',cep:'17890-008',descricao:'Imóvel comercial de três pavimentos (subsolo, térreo e 1º andar).',bemTerreno:'1022124',bemEdificacao:'1022125',perfil:'C',archibus:'SP0000193_001',latitude:'-21.511303',longitude:'-51.435462',contato:'ANA LUCIA PELEGRINO',cargo:'GER MODULO UA',dataContato:'2026-11-05',relato:'O prédio da Agência está sendo totalmente utilizado pela Agência. Temos no subsolo uma sala de almoxarifado, que está ocupada com alguns móveis e documentos antigos, desde a fusão das Agências no nosso município. No segundo andar temos a sala de suporte que é utilizada diariamente por alguns funcionários e temos também a sala de reuniões.',analise:'Ocupação integral.',mercado:'Liquidez do imóvel é BAIXA (segundo o laudo de avaliações finalidade alienação número 260160120).',potencial:'O laudo 260160120 não apresentou parâmetros construtivos. Não localizado material na internet para definição do potencial construtivo. Prejudicado — existência de edificações de mais de dois pavimentos na região, indicando possível potencial construtivo.',acessibilidade:'Dependência acessível.',avcb:'A dependência não possui AVCB vigente.',padrao:'Varejo 2.0',obrasScap:'90992643012 — Manutenção no telhado: surgimento de goteiras em chuvas fortes.\n90992594670 — Subestação: OS 250161710, envolvendo transformador provisório.',fluxo:'Sem registros relevantes.',rede:'Sem registros relevantes.',planejamento:'Sem registros relevantes.',projetos:'2026-002259 PPCI / AVCB RENOVAÇÃO;\n2026001687 REFORMA DE TELHADO COBERTURA.',benfeitorias:'Sinais de infiltração.',documentos:[['Laudo de Avaliação final. Alienação','260160120','13/10/2026'],['Laudo de Avaliação final. Locação','260160120','13/10/2026'],['Laudo Circunstanciado','260160313','20/10/2026'],['Certidão de inteiro teor','2.001','07/08/2025'],['Certidão Negativa','001080000','2025'],['AVCB - CLCB','-','-'],['Projetos em DWG (mapoteca)','','']].map(x=>({nome:canonicalDoc(x[0]),descricao:[x[1]&&'Registro: '+x[1],x[2]&&'Data: '+x[2]].filter(Boolean).join(' | ')})),areas:[['1º Andar','Banco do Brasil','-','-','400,00','-','408,95','391,24','-','405,00'],['Térreo','Banco do Brasil','-','-','412,90','-','408,95','444,20','-','435,00'],['Subsolo','Banco do Brasil','-','-','135,00','-','130,00','137,30','-','-'],['Construída total','','947,90','947,90','947,90','947,90','947,90','972,74','948,00','-'],['Terreno','','988,00','988,00','-','988,00','988,00','988,00','988,00','988,00']].map(x=>Object.fromEntries(['pavimento','ocupacao',...LEGACY_AREA_KEYS].map((k,i)=>[k,x[i]])))});const vals=['3','988,00 m²','972,74 m²','947,90 m²','972,74 m²','100%','0,00 m²','SIM','-','-','-','-','-','-','-','NÃO','SIM','SIM','SIM','PREJUDICADO','SIM','NÃO','BAIXA'];d.resumo.forEach((x,i)=>x.valor=vals[i]);d.documentos=d.documentos.map(normalizeDocument);setupArea(d,{areas:d.areas});d.potencialStatus='Prejudicado';d.acessibilidadeStatus='Agencia acessível';d.liquidez='BAIXA';d.laudoAlienacaoNumero='260160120';return d}
+function blank(){const d={versao:'1.84',revisao:'R0',...FIXED_HEADER,dataParecer:new Date().toLocaleDateString('en-CA'),subordinada:'00',dataScap:'',mciCliente:'',numeroQL:'',valorImovel:'',logradouro:'',numero:'',complemento:'',bairro:'',municipio:'',enderecoUf:'',cep:'',documentos:[],areas:[],areaColunas:[{id:'area_principal',titulo:'Área (m²)'}],areaTerreno:{},areaTotaisEditados:{},qtdPavimentos:0,observacoesResumo:'',dataConsultaInfra4all:'',responsaveisTecnicos:[{matricula:'',nome:''},{matricula:'',nome:''}],benfeitoriasRegistros:[],resumoRManual:false,retornoAgencia:'',justificativaRetorno:'',areasSubutilizadasStatus:'',fotos:[],subitensAnalise:[],obrasRegistros:{obrasScap:[],fluxo:[],rede:[],planejamento:[],projetos:[]},historicoEdicao:[],potencialStatus:'',acessibilidadeStatus:'',avcbStatus:'',avcbVigencia:'',locationMapDataUrl:'',locationMapKey:'',locationMapError:'',locationMapSource:'',locationMapCredit:'',locationMapZoom:16,resumo:SUMMARY_LABELS.map(rotulo=>({rotulo,valor:''}))};ensureSummaryChoices(d);return d}
+function example(){let d=blank();Object.assign(d,{dataParecer:'2026-11-06',scap:'90552675426',prefixo:'0938',subordinada:'00',dependencia:'JUNQUEIRÓPOLIS',logradouro:'Praça Álvaro Oliveira Junqueira',numero:'85',complemento:'',bairro:'Centro',municipio:'Junqueirópolis',enderecoUf:'SP',cep:'17890-008',descricao:'Imóvel comercial de três pavimentos (subsolo, térreo e 1º andar).',bemTerreno:'1022124',bemEdificacao:'1022125',perfil:'C',archibus:'SP0000193_001',latitude:'-21.511303',longitude:'-51.435462',retornoAgencia:'SIM',areasSubutilizadasStatus:'SIM',contato:'ANA LUCIA PELEGRINO',cargo:'GER MODULO UA',dataContato:'2026-11-05',relato:'O prédio da Agência está sendo totalmente utilizado pela Agência. Temos no subsolo uma sala de almoxarifado, que está ocupada com alguns móveis e documentos antigos, desde a fusão das Agências no nosso município. No segundo andar temos a sala de suporte que é utilizada diariamente por alguns funcionários e temos também a sala de reuniões.',analise:'Ocupação integral.',mercado:'Liquidez do imóvel é BAIXA (segundo o laudo de avaliações finalidade alienação número 260160120).',potencial:'O laudo 260160120 não apresentou parâmetros construtivos. Não localizado material na internet para definição do potencial construtivo. Prejudicado — existência de edificações de mais de dois pavimentos na região, indicando possível potencial construtivo.',acessibilidade:'Dependência acessível.',avcb:'A dependência não possui AVCB vigente.',padrao:'Varejo 2.0',obrasScap:'90992643012 — Manutenção no telhado: surgimento de goteiras em chuvas fortes.\n90992594670 — Subestação: OS 250161710, envolvendo transformador provisório.',fluxo:'Sem registros relevantes.',rede:'Sem registros relevantes.',planejamento:'Sem registros relevantes.',projetos:'2026-002259 PPCI / AVCB RENOVAÇÃO;\n2026001687 REFORMA DE TELHADO COBERTURA.',benfeitorias:'Sinais de infiltração.',documentos:[['Laudo de Avaliação final. Alienação','260160120','13/10/2026'],['Laudo de Avaliação final. Locação','260160120','13/10/2026'],['Laudo Circunstanciado','260160313','20/10/2026'],['Certidão de inteiro teor','2.001','07/08/2025'],['Certidão Negativa','001080000','2025'],['AVCB - CLCB','-','-'],['Projetos em DWG (mapoteca)','','']].map(x=>({nome:canonicalDoc(x[0]),descricao:[x[1]&&'Registro: '+x[1],x[2]&&'Data: '+x[2]].filter(Boolean).join(' | ')})),areas:[['1º Andar','Banco do Brasil','-','-','400,00','-','408,95','391,24','-','405,00'],['Térreo','Banco do Brasil','-','-','412,90','-','408,95','444,20','-','435,00'],['Subsolo','Banco do Brasil','-','-','135,00','-','130,00','137,30','-','-'],['Construída total','','947,90','947,90','947,90','947,90','947,90','972,74','948,00','-'],['Terreno','','988,00','988,00','-','988,00','988,00','988,00','988,00','988,00']].map(x=>Object.fromEntries(['pavimento','ocupacao',...LEGACY_AREA_KEYS].map((k,i)=>[k,x[i]])))});const vals=['3','988,00 m²','972,74 m²','947,90 m²','972,74 m²','100%','0,00 m²','SIM','-','-','-','-','-','-','-','NÃO','SIM','SIM','SIM','PREJUDICADO','SIM','NÃO','BAIXA'];d.resumo.forEach((x,i)=>x.valor=vals[i]);d.documentos=d.documentos.map(normalizeDocument);setupArea(d,{areas:d.areas});d.potencialStatus='Prejudicado';d.acessibilidadeStatus='Agencia acessível';d.liquidez='BAIXA';d.laudoAlienacaoNumero='260160120';return d}
 function el(tag,attrs={},children=[]){const e=document.createElement(tag);Object.entries(attrs).forEach(([k,v])=>{if(k==='class')e.className=v;else if(k==='text')e.textContent=v;else e.setAttribute(k,v)});children.forEach(c=>e.append(c));return e}
 // Máscaras locais, sem bibliotecas externas. Evitar remonta do formulário a cada tecla.
 const NUMERIC_MASKS={scap:12,prefixo:4,subordinada:2,bemTerreno:20,bemEdificacao:20};
@@ -661,7 +735,7 @@ function formattedAddress(d){const street=[d.logradouro,d.numero].filter(Boolean
 function normalizeImportedData(parsed){
  const d={...blank(),...parsed};
  // Campos institucionais são imutáveis mesmo nos arquivos de versões anteriores.
- Object.assign(d,FIXED_HEADER);d.versao='1.81';d.revisao=String(parsed.revisao??parsed.numeroRevisao??'R0');
+ Object.assign(d,FIXED_HEADER);d.versao='1.84';d.revisao=String(parsed.revisao??parsed.numeroRevisao??'R0');
  d.dataConsultaInfra4all=String(parsed.dataConsultaInfra4all||'');
  d.responsaveisTecnicos=[0,1].map(i=>{
   const r=Array.isArray(parsed.responsaveisTecnicos)?parsed.responsaveisTecnicos[i]:null;
@@ -683,7 +757,16 @@ function normalizeImportedData(parsed){
  d.subitensAnalise=Array.isArray(parsed.subitensAnalise)?parsed.subitensAnalise.map((x,i)=>({id:String(x.id||('legado_'+i)),titulo:String(x.titulo||''),texto:String(x.texto||'')})):[];
  d.historicoEdicao=Array.isArray(parsed.historicoEdicao)?parsed.historicoEdicao:[];
  const oldResumo=Array.isArray(parsed.resumo)?parsed.resumo:[];
- d.resumo=SUMMARY_LABELS.map(rotulo=>{const found=oldResumo.find(r=>r?.rotulo===rotulo);return found?{...found,rotulo}:{rotulo,valor:''}});
+ d.resumo=SUMMARY_LABELS.map(rotulo=>{const found=oldResumo.find(r=>r?.rotulo===rotulo||(rotulo===SUMMARY_LABELS[20]&&r?.rotulo==='Possui áreas subutilizadas? (item 4)'));return found?{...found,rotulo}:{rotulo,valor:''}});
+ // Compatibilidade com BKP/JSON/PDF antigos: aproveitar a antiga resposta U.
+ const oldU=oldResumo.find(r=>r?.rotulo===SUMMARY_LABELS[20]||r?.rotulo==='Possui áreas subutilizadas? (item 4)')?.valor;
+ d.areasSubutilizadasStatus=normalizeAreasSubutilizadasStatus(
+  Object.prototype.hasOwnProperty.call(parsed,'areasSubutilizadasStatus')?parsed.areasSubutilizadasStatus:oldU
+ );
+ d.retornoAgencia=Object.prototype.hasOwnProperty.call(parsed,'retornoAgencia')?
+  (['SIM','NÃO'].includes(parsed.retornoAgencia)?parsed.retornoAgencia:''):
+  ([parsed.contato,parsed.cargo,parsed.dataContato,parsed.relato].some(v=>String(v||'').trim())?'SIM':'');
+ d.justificativaRetorno=String(parsed.justificativaRetorno||'');
  d.obrasRegistros={};
  for(const [key,label] of OBRA_CATEGORIES){
   const incoming=parsed.obrasRegistros?.[key];
@@ -894,7 +977,7 @@ function summaryReadonlyRow(item,index){
   select.onchange=()=>{item.valor=select.value;preserveEditScroll(renderReport)};
   row.append(select);
  }else{
-  const val=el('span',{class:'summary-static-value',text:item.valor||'—'});
+  const val=el('span',{class:'summary-static-value',text:item.valor||'—'});if(item.rotulo===SUMMARY_LABELS[20])val.title='Preenchimento automático pela pergunta do item 4';
   val.dataset.summaryIndex=String(index);
   row.append(val);
  }
@@ -1198,7 +1281,7 @@ function renderEditor(){const scrollState=captureScrollPosition();syncSummaryFie
     content.append(caracteristicaFiguresEditor(groupId));
     panel.append(content);inner.append(panel);
    }
- }else if(group.fields)group.fields.forEach(f=>inner.append(field(...f)));
+ }else if(group.item4Contact)inner.append(item4ContatoEditor());else if(group.fields)group.fields.forEach(f=>inner.append(field(...f)));
  if(group.title==='Identificação e cabeçalho')inner.append(editorLocationMap());
  if(group.analysisSubitems)inner.append(analysisSubitemsEditor());if(group.type==='obra-registros'){inner.append(obrasEditor());details.append(inner);root.append(details);return}if(group.type==='benfeitorias-registros'){inner.append(benfeitoriasEditor());details.append(inner);root.append(details);return}if(group.type==='areas'){const areaWrap=el('div',{class:'wide'});areaWrap.append(areaEditor());inner.prepend(areaWrap);details.append(inner);root.append(details);return}if(group.repeat){const list=el('div',{class:'wide'});if(group.photoGroup==='analise')list.append(el('div',{class:'repeat-head',text:'Fotos e figuras da análise'}));if(group.photoGroup==='inicio')list.append(el('div',{class:'repeat-head',text:'Fotografias com legenda — identificação do imóvel'}));const items=group.repeat==='fotos'?data.fotos.filter(f=>f.group===group.photoGroup):data[group.repeat];items.forEach((item,i)=>list.append(group.type==='summary'?summaryReadonlyRow(item,i):editorRow(group.type,item,i,group.photoGroup)));if(group.type==='documents'){const b=el('button',{class:'small-btn',text:'+ Adicionar '+(group.type==='photos'?'imagem':group.type==='summary'?'indicador':'linha')});b.onclick=()=>addRow(group.type,group.photoGroup);list.append(b);}
  if(group.type==='summary'){
@@ -1334,6 +1417,13 @@ function imgs(group,grid=false){
  if(!grid)return figures.join('');
  let out='';for(let i=0;i<figures.length;i+=2){const batch=figures.slice(i,i+2);out+=`<div class="photo-grid mosaic-grid ${group==='galeria'?'complementary-gallery-grid':''} mosaic-count-${batch.length}">${batch.join('')}</div>`;}return out;
 }
+// 1.84 — pergunta de contato visível na prévia e quadros condicionais.
+function item4PreviewHTML(d){
+ const answer=['SIM','NÃO'].includes(d.retornoAgencia)?d.retornoAgencia:'';
+ const question=`<p class="r-p item4-report-question"><b>${esc(ITEM4_RETORNO_QUESTION)}</b> ${txt(answer)}</p>`;
+ if(answer==='NÃO')return question+`<table class="r-table item4-justification-table"><thead><tr><th>Justificativa</th></tr></thead><tbody><tr><td>${txt(d.justificativaRetorno)}</td></tr></tbody></table>`;
+ return question+`<table class="r-table"><tr><th>Nome do contato</th><th>Cargo</th><th>Data</th></tr><tr><td>${txt(d.contato)}</td><td>${txt(d.cargo)}</td><td>${d.dataContato?new Date(d.dataContato+'T12:00:00').toLocaleDateString('pt-BR'):txt('')}</td></tr><tr><td colspan="3"><b>Breve relato:</b>${para(d.relato)}</td></tr></table>`;
+}
 let previewNeedsBuild=true;
 function renderReport({force=false}={}){
  if(!force && document.body.classList.contains('preview-exporting'))return;
@@ -1352,7 +1442,7 @@ let html=`<header class="r-header"><div class="date">${esc(FIXED_HEADER.cidadeDa
 ${reportMap}${imgs('inicio')}${sec(1,'Documentação fornecida')}<table class="r-table"><thead><tr><th style="width:42%">Documentação</th><th>Descrição</th></tr></thead><tbody>${docRows||'<tr><td colspan="2">Nenhum documento cadastrado</td></tr>'}</tbody></table>
 ${sec(2,'Ocupação e Áreas')}<table class="r-table area"><thead><tr>${areaTableHeaders().map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${areaRows}</tbody></table>${d.observacoesAreas?`<p class="r-p area-note"><b>Observações:</b> ${esc(d.observacoesAreas)}</p>`:''}
 ${sec(3,'Ocupação / Acessos')}${imgs('acessos')}${imgs('galeria',true)}
-${sec(4,'Áreas subutilizadas e/ou ociosas')}<table class="r-table"><tr><th>Nome do contato</th><th>Cargo</th><th>Data</th></tr><tr><td>${txt(d.contato)}</td><td>${txt(d.cargo)}</td><td>${d.dataContato?new Date(d.dataContato+'T12:00:00').toLocaleDateString('pt-BR'):txt('')}</td></tr><tr><td colspan="3"><b>Breve relato:</b>${para(d.relato)}</td></tr></table>${imgs('item4')}
+${sec(4,'Áreas subutilizadas e/ou ociosas')}${item4PreviewHTML(d)}${imgs('item4')}
 ${sec(5,'Análise')}${d.analise?.trim()?para(d.analise):''}${(d.subitensAnalise||[]).map((sub,i)=>`<h3 class="r-sub">5.${i+1} ${esc(sub.titulo||'Subitem')}</h3>${sub.texto?.trim()?para(sub.texto):''}${imgs('analise-subitem-'+sub.id)}`).join('')}${imgs('analise')}${sec(6,'Características do imóvel')}<h3 class="r-sub">Situação mercadológica</h3>${situacaoMercadologicaHTML()?`<p class="r-p">${situacaoMercadologicaHTML()}</p>`:''}${imgs('mercado')}<h3 class="r-sub">Potencial construtivo</h3>${d.potencial?.trim()?para(d.potencial):''}${imgs('potencial')}<h3 class="r-sub">Acessibilidade</h3>${d.acessibilidadeStatus?`<p class="r-p">${esc(d.acessibilidadeStatus)}</p>`:''}${d.acessibilidade?.trim()?para(d.acessibilidade):''}${imgs('acessibilidade')}<h3 class="r-sub">AVCB</h3>${d.avcbStatus?`<p class="r-p">${esc(d.avcbStatus)}${d.avcbStatus==='Possui AVCB'&&d.avcbVigencia?' — Vigência: '+esc(formatDateBR(d.avcbVigencia)):''}</p>`:''}${d.avcb?.trim()?para(d.avcb):''}${imgs('avcb')}<h3 class="r-sub">Padrão da Dependência</h3>${d.padrao?para(d.padrao):''}${imgs('padrao')}
 ${sec(7,'Obras em execução ou em previsão')}${d.dataConsultaInfra4all?`<p class="r-p consulta-infra4all">Em consulta ao “Infra4all” na presente data ${esc(formatDateBR(d.dataConsultaInfra4all))}:</p>`:''}${renderObrasRelatorio()}
 ${sec(8,'Benfeitorias necessárias')}${renderBenfeitoriasRelatorio()}<h2 class="r-section">9. &nbsp; Tabela Resumo</h2><p><b>${txt(d.prefixo)} ${txt(d.subordinada||'00')} ${txt(d.dependencia)} ${txt(d.enderecoUf)}</b></p><table class="r-table summary-table"><tbody>${summary}</tbody></table>${d.observacoesResumo?.trim()?`<p class="r-p summary-observations"><b>Observações:</b> ${esc(d.observacoesResumo)}</p>`:''}${(d.responsaveisTecnicos||[]).map(r=>{const mat=String(r.matricula||'').trim(),nome=String(r.nome||'').trim();return mat||nome?`<p class="r-p responsavel-assinatura">${esc([mat,nome].filter(Boolean).join(' - '))}</p>`:''}).join('')}`;
@@ -2178,7 +2268,7 @@ galleryReport.addEventListener('click',e=>{
 function compressImage(file){return new Promise((resolve,reject)=>{const img=new Image(),url=URL.createObjectURL(file);img.onload=()=>{try{const scale=Math.min(1,1800/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale));c.getContext('2d').drawImage(img,0,0,c.width,c.height);resolve(c.toDataURL('image/jpeg',0.82))}catch(e){reject(e)}finally{URL.revokeObjectURL(url)}};img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('Formato de imagem não suportado'))};img.src=url})}
 // Arquivo BKP: JSON textual completo (inclui fotografias Base64, originais, camadas,
 // histórico, mapa e parâmetros do parecer). Somente o BKP permite recuperar a edição.
-function exportableParecerData(){const snapshot={...data,versao:'1.81'};delete snapshot.locationMapError;return snapshot}
+function exportableParecerData(){const snapshot={...data,versao:'1.84'};delete snapshot.locationMapError;return snapshot}
 function backupFileName(){return pdfFileBase().replace(/\.pdf$/i,'.bkp')}
 function backupBlob(){return new Blob([JSON.stringify(exportableParecerData(),null,2)],{type:'application/json;charset=utf-8'})}
 // No PDF, o anexo JSON preserva todo o conteúdo descritivo e as camadas vetoriais,
@@ -2287,7 +2377,7 @@ function pdfLayout(){
  await photos('inicio');section(1,'Documentação fornecida');table(['Documentação','Descrição'],(d.documentos||[]).map(x=>[x.nome,x.descricao]),[1.1,2],9);
  section(2,'Ocupação e Áreas');table(areaTableHeaders(),areaPdfRows(),[1.8,1.4,...(data.areaColunas||[]).map(()=>1.1)],Math.max(5.5,Math.min(8,35/(data.areaColunas||[]).length)));if(d.observacoesAreas)sub('Observações:',d.observacoesAreas);
  section(3,'Ocupação / Acessos');if(d.acessos)text(d.acessos,{after:8});await photos('acessos');await photos('galeria');if(d.plantasObs)sub('Plantas e pavimentos',d.plantasObs);
- section(4,'Áreas subutilizadas e/ou ociosas');table(['Nome do contato','Cargo','Data'],[[d.contato,d.cargo,d.dataContato]],[2,1,1],9);sub('Breve relato',d.relato);
+ section(4,'Áreas subutilizadas e/ou ociosas');text(`${ITEM4_RETORNO_QUESTION} ${d.retornoAgencia||'—'}`,{bold:true,after:6});if(d.retornoAgencia==='NÃO')table(['Justificativa'],[[d.justificativaRetorno]],[1],9);else{table(['Nome do contato','Cargo','Data'],[[d.contato,d.cargo,d.dataContato]],[2,1,1],9);sub('Breve relato',d.relato)}
  section(5,'Análise');text(pdfSafe(d.analise),{after:10});
  section(6,'Características do imóvel');sub('Situação mercadológica',situacaoMercadologicaTexto());await photos('mercado');sub('Potencial construtivo',d.potencial);await photos('potencial');sub('Acessibilidade',[d.acessibilidadeStatus,d.acessibilidade].filter(Boolean).join('\n'));await photos('acessibilidade');sub('AVCB',[d.avcbStatus?(d.avcbStatus+(d.avcbStatus==='Possui AVCB'&&d.avcbVigencia?' — Vigência: '+formatDateBR(d.avcbVigencia):'')):'',d.avcb].filter(Boolean).join('\n'));await photos('avcb');sub('Padrão da Dependência',d.padrao);await photos('padrao');
  section(7,'Obras em execução ou em previsão');[['SCAP',d.obrasScap||'Sem registros relevantes.'],['Fluxo de Trabalho',d.fluxo||'Sem registros relevantes.'],['Rede BB',d.rede||'Sem registros relevantes.'],['Planejamento de Obra para Dependência',d.planejamento||'Sem registros relevantes.'],['Projetos Archibus em Andamento',d.projetos||'Sem registros relevantes.']].forEach(x=>sub(...x));
