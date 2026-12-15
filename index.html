@@ -390,6 +390,14 @@ textarea{ text-align:justify; overflow-wrap:normal; word-break:normal; hyphens:n
 @keyframes auto-saving-pulse{50%{opacity:.48;transform:scale(.8)}}
 @media(prefers-reduced-motion:reduce){.autosave-top-indicator .autosave-top-dot{animation:none!important}}
 @media(max-width:700px){.toolbar{flex-wrap:wrap}.autosave-top-indicator{max-width:none;flex:1 1 100%;margin-left:0}.autosave-top-text small{white-space:normal}}
+
+/* v1.95 — prévia dos dados extraídos do laudo PDF. */
+.extraction-results{max-height:min(65vh,560px);overflow:auto;border:1px solid #d4e1e9;border-radius:8px;padding:11px;background:#f8fbfd}
+.extraction-summary{font-size:12px;font-weight:700;color:#003857;margin:0 0 10px;overflow-wrap:anywhere}
+.extraction-table{width:100%;border-collapse:collapse;font-size:12px}
+.extraction-table th,.extraction-table td{border-bottom:1px solid #d7e3ec;padding:7px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.extraction-table th{width:56%;color:#003857}
+
 </style><style id="padrao-fonte-botoes-v183">
 /* 1.83 — tipografia uniforme para todos os controles de ação, sem modificar o restante da interface. */
 :root { --button-font-size: 13px; }
@@ -408,6 +416,7 @@ input[type="button"], input[type="submit"], input[type="reset"],
    <button class="btn" id="openBkpBtn" type="button">Abrir</button>
    <button class="btn" id="saveBkpBtn" type="button">Baixar BackUp</button>
    <button class="btn primary" id="pdfBtn" type="button">Salvar PDF</button>
+   <button class="btn" id="extractionBtn" type="button">Extração</button>
    <div class="main-menu-separator" role="separator"></div>
    <button class="btn" id="expandAllBtn" type="button">Abrir todos os itens</button>
    <button class="btn" id="togglePreviewBtn" type="button" aria-pressed="false" aria-controls="report">Mostrar prévia</button>
@@ -417,12 +426,21 @@ input[type="button"], input[type="submit"], input[type="reset"],
    <a class="btn" href="https://prestoprestopresto.github.io/editor_dwg/" target="_blank" rel="noopener noreferrer">Editor DWG</a>
   </nav>
  </details>
- <div class="brand">PARECER TÉCNICO <small>Versão 1.91</small></div>
+ <div class="brand">PARECER TÉCNICO <small>Versão 1.95</small></div>
  <div id="autosaveTopIndicator" class="autosave-top-indicator" data-state="active" hidden role="status" aria-live="polite" aria-atomic="true" title="Salvamento automático ativado">
   <span class="autosave-top-dot" aria-hidden="true"></span>
   <span class="autosave-top-text"><strong id="autosaveTopLabel">Salvamento automático ativo</strong><small id="autosaveTopDetail">Aguardando a próxima cópia</small></span>
  </div>
 </div><input id="bkpPicker" type="file" accept=".bkp,.json,application/json" hidden>
+<input id="extractionFilePicker" type="file" accept=".pdf,application/pdf" hidden>
+<div id="extractionOverlay" class="autosave-overlay" hidden>
+ <section class="autosave-dialog" role="dialog" aria-modal="true" aria-labelledby="extractionTitle" style="width:min(720px,100%)">
+  <div class="autosave-head"><h2 id="extractionTitle">Extração de Ficha Extrato de Avaliação</h2><button id="extractionCloseBtn" class="autosave-close" type="button" aria-label="Fechar extração">✕</button></div>
+  <p class="autosave-intro">Confira as informações identificadas no PDF antes de preencher automaticamente o formulário. O arquivo é processado somente neste navegador.</p>
+  <div id="extractionResult" class="extraction-results" aria-live="polite"></div>
+  <div class="autosave-bottom"><button class="btn primary" id="extractionApplyBtn" type="button" disabled>Preencher formulário</button><button class="btn" id="extractionCancelBtn" type="button">Cancelar</button></div>
+ </section>
+</div>
 <div id="autosaveOverlay" class="autosave-overlay" hidden>
  <section class="autosave-dialog" role="dialog" aria-modal="true" aria-labelledby="autosaveTitle" aria-describedby="autosaveDescription">
   <div class="autosave-head"><h2 id="autosaveTitle">Configurações</h2><button id="autosaveCloseBtn" class="autosave-close" type="button" aria-label="Fechar configurações">✕</button></div>
@@ -764,7 +782,7 @@ function item4ContatoEditor(){
  return container;
 }
 let data=blank(),handle=null;
-function blank(){const d={versao:'1.85',revisao:'R0',...FIXED_HEADER,dataParecer:new Date().toLocaleDateString('en-CA'),subordinada:'00',dataScap:'',mciCliente:'',numeroQL:'',valorImovel:'',padraoSaa:'',logradouro:'',numero:'',complemento:'',bairro:'',municipio:'',enderecoUf:'',cep:'',documentos:[],areas:[],areaColunas:[{id:'area_principal',titulo:'Área (m²)'}],areaTerreno:{},areaTotaisEditados:{},qtdPavimentos:0,observacoesResumo:'',dataConsultaInfra4all:'',responsaveisTecnicos:[{matricula:'',nome:''},{matricula:'',nome:''}],benfeitoriasRegistros:[],resumoRManual:false,resumoSManual:false,retornoAgencia:'',justificativaRetorno:'',areasSubutilizadasStatus:'',fotos:[],subitensAnalise:[],obrasRegistros:{obrasScap:[],fluxo:[],rede:[],planejamento:[],projetos:[]},historicoEdicao:[],potencialStatus:'',acessibilidadeStatus:'',avcbStatus:'',avcbVigencia:'',locationMapDataUrl:'',locationMapKey:'',locationMapError:'',locationMapSource:'',locationMapCredit:'',locationMapZoom:16,resumo:SUMMARY_LABELS.map(rotulo=>({rotulo,valor:''}))};ensureSummaryChoices(d);return d}
+function blank(){const d={versao:'1.95',revisao:'R0',...FIXED_HEADER,dataParecer:new Date().toLocaleDateString('en-CA'),subordinada:'00',dataScap:'',mciCliente:'',numeroQL:'',valorImovel:'',padraoSaa:'',logradouro:'',numero:'',complemento:'',bairro:'',municipio:'',enderecoUf:'',cep:'',documentos:[],areas:[],areaColunas:[{id:'area_principal',titulo:'Área (m²)'}],areaTerreno:{},areaTotaisEditados:{},qtdPavimentos:0,observacoesResumo:'',dataConsultaInfra4all:'',responsaveisTecnicos:[{matricula:'',nome:''},{matricula:'',nome:''}],benfeitoriasRegistros:[],resumoRManual:false,resumoSManual:false,retornoAgencia:'',justificativaRetorno:'',areasSubutilizadasStatus:'',fotos:[],subitensAnalise:[],obrasRegistros:{obrasScap:[],fluxo:[],rede:[],planejamento:[],projetos:[]},historicoEdicao:[],potencialStatus:'',acessibilidadeStatus:'',avcbStatus:'',avcbVigencia:'',locationMapDataUrl:'',locationMapKey:'',locationMapError:'',locationMapSource:'',locationMapCredit:'',locationMapZoom:16,resumo:SUMMARY_LABELS.map(rotulo=>({rotulo,valor:''}))};ensureSummaryChoices(d);return d}
 function example(){let d=blank();Object.assign(d,{dataParecer:'2026-11-06',scap:'90552675426',prefixo:'0938',subordinada:'00',dependencia:'JUNQUEIRÓPOLIS',logradouro:'Praça Álvaro Oliveira Junqueira',numero:'85',complemento:'',bairro:'Centro',municipio:'Junqueirópolis',enderecoUf:'SP',cep:'17890-008',descricao:'Imóvel comercial de três pavimentos (subsolo, térreo e 1º andar).',bemTerreno:'1022124',bemEdificacao:'1022125',perfil:'C',archibus:'SP0000193_001',latitude:'-21.511303',longitude:'-51.435462',retornoAgencia:'SIM',areasSubutilizadasStatus:'SIM',contato:'ANA LUCIA PELEGRINO',cargo:'GER MODULO UA',dataContato:'2026-11-05',relato:'O prédio da Agência está sendo totalmente utilizado pela Agência. Temos no subsolo uma sala de almoxarifado, que está ocupada com alguns móveis e documentos antigos, desde a fusão das Agências no nosso município. No segundo andar temos a sala de suporte que é utilizada diariamente por alguns funcionários e temos também a sala de reuniões.',analise:'Ocupação integral.',mercado:'Liquidez do imóvel é BAIXA (segundo o laudo de avaliações finalidade alienação número 260160120).',potencial:'O laudo 260160120 não apresentou parâmetros construtivos. Não localizado material na internet para definição do potencial construtivo. Prejudicado — existência de edificações de mais de dois pavimentos na região, indicando possível potencial construtivo.',acessibilidade:'Dependência acessível.',avcb:'A dependência não possui AVCB vigente.',padrao:'Varejo 2.0',obrasScap:'90992643012 — Manutenção no telhado: surgimento de goteiras em chuvas fortes.\n90992594670 — Subestação: OS 250161710, envolvendo transformador provisório.',fluxo:'Sem registros relevantes.',rede:'Sem registros relevantes.',planejamento:'Sem registros relevantes.',projetos:'2026-002259 PPCI / AVCB RENOVAÇÃO;\n2026001687 REFORMA DE TELHADO COBERTURA.',benfeitorias:'Sinais de infiltração.',documentos:[['Laudo de Avaliação final. Alienação','260160120','13/10/2026'],['Laudo de Avaliação final. Locação','260160120','13/10/2026'],['Laudo Circunstanciado','260160313','20/10/2026'],['Certidão de inteiro teor','2.001','07/08/2025'],['Certidão Negativa','001080000','2025'],['AVCB - CLCB','-','-'],['Projetos em DWG (mapoteca)','','']].map(x=>({nome:canonicalDoc(x[0]),descricao:[x[1]&&'Registro: '+x[1],x[2]&&'Data: '+x[2]].filter(Boolean).join(' | ')})),areas:[['1º Andar','Banco do Brasil','-','-','400,00','-','408,95','391,24','-','405,00'],['Térreo','Banco do Brasil','-','-','412,90','-','408,95','444,20','-','435,00'],['Subsolo','Banco do Brasil','-','-','135,00','-','130,00','137,30','-','-'],['Construída total','','947,90','947,90','947,90','947,90','947,90','972,74','948,00','-'],['Terreno','','988,00','988,00','-','988,00','988,00','988,00','988,00','988,00']].map(x=>Object.fromEntries(['pavimento','ocupacao',...LEGACY_AREA_KEYS].map((k,i)=>[k,x[i]])))});const vals=['3','988,00 m²','972,74 m²','947,90 m²','972,74 m²','100%','0,00 m²','SIM','-','-','-','-','-','-','-','NÃO','SIM','SIM','SIM','PREJUDICADO','SIM','NÃO','BAIXA'];d.resumo.forEach((x,i)=>x.valor=vals[i]);d.documentos=d.documentos.map(normalizeDocument);setupArea(d,{areas:d.areas});d.potencialStatus='Prejudicado';d.acessibilidadeStatus='Agencia acessível';d.liquidez='BAIXA';d.laudoAlienacaoNumero='260160120';return d}
 function el(tag,attrs={},children=[]){const e=document.createElement(tag);Object.entries(attrs).forEach(([k,v])=>{if(k==='class')e.className=v;else if(k==='text')e.textContent=v;else e.setAttribute(k,v)});children.forEach(c=>e.append(c));return e}
 // Máscaras locais, sem bibliotecas externas. Evitar remonta do formulário a cada tecla.
@@ -827,7 +845,7 @@ function formattedAddress(d){const street=[d.logradouro,d.numero].filter(Boolean
 function normalizeImportedData(parsed){
  const d={...blank(),...parsed};
  // Campos institucionais são imutáveis mesmo nos arquivos de versões anteriores.
- Object.assign(d,FIXED_HEADER);d.versao='1.85';d.revisao=String(parsed.revisao??parsed.numeroRevisao??'R0');
+ Object.assign(d,FIXED_HEADER);d.versao='1.95';d.revisao=String(parsed.revisao??parsed.numeroRevisao??'R0');
  d.dataConsultaInfra4all=String(parsed.dataConsultaInfra4all||'');
  d.resumoSManual=parsed.resumoSManual===true; // Ausente nos backups antigos: manter o preenchimento automático.
  d.responsaveisTecnicos=[0,1].map(i=>{
@@ -3285,5 +3303,231 @@ document.getElementById('newBtn').onclick=()=>{if(confirm('Criar novo relatório
 renderEditor();renderReport();fitPreviewWidth();
 autoInit().catch(error=>{console.error(error);autoNotice('Não foi possível inicializar o salvamento automático: '+error.message)});
 window.addEventListener('resize',fitPreviewWidth);
+// v1.95 - Extração local de fichas-extrato de avaliação (PDF com texto selecionável).
+// Sem bibliotecas externas: descompacta os fluxos de texto FlateDecode pelo navegador.
+const extractionFilePicker = document.getElementById('extractionFilePicker');
+const extractionOverlay = document.getElementById('extractionOverlay');
+const extractionResult = document.getElementById('extractionResult');
+const extractionApplyButton = document.getElementById('extractionApplyBtn');
+let pendingFichaExtrato = null;
+function closeExtractionDialog(){extractionOverlay.hidden=true;pendingFichaExtrato=null;extractionApplyButton.disabled=true;}
+document.getElementById('extractionCloseBtn').onclick=closeExtractionDialog;
+document.getElementById('extractionCancelBtn').onclick=closeExtractionDialog;
+extractionOverlay.addEventListener('pointerdown',event=>{if(event.target===extractionOverlay)closeExtractionDialog();});
+document.getElementById('extractionBtn').onclick=()=>extractionFilePicker.click();
+
+function pdfWinAnsiBytesToText(bytes){return new TextDecoder('windows-1252').decode(bytes);}
+function decodePdfLiteral(source){
+ const out=[];
+ for(let i=0;i<source.length;i++){
+  let ch=source.charCodeAt(i)&255;
+  if(ch!==92){out.push(ch);continue;}
+  const n=source.charAt(++i);
+  if(!n)break;
+  const escaped={'n':10,'r':13,'t':9,'b':8,'f':12,'(':40,')':41,'\\':92};
+  if(Object.prototype.hasOwnProperty.call(escaped,n)){out.push(escaped[n]);continue;}
+  if(n==='\r'||n==='\n'){if(n==='\r'&&source.charAt(i+1)==='\n')i++;continue;}
+  if(/[0-7]/.test(n)){
+   let digits=n;
+   for(let j=0;j<2&&/[0-7]/.test(source.charAt(i+1));j++)digits+=source.charAt(++i);
+   out.push(parseInt(digits,8)&255);continue;
+  }
+  out.push(n.charCodeAt(0)&255);
+ }
+ return pdfWinAnsiBytesToText(new Uint8Array(out)).replace(/\u00a0/g,' ');
+}
+function decodePdfHex(hex){
+ const clean=hex.replace(/\s+/g,'');const fixed=clean.length%2?clean+'0':clean;
+ const bytes=new Uint8Array(fixed.length/2);
+ for(let i=0;i<bytes.length;i++)bytes[i]=parseInt(fixed.slice(i*2,i*2+2),16)||0;
+ // Fichas com fonte hexadecimal de dois bytes: Unicode big-endian.
+ if(bytes.length>=2&&bytes[0]===0xfe&&bytes[1]===0xff){return new TextDecoder('utf-16be').decode(bytes.slice(2));}
+ return pdfWinAnsiBytesToText(bytes);
+}
+async function pdfStreamStrings(file){
+ const bytes=new Uint8Array(await file.arrayBuffer());
+ if(bytes.length<8||pdfWinAnsiBytesToText(bytes.slice(0,8)).indexOf('%PDF-')!==0)throw new Error('Arquivo não identificado como PDF.');
+ if(!('DecompressionStream' in window))throw new Error('Este navegador não permite descompactar PDFs localmente.');
+ // String de um caractere por byte para preservar os deslocamentos, mesmo em fluxos comprimidos.
+ const binary=pdfWinAnsiBytesToText(bytes);
+ const out=[];let cursor=0,streamCount=0;
+ const streamRE=/\bstream(?:\r\n|\n|\r)/g;
+ while(true){
+  const match=streamRE.exec(binary);if(!match)break;
+  const start=match.index+match[0].length,stop=binary.indexOf('endstream',start);
+  if(stop<0)break;
+  // Não procurar stream dentro de conteúdo comprimido que coincida com os caracteres da palavra.
+  streamRE.lastIndex=stop+9;
+  const objPos=binary.lastIndexOf(' obj',match.index);
+  const header=binary.slice(Math.max(0,objPos>=0?objPos:match.index-800),match.index);
+  if(/\/DCTDecode|\/JPXDecode|\/CCITTFaxDecode/.test(header))continue;
+  if(!/\/FlateDecode/.test(header)&&/\/Filter\b/.test(header))continue;
+  let content=bytes.slice(start,stop);
+  // O marcador endstream vem depois de um \r ou \n, que não integra os dados comprimidos.
+  if(content.length&&content[content.length-1]===10)content=content.slice(0,-1);
+  if(content.length&&content[content.length-1]===13)content=content.slice(0,-1);
+  if(/\/FlateDecode/.test(header)){
+   try{
+    const decoded=new Blob([content]).stream().pipeThrough(new DecompressionStream('deflate'));
+    content=new Uint8Array(await new Response(decoded).arrayBuffer());
+   }catch(error){continue;}
+  }
+  const source=pdfWinAnsiBytesToText(content);
+  if(!/\bBT\b/.test(source)||!/(?:Tj|TJ)\b/.test(source))continue;
+  out.push(source);streamCount++;
+ }
+ if(!streamCount)throw new Error('Não foi possível ler texto deste PDF. É necessário um PDF com texto selecionável, não digitalizado como imagem.');
+ return out;
+}
+function pdfExtractTextRows(sources){
+ const result=[];
+ for(const source of sources){
+  const items=[];const blockRE=/\bBT\b([\s\S]*?)\bET\b/g;let block;
+  while((block=blockRE.exec(source))){
+   const expr=block[1];
+   let x=0,y=0;
+   const tm=[...expr.matchAll(/([-+\d.]+)\s+([-+\d.]+)\s+([-+\d.]+)\s+([-+\d.]+)\s+([-+\d.]+)\s+([-+\d.]+)\s+Tm\b/g)];
+   const td=[...expr.matchAll(/([-+\d.]+)\s+([-+\d.]+)\s+Td\b/g)];
+   if(tm.length){x=Number(tm.at(-1)[5]);y=Number(tm.at(-1)[6]);}
+   else if(td.length){x=Number(td.at(-1)[1]);y=Number(td.at(-1)[2]);}
+   const chunks=[];
+   // Suporta cadeias literais, strings hexadecimais e matrizes de texto TJ.
+   const textRE=/\(((?:\\[\s\S]|[^\\)])*)\)|<([0-9A-Fa-f\s]{4,})>/g;
+   let m;
+   while((m=textRE.exec(expr))){
+    chunks.push(m[1]!==undefined?decodePdfLiteral(m[1]):decodePdfHex(m[2]));
+   }
+   const txt=chunks.join('').replace(/\s+/g,' ').trim();
+   if(txt&&Number.isFinite(x)&&Number.isFinite(y))items.push({x,y,text:txt});
+  }
+  items.sort((a,b)=>b.y-a.y||a.x-b.x);
+  const rows=[];
+  for(const it of items){
+   const last=rows.at(-1);
+   if(last&&Math.abs(last.y-it.y)<=2.5){last.parts.push(it);}
+   else rows.push({y:it.y,parts:[it]});
+  }
+  for(const row of rows){row.parts.sort((a,b)=>a.x-b.x);result.push(row);}
+ }
+ return result;
+}
+function fichaNormalize(text){return String(text||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim().toLowerCase();}
+function fichaValueFromRows(rows,label){
+ const wanted=fichaNormalize(label);
+ for(const row of rows){
+  const parts=row.parts||[];
+  for(let j=0;j<parts.length;j++){
+   const raw=String(parts[j].text||'').trim();
+   const colon=raw.indexOf(':');
+   if(colon<0||fichaNormalize(raw.slice(0,colon))!==wanted)continue;
+   const inline=raw.slice(colon+1).trim();
+   if(inline)return inline;
+   const next=parts[j+1];
+   if(next&&!/^.{1,36}:\s*(?:$|\S)/.test(next.text))return next.text.trim();
+   if(next&&!next.text.includes(':'))return next.text.trim();
+  }
+ }
+ return '';
+}
+function fichaExtratoFields(rows){
+ const get=(...names)=>names.map(n=>fichaValueFromRows(rows,n)).find(Boolean)||'';
+ const raw={
+  solicitacao:get('Solicitação'),valor:get('Valor do Bem'),proprietario:get('Proprietário'),
+  latitude:get('Latitude'),longitude:get('Longitude'),endereco:get('Endereço'),
+  bairro:get('Bairro'),municipio:get('Cidade'),uf:get('UF'),bemEdificacao:get('Código do bem'),
+  liquidez:get('Liquidez do bem'),laudo:get('Nr. Laudo','Nº Laudo','Número do Laudo'),
+  dataLaudo:get('Data do Laudo')
+ };
+ // Proprietário do BB: '6795-GUARACAI,SP' ou '6795-00 NOME DA DEPENDÊNCIA UF'.
+ const prop=raw.proprietario.replace(/\s+/g,' ').trim();
+ const prefix=prop.match(/^\s*(\d{4})(?:\s*[-–]\s*\d{2})?\s*[-– ]\s*(.+)$/);
+ if(prefix){
+  raw.prefixo=prefix[1];
+  let tail=prefix[2].trim();
+  const ufMatch=tail.match(/(?:,\s*|\s+)([A-Z]{2})\s*$/i);
+  if(ufMatch){raw.ufProprietario=ufMatch[1].toUpperCase();tail=tail.slice(0,ufMatch.index).trim();}
+  raw.dependencia=tail.replace(/\s*[-–]\s*$/,'').trim();
+ }
+ if(raw.endereco){
+  const address=raw.endereco.replace(/\s*,?\s*(?:null|undefined)\s*$/i,'').trim();
+  const match=address.match(/^(.+?),\s*(\d+[A-Za-z\/-]*)\s*(?:,\s*(.*))?$/);
+  if(match){raw.logradouro=match[1].trim();raw.numero=match[2];raw.complemento=match[3]&&!/^(?:null|undefined|-)$/i.test(match[3].trim())?match[3].trim():'';}
+  else {raw.logradouro=address;}
+ }
+ const l=fichaNormalize(raw.liquidez);
+ raw.liquidez= l==='alta'?'ALTA':l==='media'?'MÉDIA':l==='baixa'?'BAIXA':'';
+ const coordinate=v=>{const num=Number(String(v).replace(/[°º]/g,'').replace(',','.'));return Number.isFinite(num)&&String(v).trim()?num.toFixed(6)+'°':''};
+ raw.latitude=coordinate(raw.latitude);raw.longitude=coordinate(raw.longitude);
+ const m=String(raw.valor).match(/(?:R\$\s*)?([\d.,]+)/);
+ raw.valor=m&&areaNumber(m[1])!==null?areaFormatted(areaNumber(m[1])):'';
+ raw.uf=(BRAZIL_STATES.includes(String(raw.uf).trim().toUpperCase())?String(raw.uf).trim().toUpperCase():raw.ufProprietario||'');
+ raw.laudo=String(raw.laudo).match(/\d{5,}/)?.[0]||'';
+ raw.dataLaudo=String(raw.dataLaudo).match(/\b\d{2}\/\d{2}\/\d{4}\b/)?.[0]||'';
+ return raw;
+}
+function fichaImportChanges(raw){
+ const assignments=[
+  ['numeroQL',raw.solicitacao,'Solicitação → Número do QL'],
+  ['valorImovel',raw.valor,'Valor do Bem → Valor do imóvel (R$)'],
+  ['prefixo',raw.prefixo,'Proprietário → Prefixo'],
+  ['dependencia',raw.dependencia,'Proprietário → Nome da dependência'],
+  ['enderecoUf',raw.uf,'Proprietário / UF → UF'],
+  ['latitude',raw.latitude,'Latitude'],['longitude',raw.longitude,'Longitude'],
+  ['logradouro',raw.logradouro,'Endereço → Logradouro'],
+  ['numero',raw.numero,'Endereço → Número'],
+  ['complemento',raw.complemento,'Endereço → Complemento'],
+  ['bairro',raw.bairro,'Bairro'],['municipio',raw.municipio,'Cidade → Município'],
+  ['bemEdificacao',raw.bemEdificacao,'Código do Bem → Número do bem edificação'],
+  ['liquidez',raw.liquidez,'Liquidez do bem → Liquidez'],
+  ['laudoAlienacaoNumero',raw.laudo,'Número do laudo na situação mercadológica']
+ ].filter(([key,value])=>String(value??'').trim()!==''&&!(key==='prefixo'&&!/^\d{4}$/.test(value)));
+ const desc=raw.laudo&&raw.dataLaudo?`${raw.laudo} - ${raw.dataLaudo}`:'';
+ if(desc)assignments.push(['__documento',desc,'Documentação fornecida: Laudo de avaliação final alienação']);
+ return assignments;
+}
+function renderFichaPreview(file,changes){
+ extractionResult.replaceChildren();
+ const header=document.createElement('p');header.className='extraction-summary';header.textContent=`Arquivo: ${file.name} • ${changes.length} informações identificadas.`;extractionResult.append(header);
+ const table=document.createElement('table');table.className='extraction-table';
+ for(const [key,value,label] of changes){
+  const tr=document.createElement('tr');const th=document.createElement('th'),td=document.createElement('td');
+  th.textContent=label;td.textContent=value;tr.append(th,td);table.append(tr);
+ }
+ extractionResult.append(table);
+ const note=document.createElement('p');note.className='autosave-help';note.textContent='Campos não localizados serão preservados. A documentação será adicionada ao item 1, sem duplicar uma linha idêntica.';extractionResult.append(note);
+}
+extractionFilePicker.addEventListener('change',async e=>{
+ const file=e.target.files?.[0];e.target.value='';if(!file)return;
+ extractionOverlay.hidden=false;extractionApplyButton.disabled=true;pendingFichaExtrato=null;
+ extractionResult.textContent='Lendo o arquivo PDF localmente...';
+ try{
+  const rows=pdfExtractTextRows(await pdfStreamStrings(file));
+  const raw=fichaExtratoFields(rows),changes=fichaImportChanges(raw);
+  if(changes.length<3||!raw.laudo&&!raw.solicitacao&&!raw.bemEdificacao)throw new Error('Não foram encontrados campos suficientes de uma Ficha Extrato compatível.');
+  pendingFichaExtrato={file,raw,changes};renderFichaPreview(file,changes);extractionApplyButton.disabled=false;
+ }catch(error){
+  console.error('Extração da ficha:',error);
+  extractionResult.textContent=`Não foi possível extrair os campos: ${error.message}`;
+ }
+});
+extractionApplyButton.addEventListener('click',()=>{
+ const pending=pendingFichaExtrato;if(!pending)return;
+ const overrides=pending.changes.filter(([key,value])=>key!=='__documento'&&String(data[key]??'').trim()&&String(data[key]).trim()!==String(value).trim());
+ if(overrides.length&&!confirm(`A extração substituirá ${overrides.length} campo(s) já preenchido(s). Os demais campos do formulário serão mantidos. Deseja continuar?`))return;
+ const changes=pending.changes;
+ for(const [key,value] of changes){
+  if(key==='__documento'){
+   const nome=DOCUMENT_TYPES[0];
+   if(!data.documentos.some(doc=>canonicalDoc(doc.nome)===nome&&String(doc.descricao||'').trim()===value))data.documentos.push({nome,descricao:value});
+  }else data[key]=value;
+ }
+ closeExtractionDialog();
+ // Não excluir fotografias, áreas e registros anteriores; atualizar os controles e a prévia.
+ syncSummaryFields();renderEditor();renderReport();updateEditorLocationMap();
+ status(`${changes.length} informações extraídas da Ficha Extrato. Confira os campos e a documentação fornecida.`);
+ const g=document.querySelector('#formGroups > details.group:nth-child(2)');
+ if(g){g.open=true;groupOpenState[1]=true;}
+});
+
 </script>
 </body></html>
