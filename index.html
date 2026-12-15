@@ -120,6 +120,10 @@ html,body,.preview,#report,.sheet,.editor,#formGroups{overflow-anchor:none!impor
 /* 1.37 — dois responsáveis antes da identificação; data de consulta no item 7. */
 .responsaveis-panel{border:1px solid #d7e3ec;border-radius:9px;background:#f8fbff;padding:12px;margin:0 0 14px}
 .responsaveis-title{margin:0 0 10px;font-size:16px;color:var(--navy)}
+/* 1.93 — seção de responsáveis recolhível, com o estado preservado durante a edição. */
+details.responsaveis-panel > summary.responsaveis-title{cursor:pointer;font-weight:700;margin:0;line-height:1.4}
+details.responsaveis-panel[open] > summary.responsaveis-title{margin-bottom:12px}
+details.responsaveis-panel > summary.responsaveis-title:focus-visible{outline:2px solid #005aa0;outline-offset:3px;border-radius:3px}
 .responsaveis-groups{display:grid;gap:10px}
 .responsavel-row{display:grid;grid-template-columns:minmax(120px,1fr) minmax(0,2fr);gap:10px}
 .invalid-matricula{border-color:#c0392b!important;background:#fff7f6!important}
@@ -553,6 +557,7 @@ const SUMMARY_SELECT_LABELS=[...SUMMARY_PENDING_LABELS,...SUMMARY_BINARY_LABELS,
 const SUMMARY_AREA_LABELS=[SUMMARY_LABELS[1],SUMMARY_LABELS[2],SUMMARY_LABELS[3]];
 const SUMMARY_EDITABLE_AREAS=[SUMMARY_LABELS[4],SUMMARY_LABELS[6]];
 const SUMMARY_WORKS_LABEL=SUMMARY_LABELS[17]; // Linha R: opção de edição manual, com retorno ao valor automático do item 7.
+const SUMMARY_IMPROVEMENTS_LABEL=SUMMARY_LABELS[18]; // Linha S: opção de resposta manual, com retorno ao valor automático do item 8.
 
 
 const SUMMARY_SELECT_VALUES=['-','SIM','Pendente'];
@@ -674,7 +679,7 @@ function syncSummaryFields(){
   let item=data.resumo.find(r=>r.rotulo===label);
   if(!item){item={rotulo:label,valor:''};data.resumo.push(item)}
   // A linha R conserva a escolha feita no quadro-resumo, mesmo que o item 7 seja modificado.
-  if(label===SUMMARY_WORKS_LABEL&&data.resumoRManual)continue;
+  if((label===SUMMARY_WORKS_LABEL&&data.resumoRManual)||(label===SUMMARY_IMPROVEMENTS_LABEL&&data.resumoSManual))continue;
   item.valor=value;
  }
  data.qtdPavimentos=data.areas?.length??0;
@@ -756,7 +761,7 @@ function item4ContatoEditor(){
  return container;
 }
 let data=blank(),handle=null;
-function blank(){const d={versao:'1.85',revisao:'R0',...FIXED_HEADER,dataParecer:new Date().toLocaleDateString('en-CA'),subordinada:'00',dataScap:'',mciCliente:'',numeroQL:'',valorImovel:'',logradouro:'',numero:'',complemento:'',bairro:'',municipio:'',enderecoUf:'',cep:'',documentos:[],areas:[],areaColunas:[{id:'area_principal',titulo:'Área (m²)'}],areaTerreno:{},areaTotaisEditados:{},qtdPavimentos:0,observacoesResumo:'',dataConsultaInfra4all:'',responsaveisTecnicos:[{matricula:'',nome:''},{matricula:'',nome:''}],benfeitoriasRegistros:[],resumoRManual:false,retornoAgencia:'',justificativaRetorno:'',areasSubutilizadasStatus:'',fotos:[],subitensAnalise:[],obrasRegistros:{obrasScap:[],fluxo:[],rede:[],planejamento:[],projetos:[]},historicoEdicao:[],potencialStatus:'',acessibilidadeStatus:'',avcbStatus:'',avcbVigencia:'',locationMapDataUrl:'',locationMapKey:'',locationMapError:'',locationMapSource:'',locationMapCredit:'',locationMapZoom:16,resumo:SUMMARY_LABELS.map(rotulo=>({rotulo,valor:''}))};ensureSummaryChoices(d);return d}
+function blank(){const d={versao:'1.85',revisao:'R0',...FIXED_HEADER,dataParecer:new Date().toLocaleDateString('en-CA'),subordinada:'00',dataScap:'',mciCliente:'',numeroQL:'',valorImovel:'',logradouro:'',numero:'',complemento:'',bairro:'',municipio:'',enderecoUf:'',cep:'',documentos:[],areas:[],areaColunas:[{id:'area_principal',titulo:'Área (m²)'}],areaTerreno:{},areaTotaisEditados:{},qtdPavimentos:0,observacoesResumo:'',dataConsultaInfra4all:'',responsaveisTecnicos:[{matricula:'',nome:''},{matricula:'',nome:''}],benfeitoriasRegistros:[],resumoRManual:false,resumoSManual:false,retornoAgencia:'',justificativaRetorno:'',areasSubutilizadasStatus:'',fotos:[],subitensAnalise:[],obrasRegistros:{obrasScap:[],fluxo:[],rede:[],planejamento:[],projetos:[]},historicoEdicao:[],potencialStatus:'',acessibilidadeStatus:'',avcbStatus:'',avcbVigencia:'',locationMapDataUrl:'',locationMapKey:'',locationMapError:'',locationMapSource:'',locationMapCredit:'',locationMapZoom:16,resumo:SUMMARY_LABELS.map(rotulo=>({rotulo,valor:''}))};ensureSummaryChoices(d);return d}
 function example(){let d=blank();Object.assign(d,{dataParecer:'2026-11-06',scap:'90552675426',prefixo:'0938',subordinada:'00',dependencia:'JUNQUEIRÓPOLIS',logradouro:'Praça Álvaro Oliveira Junqueira',numero:'85',complemento:'',bairro:'Centro',municipio:'Junqueirópolis',enderecoUf:'SP',cep:'17890-008',descricao:'Imóvel comercial de três pavimentos (subsolo, térreo e 1º andar).',bemTerreno:'1022124',bemEdificacao:'1022125',perfil:'C',archibus:'SP0000193_001',latitude:'-21.511303',longitude:'-51.435462',retornoAgencia:'SIM',areasSubutilizadasStatus:'SIM',contato:'ANA LUCIA PELEGRINO',cargo:'GER MODULO UA',dataContato:'2026-11-05',relato:'O prédio da Agência está sendo totalmente utilizado pela Agência. Temos no subsolo uma sala de almoxarifado, que está ocupada com alguns móveis e documentos antigos, desde a fusão das Agências no nosso município. No segundo andar temos a sala de suporte que é utilizada diariamente por alguns funcionários e temos também a sala de reuniões.',analise:'Ocupação integral.',mercado:'Liquidez do imóvel é BAIXA (segundo o laudo de avaliações finalidade alienação número 260160120).',potencial:'O laudo 260160120 não apresentou parâmetros construtivos. Não localizado material na internet para definição do potencial construtivo. Prejudicado — existência de edificações de mais de dois pavimentos na região, indicando possível potencial construtivo.',acessibilidade:'Dependência acessível.',avcb:'A dependência não possui AVCB vigente.',padrao:'Varejo 2.0',obrasScap:'90992643012 — Manutenção no telhado: surgimento de goteiras em chuvas fortes.\n90992594670 — Subestação: OS 250161710, envolvendo transformador provisório.',fluxo:'Sem registros relevantes.',rede:'Sem registros relevantes.',planejamento:'Sem registros relevantes.',projetos:'2026-002259 PPCI / AVCB RENOVAÇÃO;\n2026001687 REFORMA DE TELHADO COBERTURA.',benfeitorias:'Sinais de infiltração.',documentos:[['Laudo de Avaliação final. Alienação','260160120','13/10/2026'],['Laudo de Avaliação final. Locação','260160120','13/10/2026'],['Laudo Circunstanciado','260160313','20/10/2026'],['Certidão de inteiro teor','2.001','07/08/2025'],['Certidão Negativa','001080000','2025'],['AVCB - CLCB','-','-'],['Projetos em DWG (mapoteca)','','']].map(x=>({nome:canonicalDoc(x[0]),descricao:[x[1]&&'Registro: '+x[1],x[2]&&'Data: '+x[2]].filter(Boolean).join(' | ')})),areas:[['1º Andar','Banco do Brasil','-','-','400,00','-','408,95','391,24','-','405,00'],['Térreo','Banco do Brasil','-','-','412,90','-','408,95','444,20','-','435,00'],['Subsolo','Banco do Brasil','-','-','135,00','-','130,00','137,30','-','-'],['Construída total','','947,90','947,90','947,90','947,90','947,90','972,74','948,00','-'],['Terreno','','988,00','988,00','-','988,00','988,00','988,00','988,00','988,00']].map(x=>Object.fromEntries(['pavimento','ocupacao',...LEGACY_AREA_KEYS].map((k,i)=>[k,x[i]])))});const vals=['3','988,00 m²','972,74 m²','947,90 m²','972,74 m²','100%','0,00 m²','SIM','-','-','-','-','-','-','-','NÃO','SIM','SIM','SIM','PREJUDICADO','SIM','NÃO','BAIXA'];d.resumo.forEach((x,i)=>x.valor=vals[i]);d.documentos=d.documentos.map(normalizeDocument);setupArea(d,{areas:d.areas});d.potencialStatus='Prejudicado';d.acessibilidadeStatus='Agencia acessível';d.liquidez='BAIXA';d.laudoAlienacaoNumero='260160120';return d}
 function el(tag,attrs={},children=[]){const e=document.createElement(tag);Object.entries(attrs).forEach(([k,v])=>{if(k==='class')e.className=v;else if(k==='text')e.textContent=v;else e.setAttribute(k,v)});children.forEach(c=>e.append(c));return e}
 // Máscaras locais, sem bibliotecas externas. Evitar remonta do formulário a cada tecla.
@@ -821,6 +826,7 @@ function normalizeImportedData(parsed){
  // Campos institucionais são imutáveis mesmo nos arquivos de versões anteriores.
  Object.assign(d,FIXED_HEADER);d.versao='1.85';d.revisao=String(parsed.revisao??parsed.numeroRevisao??'R0');
  d.dataConsultaInfra4all=String(parsed.dataConsultaInfra4all||'');
+ d.resumoSManual=parsed.resumoSManual===true; // Ausente nos backups antigos: manter o preenchimento automático.
  d.responsaveisTecnicos=[0,1].map(i=>{
   const r=Array.isArray(parsed.responsaveisTecnicos)?parsed.responsaveisTecnicos[i]:null;
   const raw=String(r?.matricula||'').trim();
@@ -1029,20 +1035,25 @@ function summaryReadonlyRow(item,index){
   if(isIdleArea){input.addEventListener('blur',()=>{const n=areaNumber(input.value);input.value=n===null||n===0?'0,00':areaFormatted(n);item.valor=n===null||n===0?'-':input.value+' m²';preserveEditScroll(renderReport)});}
   else attachAreaMask(input,value=>{item.valor=value?value+' m²':'-';preserveEditScroll(renderReport)});
   row.append(input);
- }else if(item.rotulo===SUMMARY_WORKS_LABEL){
+ }else if(item.rotulo===SUMMARY_WORKS_LABEL||item.rotulo===SUMMARY_IMPROVEMENTS_LABEL){
+  // Linhas R e S: o valor automático é substituído apenas quando a opção manual for escolhida.
+  const isWorks=item.rotulo===SUMMARY_WORKS_LABEL;
+  const manualKey=isWorks?'resumoRManual':'resumoSManual';
+  const sourceItem=isWorks?'7':'8';
   const select=el('select',{'aria-label':item.rotulo,class:'summary-choice'});
-  select.dataset.summaryWorks='1';
-  for(const [value,label] of [['auto','Automático (item 7)'],['SIM','SIM'],['NÃO','NÃO'],['-','-']]){
+  if(isWorks)select.dataset.summaryWorks='1';
+  else select.dataset.summaryImprovements='1';
+  for(const [value,label] of [['auto',`Automático (item ${sourceItem})`],['SIM','SIM'],['NÃO','NÃO'],['-','-']]){
    select.append(el('option',{value,text:label}));
   }
-  select.value=data.resumoRManual?(['SIM','NÃO','-'].includes(item.valor)?item.valor:'-'):'auto';
-  select.title='Escolha SIM, NÃO ou - para editar a linha R; Automático utiliza os registros do item 7.';
+  select.value=data[manualKey]?(['SIM','NÃO','-'].includes(item.valor)?item.valor:'-'):'auto';
+  select.title=`Escolha SIM, NÃO ou - para editar a linha ${isWorks?'R':'S'}; Automático utiliza os registros do item ${sourceItem}.`;
   select.onchange=()=>{
    if(select.value==='auto'){
-    data.resumoRManual=false;
+    data[manualKey]=false;
     syncSummaryFields();
    }else{
-    data.resumoRManual=true;
+    data[manualKey]=true;
     item.valor=select.value;
    }
    preserveEditScroll(renderReport);
@@ -1289,11 +1300,16 @@ const RESPONSAVEL_POR_MATRICULA=new Map(RESPONSAVEIS_SUGESTOES);
 const normalizeResponsavelNome=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().replace(/\s+/g,' ').toLocaleUpperCase('pt-BR');
 const RESPONSAVEL_POR_NOME=new Map(RESPONSAVEIS_SUGESTOES.map(([mat,nome])=>[normalizeResponsavelNome(nome),mat]));
 // Responsáveis identificados por matrícula F + 7 números. Exibidos após o item 9.
+let responsaveisOpenState=false;
 function renderResponsaveisEditor(){
  const mount=document.getElementById('responsaveisEditor');if(!mount)return;
+ const previousPanel=mount.querySelector('details.responsaveis-panel');
+ if(previousPanel)responsaveisOpenState=previousPanel.open;
  mount.replaceChildren();
- const panel=el('section',{class:'responsaveis-panel'});
- panel.append(el('h3',{class:'responsaveis-title',text:'Responsáveis pelo parecer'}));
+ const panel=el('details',{class:'responsaveis-panel'});
+ panel.open=responsaveisOpenState;
+ panel.addEventListener('toggle',()=>{if(panel.isConnected)responsaveisOpenState=panel.open});
+ panel.append(el('summary',{class:'responsaveis-title',text:'Responsáveis pelo parecer'}));
  const groups=el('div',{class:'responsaveis-groups'});
  const matriculasLista=el('datalist',{id:'sugestoesMatriculas'});
  const nomesLista=el('datalist',{id:'sugestoesNomes'});
