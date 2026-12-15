@@ -329,10 +329,12 @@ textarea{ text-align:justify; overflow-wrap:normal; word-break:normal; hyphens:n
 .main-menu-list .btn.primary{background:#fcfc30;color:#153449}
 .main-menu-list .btn.primary:hover{background:#f1e900;border-color:#e0d500}
 .main-menu-list .btn:disabled{opacity:.6;cursor:progress}
+.main-menu-list .btn[hidden]{display:none!important}
+.main-menu-list a.btn{text-decoration:none;box-sizing:border-box;cursor:pointer}
 .main-menu-separator{height:1px;background:#d7e1e9;margin:5px 3px}
 @media(max-width:540px){.toolbar{gap:11px;padding:10px 12px}.brand{font-size:14px}.main-menu-trigger{font-size:13px;padding:8px 11px}}
 
-/* 1.85 — Configuração do salvamento automático, independente da área de edição. */
+/* 1.87 — Configurações e destinos de salvamento, independentes da área de edição. */
 .autosave-overlay{position:fixed;inset:0;z-index:5200;background:#0b253bb8;display:grid;place-items:center;padding:16px}
 .autosave-overlay[hidden]{display:none!important}
 .autosave-dialog{width:min(580px,100%);max-height:min(92vh,850px);overflow:auto;border-radius:12px;background:#fff;color:#1c2935;
@@ -353,10 +355,37 @@ textarea{ text-align:justify; overflow-wrap:normal; word-break:normal; hyphens:n
 .autosave-bottom .btn{font-size:13px}
 .autosave-notice{border:1px solid #cddde8;border-radius:7px;background:#f2f7fa;padding:10px 12px;color:#2d4b60;
  font-size:12px;margin-top:13px;overflow-wrap:anywhere;white-space:pre-wrap}
-.autosave-secondary{border-top:1px solid #e0e7ec;padding-top:13px;margin-top:16px}
-.autosave-secondary .btn{margin:4px 6px 4px 0}
-.autosave-secondary-title{font-size:13px;font-weight:bold;color:#003857;margin-bottom:6px}
 @media(max-width:550px){.autosave-dialog{padding:15px}.autosave-bottom .btn{flex:1 1 auto}}
+.autosave-browser-panel{margin-top:12px;border:1px solid #c4d7e6;background:#f4f9fd;padding:12px;border-radius:8px;font-size:12px;line-height:1.5}
+.autosave-browser-panel p{margin:8px 0 12px}
+.autosave-browser-panel .autosave-check{font-size:12px;align-items:flex-start}
+.autosave-browser-panel .autosave-check input{margin-top:1px}
+.autosave-browser-panel[hidden],.pdf-viewer-action[hidden],.pdf-mode-actions [hidden]{display:none!important}
+.pdf-mode-actions{display:flex;flex-wrap:wrap;gap:10px;margin:15px 0 10px}
+.pdf-mode-actions .btn{flex:1 1 210px;text-align:center;white-space:normal}
+.pdf-viewer-action{padding:12px;border:1px solid #bdd3e2;border-radius:8px;background:#f5fafd;margin-top:12px}
+.pdf-viewer-action .btn{display:inline-flex;text-decoration:none;align-items:center;justify-content:center}
+.pdf-viewer-action .autosave-help{margin-top:10px}
+
+/* 1.90 — indicador do salvamento automático na barra superior. */
+.autosave-top-indicator[hidden]{display:none!important}
+.autosave-top-indicator{
+ margin-left:auto;display:inline-flex;align-items:center;gap:9px;
+ padding:6px 11px;border:1px solid rgba(255,255,255,.32);border-radius:8px;
+ background:rgba(255,255,255,.09);color:#fff;min-height:42px;
+ max-width:min(390px,58vw);line-height:1.25
+}
+.autosave-top-dot{height:10px;width:10px;flex:0 0 10px;border-radius:50%;
+ background:#8ae5ab;box-shadow:0 0 0 3px rgba(138,229,171,.15)}
+.autosave-top-text{display:flex;flex-direction:column;gap:2px;min-width:0}
+.autosave-top-text strong{font-size:12px;font-weight:700;color:#fff}
+.autosave-top-text small{font-size:10px;color:#dceaf1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.autosave-top-indicator[data-state="saving"] .autosave-top-dot{background:#ffe17a;box-shadow:0 0 0 3px rgba(255,225,122,.2);animation:auto-saving-pulse 1.2s ease-in-out infinite}
+.autosave-top-indicator[data-state="warning"] .autosave-top-dot{background:#ffc16b;box-shadow:0 0 0 3px rgba(255,193,107,.17)}
+.autosave-top-indicator[data-state="error"] .autosave-top-dot{background:#ff8991;box-shadow:0 0 0 3px rgba(255,137,145,.17)}
+@keyframes auto-saving-pulse{50%{opacity:.48;transform:scale(.8)}}
+@media(prefers-reduced-motion:reduce){.autosave-top-indicator .autosave-top-dot{animation:none!important}}
+@media(max-width:700px){.toolbar{flex-wrap:wrap}.autosave-top-indicator{max-width:none;flex:1 1 100%;margin-left:0}.autosave-top-text small{white-space:normal}}
 </style><style id="padrao-fonte-botoes-v183">
 /* 1.83 — tipografia uniforme para todos os controles de ação, sem modificar o restante da interface. */
 :root { --button-font-size: 13px; }
@@ -373,37 +402,42 @@ input[type="button"], input[type="submit"], input[type="reset"],
   <nav class="main-menu-list" aria-label="Ações do parecer">
    <button class="btn" id="newBtn" type="button">Novo</button>
    <button class="btn" id="openBkpBtn" type="button">Abrir</button>
-   <button class="btn" id="saveBkpBtn" type="button">Salvar</button>
-   <button class="btn primary" id="pdfBtn" type="button">Gerar PDF</button>
+   <button class="btn" id="saveBkpBtn" type="button">Baixar BackUp</button>
+   <button class="btn primary" id="pdfBtn" type="button">Salvar PDF</button>
    <div class="main-menu-separator" role="separator"></div>
    <button class="btn" id="expandAllBtn" type="button">Abrir todos os itens</button>
    <button class="btn" id="togglePreviewBtn" type="button" aria-pressed="false" aria-controls="report">Mostrar prévia</button>
    <div class="main-menu-separator" role="separator"></div>
-   <button class="btn" id="configBtn" type="button" aria-haspopup="dialog" aria-controls="autosaveOverlay">Configuração</button>
+   <button class="btn" id="configBtn" type="button" aria-haspopup="dialog" aria-controls="autosaveOverlay" hidden>Configurações</button>
+   <a class="btn" href="https://prestoprestopresto.github.io/vls_croqui/" target="_blank" rel="noopener noreferrer">Croqui</a>
+   <a class="btn" href="https://prestoprestopresto.github.io/editor_dwg/" target="_blank" rel="noopener noreferrer">Editor DWG</a>
   </nav>
  </details>
- <div class="brand">PARECER TÉCNICO <small>Versão 1.85</small></div>
+ <div class="brand">PARECER TÉCNICO <small>Versão 1.91</small></div>
+ <div id="autosaveTopIndicator" class="autosave-top-indicator" data-state="active" hidden role="status" aria-live="polite" aria-atomic="true" title="Salvamento automático ativado">
+  <span class="autosave-top-dot" aria-hidden="true"></span>
+  <span class="autosave-top-text"><strong id="autosaveTopLabel">Salvamento automático ativo</strong><small id="autosaveTopDetail">Aguardando a próxima cópia</small></span>
+ </div>
 </div><input id="bkpPicker" type="file" accept=".bkp,.json,application/json" hidden>
 <div id="autosaveOverlay" class="autosave-overlay" hidden>
  <section class="autosave-dialog" role="dialog" aria-modal="true" aria-labelledby="autosaveTitle" aria-describedby="autosaveDescription">
-  <div class="autosave-head"><h2 id="autosaveTitle">Configuração</h2><button id="autosaveCloseBtn" class="autosave-close" type="button" aria-label="Fechar configurações">✕</button></div>
+  <div class="autosave-head"><h2 id="autosaveTitle">Configurações</h2><button id="autosaveCloseBtn" class="autosave-close" type="button" aria-label="Fechar configurações">✕</button></div>
   <p class="autosave-intro" id="autosaveDescription">Defina como o formulário será salvo automaticamente, incluindo fotografias, anotações e todos os demais dados do arquivo BKP.</p>
   <div class="autosave-row"><label class="autosave-check" for="autosaveEnabled"><input id="autosaveEnabled" type="checkbox"> Ativar salvamento automático do formulário</label></div>
   <div class="autosave-row"><label for="autosaveMinutes">Tempo entre os salvamentos (minutos)</label><input id="autosaveMinutes" type="number" min="1" max="120" step="1" value="5"><p class="autosave-help">Intervalo de 1 a 120 minutos. O salvamento ocorre enquanto o site estiver aberto.</p></div>
-  <div class="autosave-row"><label>Pasta para as cópias automáticas</label><div class="autosave-dir-select"><button id="autosaveFolderBtn" class="btn" type="button">Selecionar / alterar pasta</button><button id="autosaveAuthorizeBtn" class="btn" type="button" hidden>Autorizar acesso à pasta</button><span class="autosave-dir-label" id="autosaveFolderLabel">Nenhuma pasta selecionada</span></div>
+  <div class="autosave-row"><label>Destino das cópias automáticas</label><div class="autosave-dir-select"><button id="autosaveFolderBtn" class="btn" type="button">Selecionar / alterar pasta</button><button id="autosaveAuthorizeBtn" class="btn" type="button" hidden>Autorizar acesso à pasta</button><span class="autosave-dir-label" id="autosaveFolderLabel">Nenhuma pasta selecionada</span></div>
    <p class="autosave-help" id="autosaveFolderHelp">Quando disponível, o navegador grava arquivos BKP com prefixo AUTO_ na pasta escolhida. Uma cópia de recuperação também é guardada localmente pelo navegador, quando permitido.</p>
+   <div id="autosaveBrowserFolderOptions" class="autosave-browser-panel" hidden>
+    <strong>Firefox — escolher a pasta dos backups</strong>
+    <p>Por segurança, o Firefox não permite que este HTML selecione diretamente uma pasta de gravação. Para definir a pasta: abra o menu ☰ do Firefox → <b>Configurações</b> → <b>Geral</b> → <b>Arquivos e aplicativos</b> → <b>Downloads</b> → <b>Salvar arquivos em</b> → <b>Procurar</b>.</p>
+    <label class="autosave-check" for="autosaveBrowserDownload"><input id="autosaveBrowserDownload" type="checkbox"> Também baixar o arquivo BKP automaticamente a cada intervalo</label>
+    <p class="autosave-help">Com esta opção, cada cópia será enviada à pasta definida nas configurações do Firefox, caso o navegador permita os downloads automáticos. Se estiver configurado para sempre perguntar onde salvar, poderá surgir uma janela a cada intervalo. A cópia no armazenamento interno continua sendo tentada independentemente desta opção.</p>
+   </div>
   </div>
   <div class="autosave-bottom">
-   <button id="autosaveApplyBtn" class="btn primary" type="button">Salvar configuração</button>
-   <button id="autosaveSaveNowBtn" class="btn" type="button">Salvar cópia agora</button>
+   <button id="autosaveApplyBtn" class="btn primary" type="button">Salvar configurações</button>
   </div>
   <div class="autosave-notice" id="autosaveNotice" role="status" aria-live="polite">Nenhum salvamento automático efetuado nesta sessão.</div>
-  <div class="autosave-secondary">
-   <div class="autosave-secondary-title">Recuperação de formulário</div>
-   <button id="autosaveRestoreBtn" type="button" class="btn">Restaurar última cópia</button>
-   <button id="autosaveExportBtn" type="button" class="btn">Baixar última cópia</button>
-   <p class="autosave-help">As cópias de recuperação ficam no armazenamento do navegador. Não são o mesmo que os arquivos gravados na pasta selecionada. Para abrir qualquer BKP da pasta, use Menu → Abrir.</p>
-  </div>
  </section>
 </div>
 <div id="backupDownloadNotice" class="backup-download-notice" hidden role="status">
@@ -1706,6 +1740,13 @@ function paintShape(ctx,shape,w,h,selected=false){
    ctx.fillStyle='#ffffff';ctx.strokeStyle='#0055a0';ctx.lineWidth=2;
    ctx.fillRect(x-6,y-6,12,12);ctx.strokeRect(x-6,y-6,12,12);
   }
+  if(shape.type==='arrow'){
+   for(const handle of [{x:shape.x1,y:shape.y1,fill:'#ffffff'},{x:shape.x2,y:shape.y2,fill:'#fcfc30'}]){
+    const hx=handle.x*w,hy=handle.y*h;
+    ctx.beginPath();ctx.arc(hx,hy,5.2,0,Math.PI*2);
+    ctx.fillStyle=handle.fill;ctx.fill();ctx.strokeStyle='#0055a0';ctx.lineWidth=2;ctx.stroke();
+   }
+  }
  }
  ctx.restore();
 }
@@ -1963,14 +2004,39 @@ function updateCropDrag(s,p){
  s.crop={x:l,y:t,w:r-l,h:b-t};
 }
 function editorVertexDistance(a,b){return Math.hypot((a.x-b.x)*(imageEditorCanvas.width||740),(a.y-b.y)*(imageEditorCanvas.height||450))}
+function editorPointInPixels(p){return {x:(p.x||0)*(imageEditorCanvas.width||740),y:(p.y||0)*(imageEditorCanvas.height||450)}}
+function editorDistanceToSegment(p,a,b){
+ const pp=editorPointInPixels(p),aa=editorPointInPixels(a),bb=editorPointInPixels(b);
+ const dx=bb.x-aa.x,dy=bb.y-aa.y;
+ if(Math.abs(dx)<1e-6&&Math.abs(dy)<1e-6)return Math.hypot(pp.x-aa.x,pp.y-aa.y);
+ const t=Math.max(0,Math.min(1,((pp.x-aa.x)*dx+(pp.y-aa.y)*dy)/(dx*dx+dy*dy)));
+ const qx=aa.x+t*dx,qy=aa.y+t*dy;
+ return Math.hypot(pp.x-qx,pp.y-qy);
+}
+function editorCursorForHit(hit){
+ switch(hit?.mode){
+  case 'vertex': return 'crosshair';
+  case 'resize-text': return 'nwse-resize';
+  case 'arrow-start':
+  case 'arrow-end': return 'crosshair';
+  case 'move': return 'move';
+  default: return 'default';
+ }
+}
 function getEditHit(s,p){
  // Vértices e alças têm prioridade sobre o corpo da forma para facilitar ajustes finos.
  for(let i=s.shapes.length-1;i>=0;i--){
   const sh=s.shapes[i];
   if(sh.type==='freeform')for(let j=0;j<(sh.points||[]).length;j++)if(editorVertexDistance(p,sh.points[j])<=11)return {index:i,mode:'vertex',vertexIndex:j};
   if(sh.type==='text'&&editorVertexDistance(p,{x:sh.x+sh.w,y:sh.y+sh.h})<=12)return {index:i,mode:'resize-text'};
+  if(sh.type==='arrow'){
+   if(editorVertexDistance(p,{x:sh.x1,y:sh.y1})<=12)return {index:i,mode:'arrow-start'};
+   if(editorVertexDistance(p,{x:sh.x2,y:sh.y2})<=12)return {index:i,mode:'arrow-end'};
+   const tolerance=Math.max(9,(Number(sh.strokeWidth||3/740)*(imageEditorCanvas.width||740))+6);
+   if(editorDistanceToSegment(p,{x:sh.x1,y:sh.y1},{x:sh.x2,y:sh.y2})<=tolerance)return {index:i,mode:'move'};
+  }
  }
- for(let i=s.shapes.length-1;i>=0;i--){const b=shapeBounds(s.shapes[i]);
+ for(let i=s.shapes.length-1;i>=0;i--){const sh=s.shapes[i];if(sh.type==='arrow')continue;const b=shapeBounds(sh);
   if(p.x>=b.x-.014&&p.x<=b.x+b.w+.014&&p.y>=b.y-.014&&p.y<=b.y+b.h+.014)return {index:i,mode:'move'};
  }
  return {index:-1,mode:null};
@@ -2036,7 +2102,7 @@ imageEditorCanvas.addEventListener('pointerdown',e=>{
     editElement('editFontSize').value=Math.max(10,Math.min(48,Math.round(Number(sh.fontScale||16/740)*740)));
     editElement('editFontSizeValue').textContent=editElement('editFontSize').value+' px';
    }
-   imageEditorStatus(hit.mode==='vertex'?'Arraste o ponto para ajustar o polígono.':hit.mode==='resize-text'?'Arraste o canto para ajustar a largura e a altura da caixa.':'Arraste para mover o desenho selecionado.');
+   imageEditorStatus(hit.mode==='vertex'?'Arraste o ponto para ajustar o polígono.':hit.mode==='resize-text'?'Arraste o canto para ajustar a largura e a altura da caixa.':hit.mode==='arrow-start'?'Arraste a base da seta para alterar sua inclinação e o seu tamanho.':hit.mode==='arrow-end'?'Arraste a ponta da seta para alterar sua inclinação e o seu tamanho.':'Arraste para mover o desenho selecionado.');
   }
  }else if(tool==='freeform'){
   if(s.draft?.type==='freeform'&&s.polygonClicks){
@@ -2058,7 +2124,7 @@ imageEditorCanvas.addEventListener('pointermove',e=>{
   imageEditorCanvas.style.cursor=CROP_CURSORS[cropHitTest(s.crop,p)];return;
  }
  if(!s.dragStart){
-  if(tool==='move')imageEditorCanvas.style.cursor=getEditHit(s,p).index>=0?'move':'default';
+  if(tool==='move'){const hit=getEditHit(s,p);imageEditorCanvas.style.cursor=editorCursorForHit(hit);} 
   return;
  }
  const start=s.dragStart;
@@ -2067,12 +2133,13 @@ imageEditorCanvas.addEventListener('pointermove',e=>{
  else if(tool==='move'&&s.selected>=0){
   const sh=s.shapes[s.selected];
   if(s.editMode==='vertex'&&sh.type==='freeform'&&s.vertexIndex>=0)sh.points[s.vertexIndex]={x:p.x,y:p.y};
+  else if(s.editMode==='arrow-start'&&sh.type==='arrow'){sh.x1=clip01(p.x);sh.y1=clip01(p.y);}
+  else if(s.editMode==='arrow-end'&&sh.type==='arrow'){sh.x2=clip01(p.x);sh.y2=clip01(p.y);}
   else if(s.editMode==='resize-text'&&sh.type==='text'){
    sh.w=Math.max(.06,Math.min(1-sh.x,p.x-sh.x));
    sh.h=Math.max(.045,Math.min(1-sh.y,p.y-sh.y));
    sh.manualSize=true;autoFitTextShape(sh,imageEditorCanvas.width||740,imageEditorCanvas.height||450);
-  }else if(s.editMode==='move')moveShape(sh,p.x-start.x,p.y-start.y);
-  s.dragStart=p;
+  }else if(s.editMode==='move'){moveShape(sh,p.x-start.x,p.y-start.y);s.dragStart=p;}
  }
  else if(tool==='freeform'&&s.draft){
   const pts=s.draft.points,last=pts[pts.length-1];
@@ -2318,7 +2385,7 @@ galleryReport.addEventListener('click',e=>{
 function compressImage(file){return new Promise((resolve,reject)=>{const img=new Image(),url=URL.createObjectURL(file);img.onload=()=>{try{const scale=Math.min(1,1800/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale));c.getContext('2d').drawImage(img,0,0,c.width,c.height);resolve(c.toDataURL('image/jpeg',0.82))}catch(e){reject(e)}finally{URL.revokeObjectURL(url)}};img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('Formato de imagem não suportado'))};img.src=url})}
 // Arquivo BKP: JSON textual completo (inclui fotografias Base64, originais, camadas,
 // histórico, mapa e parâmetros do parecer). Somente o BKP permite recuperar a edição.
-function exportableParecerData(){const snapshot={...data,versao:'1.85'};delete snapshot.locationMapError;return snapshot}
+function exportableParecerData(){const snapshot={...data,versao:'1.91'};delete snapshot.locationMapError;return snapshot}
 function backupFileName(){return pdfFileBase().replace(/\.pdf$/i,'.bkp')}
 function backupBlob(){return new Blob([JSON.stringify(exportableParecerData(),null,2)],{type:'application/json;charset=utf-8'})}
 // No PDF, o anexo JSON preserva todo o conteúdo descritivo e as camadas vetoriais,
@@ -2367,18 +2434,33 @@ function saveBackup(){
   console.error('Erro no salvamento do BKP',error);
   status('Erro ao preparar o BKP: '+String(error?.message||error));
   alert('Não foi possível preparar o backup: '+String(error?.message||error));
- }finally{button.disabled=false;button.textContent='Salvar'}
+ }finally{button.disabled=false;button.textContent='Baixar BackUp'}
 }
 document.getElementById('backupNoticeClose').onclick=()=>{document.getElementById('backupDownloadNotice').hidden=true};
 window.addEventListener('beforeunload',()=>{if(activeBackupUrl)URL.revokeObjectURL(activeBackupUrl)});
 
-// v1.85 — Salvamento automático do mesmo BKP completo do botão "Salvar".
+// v1.86 — Salvamento automático do mesmo BKP completo do botão "Baixar BackUp".
 // File System Access API só pode ser autorizada por uma ação do usuário; quando
 // indisponível, guardamos cópias de recuperação no IndexedDB do navegador.
 const AUTO_DB_NAME='bb-parecer-autosave', AUTO_DB_VERSION=1;
 const AUTO_PREFS_FALLBACK='bb-parecer-autosave-preferencias-v1';
-const autoState={enabled:false,minutes:5,folder:null,dbAvailable:false,timer:null,saving:false,lastRun:'',initDone:false};
+const autoState={enabled:false,minutes:5,folder:null,browserDownload:false,dbAvailable:false,timer:null,saving:false,lastRun:'',initDone:false};
 const autoUI=id=>document.getElementById(id);
+// Mantém o aviso visível mesmo em navegadores sem o menu Configurações.
+function autoUpdateTopIndicator(mode='active', detail='', tooltip=''){
+ const indicator=autoUI('autosaveTopIndicator');
+ if(!indicator)return;
+ indicator.hidden=!(autoState.enabled&&autoState.initDone);
+ if(indicator.hidden)return;
+ indicator.dataset.state=mode;
+ const labels={active:'Salvamento automático ativo',saving:'Salvando formulário…',success:'Salvamento automático ativo',warning:'Atenção ao salvamento automático',error:'Erro no salvamento automático'};
+ autoUI('autosaveTopLabel').textContent=labels[mode]||labels.active;
+ const interval='A cada '+autoState.minutes+' min';
+ autoUI('autosaveTopDetail').textContent=detail||(
+  autoState.lastRun?interval+' • última cópia: '+autoState.lastRun:interval+' • aguardando a primeira cópia'
+ );
+ indicator.title=tooltip||(mode==='active'?'Salvamento automático ligado. '+interval+'.':'Salvamento automático: '+autoUI('autosaveTopDetail').textContent);
+}
 function autoNotice(message){
  autoUI('autosaveNotice').textContent=message;
 }
@@ -2415,19 +2497,23 @@ function autoReadFallbackPreferences(){
  try{return JSON.parse(localStorage.getItem(AUTO_PREFS_FALLBACK)||'null')}catch{return null}
 }
 function autoWriteFallbackPreferences(){
- try{localStorage.setItem(AUTO_PREFS_FALLBACK,JSON.stringify({enabled:autoState.enabled,minutes:autoState.minutes}))}catch{}
+ try{localStorage.setItem(AUTO_PREFS_FALLBACK,JSON.stringify({enabled:autoState.enabled,minutes:autoState.minutes,browserDownload:autoState.browserDownload}))}catch{}
 }
 function autoRenderSettings(){
  autoUI('autosaveEnabled').checked=autoState.enabled;
  autoUI('autosaveMinutes').value=autoState.minutes;
- autoUI('autosaveFolderLabel').textContent=autoState.folder?'Pasta: '+autoState.folder.name:'Nenhuma pasta selecionada';
+ autoUI('autosaveBrowserDownload').checked=autoState.browserDownload;
  const supportsPicker=typeof window.showDirectoryPicker==='function';
- autoUI('autosaveFolderBtn').disabled=!supportsPicker;
+ autoUI('autosaveFolderLabel').textContent=autoState.folder?'Pasta: '+autoState.folder.name
+  :supportsPicker?'Nenhuma pasta selecionada':autoState.browserDownload?'Downloads do navegador (destino definido no Firefox)':'Somente armazenamento interno do navegador';
+ // Nunca desabilitar: no Firefox o clique abre a alternativa para downloads.
+ autoUI('autosaveFolderBtn').disabled=false;
  autoUI('autosaveFolderBtn').textContent='Selecionar / alterar pasta';
  autoUI('autosaveAuthorizeBtn').hidden=!autoState.folder||!supportsPicker;
+ autoUI('autosaveBrowserFolderOptions').hidden=supportsPicker||!autoState.browserDownload;
  autoUI('autosaveFolderHelp').textContent=supportsPicker
   ? 'Os backups AUTO_*.bkp serão gravados na pasta escolhida, se a permissão estiver ativa. Ao reabrir o site, pode ser necessário autorizar a pasta novamente. Também tentamos manter uma cópia no navegador.'
-  : 'Este navegador não permite escolher uma pasta para gravação direta. O salvamento automático usará o armazenamento interno do navegador (quando disponível); use “Baixar última cópia” para obter o BKP, ou abra o site no Chrome ou Edge para escolher uma pasta.';
+  : 'No Firefox, a pasta é definida nas configurações de Downloads do navegador. Clique em “Selecionar / alterar pasta” para ver os passos e habilitar, se desejar, os downloads automáticos. Sem essa opção, o backup automático permanece no armazenamento interno, quando disponível.';
 }
 async function autoReadLatest(){
  const records=await autoDatabaseRequest('snapshots','getAll');
@@ -2456,11 +2542,21 @@ async function autoFolderPermission(){
 async function autoSaveSnapshot(trigger='timer'){
  if(autoState.saving)return;
  autoState.saving=true;
+ autoUpdateTopIndicator('saving','Gravando cópia do formulário…');
  const now=new Date();
- let storedBrowser=false,storedFolder=false,browserError=null,folderError=null,permission='none';
+ let storedBrowser=false,storedFolder=false,downloadRequested=false,browserError=null,folderError=null,permission='none';
  try{
   trackChanges();
   const blob=backupBlob(),filename=autoFilename(),savedAt=now.toISOString();
+  // No Firefox o destino físico fica sob o controle do próprio navegador.
+  // Download automático é opcional e pode exigir permissão do navegador.
+  if(autoState.browserDownload&&typeof window.showDirectoryPicker!=='function'){
+   try{
+    const suffix=now.toISOString().replace(/[-:]/g,'').replace('T','_').slice(0,15);
+    const uniqueName=filename.replace(/\.bkp$/i,'_'+suffix+'.bkp');
+    download(blob,uniqueName);downloadRequested=true;
+   }catch(error){browserError=error;console.warn('Download automático bloqueado',error)}
+  }
   if(autoState.dbAvailable){
    try{
     await autoDatabaseRequest('snapshots','put',{key:autoDocumentKey(),filename,savedAt,blob});
@@ -2481,13 +2577,22 @@ async function autoSaveSnapshot(trigger='timer'){
   }
   const stamp=now.toLocaleString('pt-BR');
   const savedTo=[storedFolder&&'pasta selecionada',storedBrowser&&'armazenamento do navegador'].filter(Boolean);
-  if(savedTo.length){
+  if(savedTo.length||downloadRequested){
    autoState.lastRun=stamp;
-   let msg='Cópia completa do formulário salva em '+stamp+'. Destino: '+savedTo.join(' e ')+'.';
+   let msg=savedTo.length?'Cópia completa do formulário salva em '+stamp+'. Destino: '+savedTo.join(' e ')+'.'
+    :'Cópia criada em '+stamp+'.';
+   if(downloadRequested)msg+=' Download do BKP solicitado ao navegador; confirme na lista de Downloads se foi concluído.';
    if(autoState.folder&&!storedFolder)msg+=' Atenção: não foi possível gravar na pasta. '+(permission==='granted'?(folderError?.message||'Verifique a pasta.'):'Clique em “Autorizar acesso à pasta” para renovar o acesso.');
    if(browserError)msg+=' A cópia interna não pôde ser atualizada ('+browserError.message+').';
    autoNotice(msg);
-   status('Salvamento automático: '+stamp+' ('+savedTo.join(' e ')+').');
+   status('Salvamento automático: '+stamp+(savedTo.length?' ('+savedTo.join(' e ')+')':'')+(downloadRequested?' — download solicitado.':''));
+   const hour=now.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+   if((autoState.folder&&!storedFolder)||browserError||(!savedTo.length&&downloadRequested)){
+    autoUpdateTopIndicator('warning',
+     savedTo.length?'Cópia local às '+hour+' • verificar pasta':'Download solicitado às '+hour+' • verificar conclusão',msg);
+   }else{
+    autoUpdateTopIndicator('success','A cada '+autoState.minutes+' min • última cópia: '+hour,msg);
+   }
   }else{
    let problem='O salvamento automático não foi concluído: ';
    if(permission!=='none'&&permission!=='granted')problem+='a pasta necessita de autorização. ';
@@ -2497,23 +2602,31 @@ async function autoSaveSnapshot(trigger='timer'){
    if(!autoState.folder)problem+='nenhuma pasta compatível foi selecionada.';
    autoNotice(problem);
    status(problem);
+   autoUpdateTopIndicator('error','Falha na gravação • verifique o armazenamento',problem);
   }
  }catch(error){
   autoNotice('Erro no salvamento automático: '+error.message);
   status('Erro no salvamento automático: '+error.message);
+  autoUpdateTopIndicator('error','Não foi possível gravar o backup',String(error?.message||error));
   console.error(error);
  }finally{autoState.saving=false}
 }
 function autoSchedule(){
  if(autoState.timer!==null){clearInterval(autoState.timer);autoState.timer=null}
  if(autoState.enabled){autoState.timer=setInterval(()=>autoSaveSnapshot('timer'),autoState.minutes*60*1000)}
+ autoUpdateTopIndicator('active');
 }
 function autoOpenModal(){
  autoRenderSettings();autoUI('autosaveOverlay').hidden=false;autoUI('autosaveEnabled').focus();
 }
 function autoCloseModal(){autoUI('autosaveOverlay').hidden=true;autoUI('configBtn').focus()}
 async function autoChooseFolder(){
- if(typeof window.showDirectoryPicker!=='function')return;
+ if(typeof window.showDirectoryPicker!=='function'){
+  autoUI('autosaveBrowserFolderOptions').hidden=false;
+  autoNotice('No Firefox, altere a pasta no próprio navegador em Configurações → Geral → Downloads → Salvar arquivos em → Procurar. Marque a opção abaixo caso deseje baixar BKPs automaticamente.');
+  autoUI('autosaveBrowserDownload').focus();
+  return;
+ }
  try{
   // Chamada direta da API pelo clique, sem aguardar outra promessa antes.
   const folder=await window.showDirectoryPicker({id:'bb-parecer-autosave',mode:'readwrite'});
@@ -2539,19 +2652,21 @@ async function autoApplySettings(){
  const n=Number(autoUI('autosaveMinutes').value);
  if(!Number.isInteger(n)||n<1||n>120){alert('Informe um intervalo de 1 a 120 minutos.');autoUI('autosaveMinutes').focus();return}
  const enabled=autoUI('autosaveEnabled').checked;
- if(enabled&&!autoState.dbAvailable&&!autoState.folder){
+ const browserDownload=typeof window.showDirectoryPicker!=='function'&&autoUI('autosaveBrowserDownload').checked;
+ if(enabled&&!autoState.dbAvailable&&!autoState.folder&&!browserDownload){
   alert('Não foi possível ativar: o navegador não oferece armazenamento interno e nenhuma pasta foi autorizada.');return;
  }
- autoState.enabled=enabled;autoState.minutes=n;
+ autoState.enabled=enabled;autoState.minutes=n;autoState.browserDownload=browserDownload;
  autoWriteFallbackPreferences();
  if(autoState.dbAvailable){
-  try{await autoDatabaseRequest('settings','put',{key:'preferences',enabled,minutes:n})}
+  try{await autoDatabaseRequest('settings','put',{key:'preferences',enabled,minutes:n,browserDownload})}
   catch(error){console.warn('Falha ao persistir configuração no IndexedDB',error)}
  }
  autoSchedule();
  const msg=enabled?'Salvamento automático ativado a cada '+n+' minuto(s).':'Salvamento automático desativado.';
- autoNotice(msg+(autoState.folder?' Pasta: '+autoState.folder.name+'.':autoState.dbAvailable?' Cópias no armazenamento do navegador.':''));
+ autoNotice(msg+(autoState.folder?' Pasta: '+autoState.folder.name+'.':autoState.dbAvailable?' Cópias no armazenamento do navegador.':'')+(browserDownload?' Também serão solicitados downloads de BKP para a pasta configurada no Firefox.':''));
  status(msg);
+ autoCloseModal();
 }
 async function autoRecoverSnapshot(downloadOnly=false){
  try{
@@ -2571,11 +2686,11 @@ async function autoRecoverSnapshot(downloadOnly=false){
 }
 async function autoInit(){
  const fallback=autoReadFallbackPreferences();
- if(fallback){autoState.enabled=!!fallback.enabled;autoState.minutes=Number(fallback.minutes)||5}
+ if(fallback){autoState.enabled=!!fallback.enabled;autoState.minutes=Number(fallback.minutes)||5;autoState.browserDownload=!!fallback.browserDownload}
  try{
   const stored=await autoDatabaseRequest('settings','get','preferences');
   autoState.dbAvailable=true;
-  if(stored){autoState.enabled=!!stored.enabled;autoState.minutes=Number(stored.minutes)||5}
+  if(stored){autoState.enabled=!!stored.enabled;autoState.minutes=Number(stored.minutes)||5;autoState.browserDownload=!!stored.browserDownload}
   try{
    const savedFolder=await autoDatabaseRequest('settings','get','folder');
    if(savedFolder?.handle)autoState.folder=savedFolder.handle;
@@ -2586,17 +2701,30 @@ async function autoInit(){
   autoNotice('Armazenamento interno não está disponível. Para salvar automaticamente, use um navegador com suporte à seleção de pasta.');
  }
  if(!Number.isInteger(autoState.minutes)||autoState.minutes<1||autoState.minutes>120)autoState.minutes=5;
- if(autoState.enabled&&!autoState.dbAvailable&&!autoState.folder){autoState.enabled=false;autoNotice('Salvamento automático pausado: não há armazenamento disponível. Abra Configuração para escolher uma pasta compatível.')}
+ if(autoState.enabled&&!autoState.dbAvailable&&!autoState.folder&&!autoState.browserDownload){autoState.enabled=false;autoNotice('Salvamento automático pausado: não há armazenamento disponível. Abra Configurações para escolher uma pasta compatível.')}
  autoState.initDone=true;autoRenderSettings();autoSchedule();
 }
+// v1.89: exibir Configurações somente no Google Chrome (não no Firefox, Edge ou Opera).
+// O botão fica oculto no HTML por padrão, para não piscar nos demais navegadores.
+// O salvamento automático já configurado continua funcionando independentemente do menu.
+const browserBrands=navigator.userAgentData?.brands;
+const browserUA=navigator.userAgent||'';
+const googleChromeByBrand=Array.isArray(browserBrands)&&browserBrands.some(x=>x.brand==='Google Chrome');
+const googleChromeByUA=/(?:Chrome|CriOS)\/\d+/i.test(browserUA)
+ && !/(?:Edg|Edge|EdgiOS|EdgA|OPR|Opera|SamsungBrowser|Vivaldi|YaBrowser|Firefox|FxiOS|DuckDuckGo)\/\d+/i.test(browserUA);
+const isBraveBrowser=!!(navigator.brave&&typeof navigator.brave.isBrave==='function');
+const isGoogleChrome=(Array.isArray(browserBrands)?googleChromeByBrand:googleChromeByUA)&&!isBraveBrowser;
+autoUI('configBtn').hidden=!isGoogleChrome;
 autoUI('configBtn').onclick=autoOpenModal;
 autoUI('autosaveCloseBtn').onclick=autoCloseModal;
 autoUI('autosaveFolderBtn').onclick=autoChooseFolder;
 autoUI('autosaveAuthorizeBtn').onclick=autoAuthorizeFolder;
 autoUI('autosaveApplyBtn').onclick=autoApplySettings;
-autoUI('autosaveSaveNowBtn').onclick=()=>autoSaveSnapshot('manual');
-autoUI('autosaveRestoreBtn').onclick=()=>autoRecoverSnapshot(false);
-autoUI('autosaveExportBtn').onclick=()=>autoRecoverSnapshot(true);
+autoUI('autosaveBrowserDownload').onchange=()=>{
+ autoNotice(autoUI('autosaveBrowserDownload').checked
+ ? 'Ao salvar as configurações, o navegador tentará baixar um BKP a cada intervalo. A pasta é escolhida nas configurações do Firefox.'
+ : 'O salvamento permanecerá apenas no armazenamento interno do navegador, quando disponível.');
+};
 autoUI('autosaveOverlay').addEventListener('click',event=>{if(event.target===autoUI('autosaveOverlay'))autoCloseModal()});
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!autoUI('autosaveOverlay').hidden)autoCloseModal()});
 
@@ -3098,30 +3226,43 @@ document.getElementById('bkpPicker').onchange=async e=>{const file=e.target.file
 document.getElementById('saveBkpBtn').onclick=saveBackup;
 // A revisão não é editável: cada PDF exportado recebe automaticamente R1, R2, R3...
 function nextRevision(current){const match=String(current||'R0').trim().match(/^R?(\d+)$/i);return 'R'+(match?Number(match[1])+1:1)}
-document.getElementById('pdfBtn').onclick=async()=>{
- const btn=document.getElementById('pdfBtn');btn.disabled=true;btn.textContent='Gerando PDF...';
- const previousRevision=data.revisao||'R0',previousHistoryLength=(data.historicoEdicao||[]).length;
+// v1.91 — O botão Salvar PDF faz o download diretamente pelo navegador, sem janela de escolha.
+// Permanecem o JSON incorporado, a numeração das revisões e o BKP complementar.
+let pdfExportBusy=false;
+async function savePdfByBrowser(){
+ if(pdfExportBusy)return;
+ const button=document.getElementById('pdfBtn');
+ pdfExportBusy=true;button.disabled=true;button.textContent='Preparando PDF...';
+ const previousRevision=data.revisao||'R0';
+ const previousHistoryLength=(data.historicoEdicao||[]).length;
  const newRevision=nextRevision(previousRevision);
  try{
+  if(locationCurrentKey()&&!(data.locationMapDataUrl&&data.locationMapKey===locationCurrentKey())&&!confirm('O mapa não foi atualizado para as coordenadas atuais. Deseja gerar o PDF sem mapa?')){
+   status('Salvamento do PDF cancelado: mapa não atualizado.');
+   return;
+  }
   data.revisao=newRevision;
+  status('Preparando PDF com JSON incorporado...');
   const blob=await generatePdfBlob();
-  if(locationCurrentKey()&&!(data.locationMapDataUrl&&data.locationMapKey===locationCurrentKey())&&!confirm('O mapa não foi atualizado para as coordenadas atuais. Deseja gerar o PDF sem mapa?')){data.revisao=previousRevision;btn.disabled=false;btn.textContent='Gerar PDF';return;}
-  download(blob,pdfFileBase());
-  // O BKP é gerado com a MESMA revisão e o MESMO histórico exportados no PDF.
-  // Alguns navegadores solicitam permissão para downloads múltiplos: o botão
-  // 'Salvar' também permite baixar a cópia BKP completa a qualquer momento.
+  const filename=pdfFileBase();
+  download(blob,filename);
+  // O BKP preserva fotografias e a mesma revisão do PDF gerado.
   const backupLink=prepareBackupDownload(backupBlob(),backupFileName());
   backupLink.click();
-  status(`PDF compacto ${newRevision} e BKP completo preparados. Para continuar editando, abra o BKP; o JSON do PDF não contém as imagens.`);
- }catch(e){
-  // Erro ao gerar: não consumir número de revisão.
+  status('PDF '+filename+' enviado aos downloads do navegador. BKP preparado com a revisão '+newRevision+'. O JSON do PDF não contém as imagens.');
+ }catch(error){
   data.revisao=previousRevision;
   if(data.historicoEdicao)data.historicoEdicao.length=previousHistoryLength;
   resetTracking();
-  console.error(e);alert('Falha ao gerar PDF: '+e.message);
- }finally{btn.disabled=false;btn.textContent='Gerar PDF'}
-};
-document.getElementById('newBtn').onclick=()=>{if(confirm('Criar novo relatório? Clique em Salvar para conservar os dados no BKP antes de criar um novo parecer.')){data=blank();handle=null;Object.keys(groupOpenState).forEach(k=>delete groupOpenState[k]);resetTracking();renderEditor();renderReport();status('Novo parecer iniciado.')}};
+  console.error(error);
+  status('Falha ao gerar/salvar PDF: '+String(error?.message||error));
+  alert('Falha ao gerar ou salvar PDF: '+String(error?.message||error));
+ }finally{
+  pdfExportBusy=false;button.disabled=false;button.textContent='Salvar PDF';
+ }
+}
+document.getElementById('pdfBtn').onclick=savePdfByBrowser;
+document.getElementById('newBtn').onclick=()=>{if(confirm('Criar novo relatório? Clique em Baixar BackUp para conservar os dados no BKP antes de criar um novo parecer.')){data=blank();handle=null;Object.keys(groupOpenState).forEach(k=>delete groupOpenState[k]);resetTracking();renderEditor();renderReport();status('Novo parecer iniciado.')}};
 renderEditor();renderReport();fitPreviewWidth();
 autoInit().catch(error=>{console.error(error);autoNotice('Não foi possível inicializar o salvamento automático: '+error.message)});
 window.addEventListener('resize',fitPreviewWidth);
