@@ -398,6 +398,53 @@ textarea{ text-align:justify; overflow-wrap:normal; word-break:normal; hyphens:n
 .extraction-table th,.extraction-table td{border-bottom:1px solid #d7e3ec;padding:7px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
 .extraction-table th{width:56%;color:#003857}
 
+
+/* v1.97 — mosaico reutilizável e dimensionamento percentual. */
+.extraction-choices{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 9px}
+.extraction-selected-count{font-weight:700;color:#003857;font-size:12px;margin-left:auto}
+.extraction-select-label{display:flex;gap:9px;align-items:flex-start;font-weight:700;color:#003857;margin:0;cursor:pointer;font-size:12px}
+.extraction-select-label input[type=checkbox]{flex:0 0 17px;width:17px;height:17px;min-width:17px;margin:0;padding:0!important;accent-color:#003857}
+.extraction-table th:first-child{width:56%}
+.preview .sheet.exclusive-image-sheet .single-page-figure{
+ align-items:center!important;justify-content:center!important;
+}
+.preview .sheet.exclusive-image-sheet .single-page-figure .r-img{
+ width:var(--exclusive-scale,100%)!important;
+ height:var(--exclusive-scale,100%)!important;
+ flex:0 1 auto!important;
+ max-width:100%!important;max-height:100%!important;
+ object-fit:contain!important;object-position:center center!important;
+}
+.preview .figure.image-size-manual .r-img{max-width:100%!important;object-fit:contain!important}
+@media(max-width:600px){.extraction-selected-count{margin-left:0}}
+
+/* v1.99 — figura em folha A4 com o título do próprio item na mesma página.
+   O espaço da foto é calculado depois do título para não ultrapassar as margens. */
+.preview .sheet.exclusive-image-sheet{
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:stretch!important;
+}
+.preview .sheet.exclusive-image-sheet > .r-section{
+ flex:0 0 auto!important;
+ margin:0 0 7px!important;
+}
+.preview .sheet.exclusive-image-sheet > .r-sub{
+ flex:0 0 auto!important;
+ margin:0 0 7px!important;
+}
+.preview .sheet.exclusive-image-sheet > .single-page-figure{
+ flex:1 1 0!important;
+ height:0!important;
+ min-height:0!important;
+ max-height:100%!important;
+ width:100%!important;
+ margin:0!important;
+}
+.preview .sheet.exclusive-image-sheet > .single-page-figure .r-img{
+ max-height:100%!important;
+ min-height:0!important;
+}
 </style><style id="padrao-fonte-botoes-v183">
 /* 1.83 — tipografia uniforme para todos os controles de ação, sem modificar o restante da interface. */
 :root { --button-font-size: 13px; }
@@ -426,7 +473,7 @@ input[type="button"], input[type="submit"], input[type="reset"],
    <a class="btn" href="https://prestoprestopresto.github.io/editor_dwg/" target="_blank" rel="noopener noreferrer">Editor DWG</a>
   </nav>
  </details>
- <div class="brand">PARECER TÉCNICO <small>Versão 1.96</small></div>
+ <div class="brand">PARECER TÉCNICO <small>Versão 1.99</small></div>
  <div id="autosaveTopIndicator" class="autosave-top-indicator" data-state="active" hidden role="status" aria-live="polite" aria-atomic="true" title="Salvamento automático ativado">
   <span class="autosave-top-dot" aria-hidden="true"></span>
   <span class="autosave-top-text"><strong id="autosaveTopLabel">Salvamento automático ativo</strong><small id="autosaveTopDetail">Aguardando a próxima cópia</small></span>
@@ -436,7 +483,7 @@ input[type="button"], input[type="submit"], input[type="reset"],
 <div id="extractionOverlay" class="autosave-overlay" hidden>
  <section class="autosave-dialog" role="dialog" aria-modal="true" aria-labelledby="extractionTitle" style="width:min(720px,100%)">
   <div class="autosave-head"><h2 id="extractionTitle">Extração de Ficha Extrato de Avaliação</h2><button id="extractionCloseBtn" class="autosave-close" type="button" aria-label="Fechar extração">✕</button></div>
-  <p class="autosave-intro">Confira as informações identificadas antes de preencher o formulário. PDFs digitalizados são reconhecidos por OCR no próprio navegador (para carregar o OCR, é necessária conexão com a internet).</p>
+  <p class="autosave-intro">Confira os dados reconhecidos e desmarque as informações que não deseja incorporar. PDFs digitalizados são reconhecidos por OCR no próprio navegador (para carregar o OCR, é necessária conexão com a internet).</p>
   <div id="extractionResult" class="extraction-results" aria-live="polite"></div>
   <div class="autosave-bottom"><button class="btn primary" id="extractionApplyBtn" type="button" disabled>Preencher formulário</button><button class="btn" id="extractionCancelBtn" type="button">Cancelar</button></div>
  </section>
@@ -517,7 +564,7 @@ input[type="button"], input[type="submit"], input[type="reset"],
     <div><label for="editStroke">Cor da borda / seta / texto</label><input id="editStroke" type="color" value="#003857"><select id="editStrokePreset" class="color-preset" tabindex="-1" aria-hidden="true"><option value="">Selecionar cor</option></select><details class="color-preset-menu" data-select-id="editStrokePreset"><summary class="color-preset-trigger" aria-label="Selecionar cor da borda, seta ou texto"><span class="color-current-swatch" aria-hidden="true"></span><span>Selecionar cor</span><span class="color-preset-chevron" aria-hidden="true">▾</span></summary><div class="color-options" role="group" aria-label="Cores para borda, seta ou texto"></div></details></div>
     <div><label for="editFill">Cor do preenchimento</label><input id="editFill" type="color" value="#fcfc30"><select id="editFillPreset" class="color-preset" tabindex="-1" aria-hidden="true"><option value="">Selecionar cor</option></select><details class="color-preset-menu" data-select-id="editFillPreset"><summary class="color-preset-trigger" aria-label="Selecionar cor de preenchimento"><span class="color-current-swatch" aria-hidden="true"></span><span>Selecionar cor</span><span class="color-preset-chevron" aria-hidden="true">▾</span></summary><div class="color-options" role="group" aria-label="Cores de preenchimento"></div></details></div>
     <div class="wide"><label for="editOpacity">Transparência do preenchimento: <output id="editOpacityValue">35%</output> opaco</label><input id="editOpacity" type="range" min="0" max="100" step="5" value="35"></div>
-    <div class="wide"><label for="editStrokeWidth">Espessura da borda: <output id="editStrokeWidthValue">3 px</output></label><input id="editStrokeWidth" type="range" min="1" max="15" value="3"></div>
+    <div class="wide"><label for="editStrokeWidth">Espessura da borda: <output id="editStrokeWidthValue">3 px</output></label><input id="editStrokeWidth" type="range" min="1" max="15" value="3"></div><div class="wide"><label style="display:flex;align-items:center;gap:8px"><input id="editFreeformNoStroke" type="checkbox"> Poligonal livre sem borda</label></div>
     <div class="wide"><label for="editArrowWidth">Espessura da seta: <output id="editArrowWidthValue">3 px</output></label><input id="editArrowWidth" type="range" min="1" max="25" step="1" value="3"></div>
     <div hidden><textarea id="editTextContent" aria-hidden="true" tabindex="-1"></textarea></div>
     <div class="wide"><label for="editFontSize">Tamanho da fonte: <output id="editFontSizeValue">16 px</output></label><input id="editFontSize" type="range" min="10" max="48" step="1" value="16"></div>
@@ -782,7 +829,7 @@ function item4ContatoEditor(){
  return container;
 }
 let data=blank(),handle=null;
-function blank(){const d={versao:'1.96',revisao:'R0',...FIXED_HEADER,dataParecer:new Date().toLocaleDateString('en-CA'),subordinada:'00',dataScap:'',mciCliente:'',numeroQL:'',valorImovel:'',padraoSaa:'',logradouro:'',numero:'',complemento:'',bairro:'',municipio:'',enderecoUf:'',cep:'',documentos:[],areas:[],areaColunas:[{id:'area_principal',titulo:'Área (m²)'}],areaTerreno:{},areaTotaisEditados:{},qtdPavimentos:0,observacoesResumo:'',dataConsultaInfra4all:'',responsaveisTecnicos:[{matricula:'',nome:''},{matricula:'',nome:''}],benfeitoriasRegistros:[],resumoRManual:false,resumoSManual:false,retornoAgencia:'',justificativaRetorno:'',areasSubutilizadasStatus:'',fotos:[],subitensAnalise:[],obrasRegistros:{obrasScap:[],fluxo:[],rede:[],planejamento:[],projetos:[]},historicoEdicao:[],potencialStatus:'',acessibilidadeStatus:'',avcbStatus:'',avcbVigencia:'',locationMapDataUrl:'',locationMapKey:'',locationMapError:'',locationMapSource:'',locationMapCredit:'',locationMapZoom:16,resumo:SUMMARY_LABELS.map(rotulo=>({rotulo,valor:''}))};ensureSummaryChoices(d);return d}
+function blank(){const d={versao:'1.99',revisao:'R0',...FIXED_HEADER,dataParecer:new Date().toLocaleDateString('en-CA'),subordinada:'00',dataScap:'',mciCliente:'',numeroQL:'',valorImovel:'',padraoSaa:'',logradouro:'',numero:'',complemento:'',bairro:'',municipio:'',enderecoUf:'',cep:'',documentos:[],areas:[],areaColunas:[{id:'area_principal',titulo:'Área (m²)'}],areaTerreno:{},areaTotaisEditados:{},qtdPavimentos:0,observacoesResumo:'',dataConsultaInfra4all:'',responsaveisTecnicos:[{matricula:'',nome:''},{matricula:'',nome:''}],benfeitoriasRegistros:[],resumoRManual:false,resumoSManual:false,retornoAgencia:'',justificativaRetorno:'',areasSubutilizadasStatus:'',fotos:[],subitensAnalise:[],obrasRegistros:{obrasScap:[],fluxo:[],rede:[],planejamento:[],projetos:[]},historicoEdicao:[],potencialStatus:'',acessibilidadeStatus:'',avcbStatus:'',avcbVigencia:'',locationMapDataUrl:'',locationMapKey:'',locationMapError:'',locationMapSource:'',locationMapCredit:'',locationMapZoom:16,resumo:SUMMARY_LABELS.map(rotulo=>({rotulo,valor:''}))};ensureSummaryChoices(d);return d}
 function example(){let d=blank();Object.assign(d,{dataParecer:'2026-11-06',scap:'90552675426',prefixo:'0938',subordinada:'00',dependencia:'JUNQUEIRÓPOLIS',logradouro:'Praça Álvaro Oliveira Junqueira',numero:'85',complemento:'',bairro:'Centro',municipio:'Junqueirópolis',enderecoUf:'SP',cep:'17890-008',descricao:'Imóvel comercial de três pavimentos (subsolo, térreo e 1º andar).',bemTerreno:'1022124',bemEdificacao:'1022125',perfil:'C',archibus:'SP0000193_001',latitude:'-21.511303',longitude:'-51.435462',retornoAgencia:'SIM',areasSubutilizadasStatus:'SIM',contato:'ANA LUCIA PELEGRINO',cargo:'GER MODULO UA',dataContato:'2026-11-05',relato:'O prédio da Agência está sendo totalmente utilizado pela Agência. Temos no subsolo uma sala de almoxarifado, que está ocupada com alguns móveis e documentos antigos, desde a fusão das Agências no nosso município. No segundo andar temos a sala de suporte que é utilizada diariamente por alguns funcionários e temos também a sala de reuniões.',analise:'Ocupação integral.',mercado:'Liquidez do imóvel é BAIXA (segundo o laudo de avaliações finalidade alienação número 260160120).',potencial:'O laudo 260160120 não apresentou parâmetros construtivos. Não localizado material na internet para definição do potencial construtivo. Prejudicado — existência de edificações de mais de dois pavimentos na região, indicando possível potencial construtivo.',acessibilidade:'Dependência acessível.',avcb:'A dependência não possui AVCB vigente.',padrao:'Varejo 2.0',obrasScap:'90992643012 — Manutenção no telhado: surgimento de goteiras em chuvas fortes.\n90992594670 — Subestação: OS 250161710, envolvendo transformador provisório.',fluxo:'Sem registros relevantes.',rede:'Sem registros relevantes.',planejamento:'Sem registros relevantes.',projetos:'2026-002259 PPCI / AVCB RENOVAÇÃO;\n2026001687 REFORMA DE TELHADO COBERTURA.',benfeitorias:'Sinais de infiltração.',documentos:[['Laudo de Avaliação final. Alienação','260160120','13/10/2026'],['Laudo de Avaliação final. Locação','260160120','13/10/2026'],['Laudo Circunstanciado','260160313','20/10/2026'],['Certidão de inteiro teor','2.001','07/08/2025'],['Certidão Negativa','001080000','2025'],['AVCB - CLCB','-','-'],['Projetos em DWG (mapoteca)','','']].map(x=>({nome:canonicalDoc(x[0]),descricao:[x[1]&&'Registro: '+x[1],x[2]&&'Data: '+x[2]].filter(Boolean).join(' | ')})),areas:[['1º Andar','Banco do Brasil','-','-','400,00','-','408,95','391,24','-','405,00'],['Térreo','Banco do Brasil','-','-','412,90','-','408,95','444,20','-','435,00'],['Subsolo','Banco do Brasil','-','-','135,00','-','130,00','137,30','-','-'],['Construída total','','947,90','947,90','947,90','947,90','947,90','972,74','948,00','-'],['Terreno','','988,00','988,00','-','988,00','988,00','988,00','988,00','988,00']].map(x=>Object.fromEntries(['pavimento','ocupacao',...LEGACY_AREA_KEYS].map((k,i)=>[k,x[i]])))});const vals=['3','988,00 m²','972,74 m²','947,90 m²','972,74 m²','100%','0,00 m²','SIM','-','-','-','-','-','-','-','NÃO','SIM','SIM','SIM','PREJUDICADO','SIM','NÃO','BAIXA'];d.resumo.forEach((x,i)=>x.valor=vals[i]);d.documentos=d.documentos.map(normalizeDocument);setupArea(d,{areas:d.areas});d.potencialStatus='Prejudicado';d.acessibilidadeStatus='Agencia acessível';d.liquidez='BAIXA';d.laudoAlienacaoNumero='260160120';return d}
 function el(tag,attrs={},children=[]){const e=document.createElement(tag);Object.entries(attrs).forEach(([k,v])=>{if(k==='class')e.className=v;else if(k==='text')e.textContent=v;else e.setAttribute(k,v)});children.forEach(c=>e.append(c));return e}
 // Máscaras locais, sem bibliotecas externas. Evitar remonta do formulário a cada tecla.
@@ -845,7 +892,7 @@ function formattedAddress(d){const street=[d.logradouro,d.numero].filter(Boolean
 function normalizeImportedData(parsed){
  const d={...blank(),...parsed};
  // Campos institucionais são imutáveis mesmo nos arquivos de versões anteriores.
- Object.assign(d,FIXED_HEADER);d.versao='1.96';d.revisao=String(parsed.revisao??parsed.numeroRevisao??'R0');
+ Object.assign(d,FIXED_HEADER);d.versao='1.99';d.revisao=String(parsed.revisao??parsed.numeroRevisao??'R0');
  d.dataConsultaInfra4all=String(parsed.dataConsultaInfra4all||'');
  d.resumoSManual=parsed.resumoSManual===true; // Ausente nos backups antigos: manter o preenchimento automático.
  d.responsaveisTecnicos=[0,1].map(i=>{
@@ -1163,22 +1210,31 @@ keys.forEach((k,i)=>{const f=field(k,labels[i],type==='documents'?(k==='nome'?'d
 if(type==='photos'){enablePhotoDragOrdering(div,item);const upload=el('input',{type:'file',accept:'image/*',class:'photo-upload'});upload.onchange=async()=>{const f=upload.files&&upload.files[0];if(!f)return;if(f.size>12*1024*1024){alert('Imagem muito grande. Escolha imagem de até 12 MB.');return}try{item.src=await compressImage(f);renderReport();renderEditor()}catch(e){alert('Falha ao carregar imagem: '+e.message)}};const imgbox=el('div',{class:'full'});imgbox.append(el('label',{text:'Imagem'}),upload);if(item.src){const im=el('img',{src:item.src,alt:'Foto anexada'});im.style.cssText='max-width:100%;max-height:110px;object-fit:contain;margin-top:5px;border:1px solid #dbe4ea;border-radius:5px';imgbox.append(im);const edit=el('button',{type:'button',class:'image-edit-btn',text:'✎ Editar figura'});edit.onclick=()=>openImageEditor(item);imgbox.append(edit)}g.append(imgbox);
  const sizeLabel=el('label',{text:'Dimensionamento da imagem na folha A4'});
  const sizeSelect=el('select',{'aria-label':'Dimensionamento da imagem'});
- [['auto','Automático (ajustar ao espaço disponível)'],['largura','Ocupar a largura útil da folha'],['pagina','Figura sozinha na página A4 (ampliar para caber)'],['manual','Dimensões manuais (cm; manter proporção)']].forEach(([val,label])=>sizeSelect.append(el('option',{value:val,text:label})));
- sizeSelect.value=['auto','largura','pagina','manual'].includes(item.dimensionamento)?item.dimensionamento:'auto';
+ [['auto','Automático (ajustar ao espaço disponível)'],['largura','Ocupar a largura útil da folha'],['pagina','Figura sozinha na página A4 (ampliar para caber)'],['manual','Tamanho pela porcentagem'],['mosaico','Mosaico (duas fotos por linha, como o registro complementar)']].forEach(([val,label])=>sizeSelect.append(el('option',{value:val,text:label})));
+ sizeSelect.value=(item.group==='galeria'&&(!item.dimensionamento||item.dimensionamento==='auto'))?'mosaico':(['auto','largura','pagina','manual','mosaico'].includes(item.dimensionamento)?item.dimensionamento:'auto');
+ // Galeria legada continua em mosaico, sem mudar os backups anteriores.
  const sizeBox=el('div',{class:'full'});sizeBox.append(sizeLabel,sizeSelect);
- const manualBox=el('div',{class:'photo-manual-dimensions'});
- const manualRow=el('div',{class:'photo-manual-fields'});
- for(const [key,label,max] of [['larguraManualCm','Largura máxima (cm)',20.2],['alturaManualCm','Altura máxima (cm)',28.8]]){
-  const part=el('div');part.append(el('label',{text:label}));
-  const input=el('input',{type:'number',min:'0.5',max:String(max),step:'0.1',inputmode:'decimal',placeholder:key==='larguraManualCm'?'Ex.: 12':'Ex.: 18'});
-  input.value=item[key]??'';
-  input.oninput=()=>{const raw=String(input.value).trim(),v=Number(raw);item[key]=raw&&Number.isFinite(v)&&v>=0.5?Math.min(max,v):'';renderReport()};
-  part.append(input);manualRow.append(part);
- }
- manualBox.append(manualRow,el('p',{class:'mini',text:'Os valores definem os limites da imagem na folha; a proporção original é preservada.'}));
- manualBox.hidden=sizeSelect.value!=='manual';
- sizeSelect.onchange=()=>{item.dimensionamento=sizeSelect.value;manualBox.hidden=sizeSelect.value!=='manual';renderReport()};
- sizeBox.append(manualBox);g.append(sizeBox);
+ const percentBox=el('div',{class:'photo-manual-dimensions'});
+ const percentLabel=el('label',{text:'Tamanho da imagem (%)'});
+ const percentInput=el('input',{type:'number',min:'10',max:'100',step:'5',inputmode:'numeric','aria-label':'Tamanho pela porcentagem'});
+ const percentHelp=el('p',{class:'mini'});
+ percentInput.value=item.porcentagemImagem??100;
+ const showPercent=()=>{
+  percentBox.hidden=!['manual','pagina'].includes(sizeSelect.value);
+  percentInput.max='100';
+  percentHelp.textContent=sizeSelect.value==='pagina'?'100% enquadra a figura na área útil da folha A4, dentro das margens. Valores menores reduzem a figura proporcionalmente.':'100% corresponde à imagem completamente enquadrada dentro das margens da folha A4, preservando a proporção. Valores menores reduzem esse tamanho de referência.';
+  const max=Number(percentInput.max),num=Number(percentInput.value);
+  if(num>max){percentInput.value=String(max);item.porcentagemImagem=max;}
+ };
+ percentInput.onchange=()=>{
+  let val=Number(percentInput.value);if(!Number.isFinite(val))val=100;
+  val=Math.max(10,Math.min(Number(percentInput.max),Math.round(val)));
+  percentInput.value=String(val);item.porcentagemImagem=val;renderReport();
+ };
+ percentInput.oninput=()=>{const val=Number(percentInput.value);if(Number.isFinite(val)&&val>=10&&val<=Number(percentInput.max)){item.porcentagemImagem=val;renderReport()}};
+ percentBox.append(percentLabel,percentInput,percentHelp);
+ sizeSelect.onchange=()=>{item.dimensionamento=sizeSelect.value;showPercent();renderReport()};
+ showPercent();sizeBox.append(percentBox);g.append(sizeBox);
  const alignLabel=el('label',{text:'Alinhamento da imagem'});
  const alignSelect=el('select',{'aria-label':'Alinhamento da imagem'});
  [['centro','Centralizada'],['esquerda','À esquerda'],['direita','À direita']].forEach(([value,text])=>alignSelect.append(el('option',{value,text})));
@@ -1518,25 +1574,50 @@ function analysisSubitemsEditor(){
 }
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const txt=s=>s?esc(s):'<span class="empty">Não informado</span>';const para=s=>`<p class="r-p">${txt(s)}</p>`;
 const sec=(n,name)=>`<h2 class="r-section">${n}. &nbsp; ${esc(name)}</h2>`;
+// v1.97: grupos de duas fotografias em mosaico também nos demais itens.
+// O registro complementar mantém seu mosaico original por padrão.
 function imgs(group,grid=false){
  const a=data.fotos.filter(x=>x.group===group&&x.src);
  if(!a.length)return '';
- const figures=a.map((x,i)=>{
-  const size=['largura','pagina','manual'].includes(x.dimensionamento)?x.dimensionamento:'auto';
-  const clampCm=(v,max)=>{const n=Number(String(v??'').replace(',','.'));return Number.isFinite(n)&&n>=0.5?Math.max(.5,Math.min(max,n)):null};
-  const manualWidth=clampCm(x.larguraManualCm,20.2),manualHeight=clampCm(x.alturaManualCm,28.8);
-  const manualStyle=size==='manual'?`style="max-width:${manualWidth?manualWidth+'cm':'100%'}!important;max-height:${manualHeight?manualHeight+'cm':'650px'}!important;width:auto!important;height:auto!important;object-fit:contain!important"`:'';
+ const figure=(x,i,mosaic=false)=>{
+  const size=['largura','pagina','manual','mosaico'].includes(x.dimensionamento)?x.dimensionamento:'auto';
+  const n=Number(x.porcentagemImagem);
+  const pct=Number.isFinite(n)&&n>=10?Math.min(100,n):100;
+  const isPage=!mosaic&&size==='pagina';
+  const origWidth=Number(x.larguraImagemPx)||0,origHeight=Number(x.alturaImagemPx)||0;
+  const index=data.fotos.indexOf(x);
   const caption=(group==='acessos'||group==='galeria') ?
    [x.legenda?esc(x.legenda):'',x.fonte?'(Fonte: '+esc(x.fonte)+')':''].filter(Boolean).join(' ') :
    `${txt(x.legenda||'Imagem '+(i+1))}${x.fonte?' (Fonte: '+esc(x.fonte)+')':''}`;
-  if(group==='galeria'){
-   const index=data.fotos.indexOf(x);
-   return `<figure class="figure gallery-figure"><div class="gallery-photo-box" data-gallery-index="${index}" title="Arraste a foto para trocar sua posição com outra"><img class="r-img" src="${x.src}" alt="Imagem ${i+1}" data-photo-index="${index}" draggable="false" style="object-position:50% 50%"></div>${caption?`<figcaption class="caption">${caption}</figcaption>`:''}${x.anotacoes?`<div class="image-annotation">${esc(x.anotacoes)}</div>`:''}</figure>`;
+  // Em 'Tamanho pela porcentagem', 100% é a MAIOR imagem proporcional que
+  // cabe na área interna A4 (794x1123 menos margens editoriais de 45 px).
+  // Reservar espaço para legenda/observações impede cortá-las na paginação.
+  // A dimensão original em pixels define apenas a razão largura/altura.
+  const usableWidth=704;
+  const captionReserve=caption?36:0;
+  const notesReserve=x.anotacoes?Math.min(170,30+Math.ceil(String(x.anotacoes).length/95)*17):0;
+  const usableHeight=Math.max(640,1033-18-captionReserve-notesReserve);
+  const fittedWidth=origWidth>0&&origHeight>0?Math.min(usableWidth,usableHeight*origWidth/origHeight):usableWidth;
+  const fittedHeight=origWidth>0&&origHeight>0?fittedWidth*origHeight/origWidth:usableHeight;
+  // Dimensões dos backups antigos são recuperadas no evento load da imagem.
+  const manualStyle=!mosaic&&size==='manual'?
+   `style="width:${(fittedWidth*pct/100).toFixed(2)}px!important;max-width:100%!important;height:auto!important;max-height:${(fittedHeight*pct/100).toFixed(2)}px!important;object-fit:contain!important"`:'';
+  const pageStyle=isPage?` style="--exclusive-scale:${pct}%"`:'';
+  if(mosaic){
+   return `<figure class="figure gallery-figure"><div class="gallery-photo-box" data-gallery-index="${index}" title="Arraste para reordenar as fotos deste quadro"><img class="r-img" src="${x.src}" alt="Imagem ${i+1}" data-photo-index="${index}" draggable="false" style="object-position:50% 50%"></div>${caption?`<figcaption class="caption">${caption}</figcaption>`:''}${x.anotacoes?`<div class="image-annotation">${esc(x.anotacoes)}</div>`:''}</figure>`;
   }
-  return `<figure class="figure image-size-${size} image-align-${["esquerda","direita"].includes(x.alinhamento)?x.alinhamento:"centro"}"><img class="r-img" src="${x.src}" alt="Imagem ${i+1}" title="Clique para editar esta imagem" data-photo-index="${data.fotos.indexOf(x)}" ${manualStyle}>${caption?`<figcaption class="caption">${caption}</figcaption>`:''}${x.anotacoes?`<div class="image-annotation">${esc(x.anotacoes)}</div>`:''}</figure>`;
- });
- if(!grid)return figures.join('');
- let out='';for(let i=0;i<figures.length;i+=2){const batch=figures.slice(i,i+2);out+=`<div class="photo-grid mosaic-grid ${group==='galeria'?'complementary-gallery-grid':''} mosaic-count-${batch.length}">${batch.join('')}</div>`;}return out;
+  return `<figure class="figure image-size-${size} image-align-${["esquerda","direita"].includes(x.alinhamento)?x.alinhamento:"centro"}"${pageStyle}><img class="r-img" src="${x.src}" alt="Imagem ${i+1}" title="Clique para editar esta imagem" data-photo-index="${index}" ${manualStyle}>${caption?`<figcaption class="caption">${caption}</figcaption>`:''}${x.anotacoes?`<div class="image-annotation">${esc(x.anotacoes)}</div>`:''}</figure>`;
+ };
+ let out='',batch=[];
+ const flush=()=>{
+  while(batch.length){const pair=batch.splice(0,2);out+=`<div class="photo-grid mosaic-grid complementary-gallery-grid mosaic-count-${pair.length}">${pair.join('')}</div>`;}
+ };
+ for(let i=0;i<a.length;i++){
+  const p=a[i],mosaic=(group==='galeria'&&!['pagina','manual','largura'].includes(p.dimensionamento))||p.dimensionamento==='mosaico';
+  if(mosaic)batch.push(figure(p,i,true));
+  else {flush();out+=figure(p,i,false);}
+ }
+ flush();return out;
 }
 // 1.84 — pergunta de contato visível na prévia e quadros condicionais.
 function item4PreviewHTML(d){
@@ -1664,7 +1745,7 @@ function autoFitTextShape(shape,cw,ch){
 function applyCurrentStyleToSelected(notify=false){
  const s=activePhotoEditor;if(!s||s.selected<0)return;
  const shape=s.shapes[s.selected],style=editorCurrentStyle();
- Object.assign(shape,{stroke:style.stroke,fill:style.fill,opacity:style.opacity,strokeWidth:shape.type==='arrow'?style.arrowWidth:style.strokeWidth});
+ Object.assign(shape,{stroke:style.stroke,fill:style.fill,opacity:style.opacity,strokeWidth:shape.type==='arrow'?style.arrowWidth:style.strokeWidth,noStroke:!!style.freeformNoStroke});
  if(shape.type==='text'){
   shape.text=style.text;shape.fontScale=style.fontScale;
   autoFitTextShape(shape,imageEditorCanvas.width||740,imageEditorCanvas.height||450);
@@ -1676,6 +1757,7 @@ function editorCurrentStyle(){return {
  opacity:Number(editElement('editOpacity').value)/100,
  strokeWidth:Number(editElement('editStrokeWidth').value)/740,
  arrowWidth:Number(editElement('editArrowWidth').value)/740,
+ freeformNoStroke:editElement('editFreeformNoStroke').checked,
  text:editElement('editTextContent').value,
  fontScale:Number(editElement('editFontSize').value)/740
 }}
@@ -1695,7 +1777,7 @@ function paintShape(ctx,shape,w,h,selected=false){
   const p=shape.points;ctx.beginPath();ctx.moveTo(p[0].x*w,p[0].y*h);
   for(let i=1;i<p.length;i++)ctx.lineTo(p[i].x*w,p[i].y*h);
   if(p.length>=3){ctx.closePath();if(shape.opacity>0){ctx.fillStyle=rgbaHex(shape.fill,shape.opacity);ctx.fill()}}
-  ctx.stroke();
+  if(!shape.noStroke)ctx.stroke();
  }else if(shape.type==='arrow'){
   const x1=shape.x1*w,y1=shape.y1*h,x2=shape.x2*w,y2=shape.y2*h;
   const dx=x2-x1,dy=y2-y1,length=Math.hypot(dx,dy);
@@ -1878,7 +1960,7 @@ function openImageEditor(photo){
  inlineImageTextInput.style.display='none';inlineImageTextInput.value='';editElement('editTextContent').value='';
  editElement('editStroke').value='#003857';editElement('editFill').value='#fcfc30';syncColorPresetSelects();
  editElement('editStrokePreset').value='';editElement('editFillPreset').value='';
- editElement('editTool').value='move';imageEditorCanvas.style.cursor='default';syncEditToolButtons();editElement('editArrowWidth').value=3;editElement('editArrowWidthValue').textContent='3 px';editElement('editFontSize').value=16;editElement('editFontSizeValue').textContent='16 px';
+ editElement('editTool').value='move';imageEditorCanvas.style.cursor='default';syncEditToolButtons();editElement('editArrowWidth').value=3;editElement('editArrowWidthValue').textContent='3 px';editElement('editFontSize').value=16;editElement('editFontSizeValue').textContent='16 px';editElement('editFreeformNoStroke').checked=false;
  imageEditorOverlay.hidden=false;document.body.style.overflow='hidden';
  // Ao reabrir, não conservar a posição rolada da janela da edição anterior.
  imageEditorOverlay.scrollTop=0;imageEditorOverlay.querySelector('.image-edit-dialog').scrollTop=0;
@@ -1891,7 +1973,7 @@ function closeImageEditor(){inlineImageTextInput.style.display='none';activePhot
 // v1.74 — histórico de desfazer restrito à sessão do editor, sem copiar imagens em Base64.
 // Não altera o JSON do BKP: armazena somente geometria, estilos e ajustes temporários.
 function imageUndoSnapshot(state){
- const fields={};for(const id of ['editStroke','editFill','editOpacity','editStrokeWidth','editArrowWidth','editFontSize','editTextContent'])fields[id]=editElement(id).value;
+ const fields={};for(const id of ['editStroke','editFill','editOpacity','editStrokeWidth','editArrowWidth','editFontSize','editTextContent'])fields[id]=editElement(id).value;fields.editFreeformNoStroke=editElement('editFreeformNoStroke').checked;
  return {shapes:structuredClone(state.shapes),draft:structuredClone(state.draft),crop:structuredClone(state.crop),
   selected:state.selected,polygonClicks:state.polygonClicks,angle:state.angle,flip:state.flip,
   brightness:state.brightness,contrast:state.contrast,saturation:state.saturation,sharpness:state.sharpness,fields};
@@ -1915,7 +1997,7 @@ function restoreImageUndo(snap){
   state[field]=snap[field];const cap=field[0].toUpperCase()+field.slice(1);
   editElement('edit'+cap).value=snap[field];editElement('edit'+cap+'Value').textContent=snap[field]+'%';
  }
- for(const [id,value] of Object.entries(snap.fields))editElement(id).value=value;
+ for(const [id,value] of Object.entries(snap.fields)){if(id==='editFreeformNoStroke')editElement(id).checked=!!value;else editElement(id).value=value;}
  editElement('editOpacityValue').textContent=snap.fields.editOpacity+'%';
  editElement('editStrokeWidthValue').textContent=snap.fields.editStrokeWidth+' px';
  editElement('editArrowWidthValue').textContent=(snap.fields.editArrowWidth||'3')+' px';
@@ -1949,7 +2031,7 @@ imageEditorOverlay.addEventListener('click',e=>{
  const id=e.target?.closest?.('button')?.id;
  if(id&&imageUndoButtons.has(id))pushImageUndo();
 },true);
-const imageUndoControls=new Set(['editBrightness','editContrast','editSaturation','editSharpness','editStroke','editFill','editStrokePreset','editFillPreset','editOpacity','editStrokeWidth','editArrowWidth','editFontSize']);
+const imageUndoControls=new Set(['editBrightness','editContrast','editSaturation','editSharpness','editStroke','editFill','editStrokePreset','editFillPreset','editOpacity','editStrokeWidth','editArrowWidth','editFontSize','editFreeformNoStroke']);
 imageEditorOverlay.addEventListener('pointerdown',e=>{
  if(imageUndoControls.has(e.target?.id)){
   const state=activePhotoEditor;if(!state)return;
@@ -2108,7 +2190,7 @@ function moveShape(shape,dx,dy){
  else for(const p of shape.points||[]){p.x=clip01(p.x+dx);p.y=clip01(p.y+dy)}
 }
 function startImageShape(tool,start){const style=editorCurrentStyle();
- if(tool==='freeform')return {type:'freeform',points:[start],...style};
+ if(tool==='freeform')return {type:'freeform',points:[start],...style,noStroke:!!style.freeformNoStroke};
  if(tool==='arrow')return {type:'arrow',x1:start.x,y1:start.y,x2:start.x,y2:start.y,...style,strokeWidth:style.arrowWidth};
  if(tool==='text')return {type:'text',x:start.x,y:start.y,w:.3,h:.15,...style,text:'',manualSize:true};return null;
 }
@@ -2133,6 +2215,7 @@ imageEditorCanvas.addEventListener('pointerdown',e=>{
    editElement('editOpacityValue').textContent=editElement('editOpacity').value+'%';
    editElement('editStrokeWidth').value=Math.max(1,Math.min(15,Math.round(Number(sh.strokeWidth||3/740)*740)));
    editElement('editStrokeWidthValue').textContent=editElement('editStrokeWidth').value+' px';
+   editElement('editFreeformNoStroke').checked=!!sh.noStroke;
    if(sh.type==='arrow'){editElement('editArrowWidth').value=Math.max(1,Math.min(25,Math.round(Number(sh.strokeWidth||3/740)*740)));editElement('editArrowWidthValue').textContent=editElement('editArrowWidth').value+' px';}
    if(sh.type==='text'){
     editElement('editTextContent').value=sh.text||'';
@@ -2317,6 +2400,7 @@ editElement('editMirror').onclick=()=>{const s=activePhotoEditor;if(!s)return;s.
 for(const label of ['Brightness','Contrast','Saturation'])editElement('edit'+label).oninput=e=>{const s=activePhotoEditor;if(!s)return;s[label.toLowerCase()]=Number(e.target.value);editElement('edit'+label+'Value').textContent=e.target.value+'%';renderImageEditorCanvas()};
 for(const [id,out,suffix] of [['editOpacity','editOpacityValue','%'],['editStrokeWidth','editStrokeWidthValue',' px'],['editArrowWidth','editArrowWidthValue',' px'],['editSharpness','editSharpnessValue','%']])editElement(id).oninput=e=>{editElement(out).textContent=e.target.value+suffix;if(id==='editSharpness'){const s=activePhotoEditor;if(s){s.sharpness=Number(e.target.value);renderImageEditorCanvas()}}else applyCurrentStyleToSelected(false)};
 for(const id of ['editStroke','editFill'])editElement(id).oninput=()=>{applyCurrentStyleToSelected(false);syncColorPresetSelects()};
+editElement('editFreeformNoStroke').onchange=()=>applyCurrentStyleToSelected(false);
 editElement('editTextContent').addEventListener('input',()=>applyCurrentStyleToSelected(false));
 editElement('editFontSize').oninput=e=>{editElement('editFontSizeValue').textContent=e.target.value+' px';applyCurrentStyleToSelected(false);updateInlineTextPosition()};
 function deleteSelectedImageShape(){const s=activePhotoEditor;if(!s||s.selected<0)return false;s.shapes.splice(s.selected,1);s.selected=-1;renderImageEditorCanvas();return true};
@@ -2373,15 +2457,15 @@ editElement('editSave').onclick=()=>{const s=activePhotoEditor;if(!s)return;
  if(!s.photo.originalSrc)s.photo.originalSrc=s.photo.src;
  Object.assign(s.photo,output);closeImageEditor();renderEditor();renderReport();status('Imagem e desenhos salvos no PDF e no JSON para edição posterior.');
  }catch(e){console.error(e);imageEditorStatus('Não foi possível aplicar a edição: '+e.message)}};
-// Galeria complementar: todas as fotos permanecem centralizadas no retângulo;
-// arrastar serve para trocar a posição entre os quadros. Nenhum outro item é afetado.
+// Mosaicos: todas as fotos permanecem centralizadas no retângulo;
+// arrastar serve para trocar a posição dentro do mesmo grupo de fotografias.
 let galleryGesture=null, galleryIgnoreClick=false;
 const galleryReport=editElement('report');
 galleryReport.addEventListener('pointerdown',e=>{
  const box=e.target.closest('.complementary-gallery-grid .gallery-photo-box');
  if(!box||e.button!==0)return;
  const index=Number(box.dataset.galleryIndex),photo=data.fotos[index],img=box.querySelector('img.r-img');
- if(!photo||photo.group!=='galeria'||!img)return;
+ if(!photo||!img)return;
  galleryGesture={box,img,photo,index,pointerId:e.pointerId,startClientX:e.clientX,startClientY:e.clientY,dx:0,dy:0,moved:false};
  box.setPointerCapture(e.pointerId);e.preventDefault();
 });
@@ -2404,7 +2488,7 @@ function finishGalleryGesture(e){
  const under=document.elementFromPoint(e.clientX,e.clientY)?.closest('.complementary-gallery-grid .gallery-photo-box');
  if(under&&under!==g.box){
   const target=data.fotos[Number(under.dataset.galleryIndex)];
-  if(target?.group==='galeria'){
+  if(target?.group===g.photo.group){
    const a=data.fotos.indexOf(g.photo),b=data.fotos.indexOf(target);
    if(a>=0&&b>=0)[data.fotos[a],data.fotos[b]]=[data.fotos[b],data.fotos[a]];
   }
@@ -2418,11 +2502,24 @@ galleryReport.addEventListener('click',e=>{
  const img=e.target.closest('img.r-img[data-photo-index]');if(!img)return;
  const photo=data.fotos[Number(img.dataset.photoIndex)];if(photo)openImageEditor(photo)
 });
+// Recupera a proporção das imagens inclusive em backups anteriores à v1.97; 100% = enquadrada nas margens A4.
+// Faz uma única repaginação ao obter as dimensões da imagem realmente importada.
+let photoSizeRefreshTimer=null;
+galleryReport.addEventListener('load',e=>{
+ const img=e.target;if(!(img instanceof HTMLImageElement)||!img.matches('img.r-img[data-photo-index]'))return;
+ const photo=data.fotos[Number(img.dataset.photoIndex)];
+ if(!photo||!img.naturalWidth||!img.naturalHeight)return;
+ if(photo.larguraImagemPx===img.naturalWidth&&photo.alturaImagemPx===img.naturalHeight)return;
+ photo.larguraImagemPx=img.naturalWidth;photo.alturaImagemPx=img.naturalHeight;
+ if(photo.dimensionamento==='manual'&&!photoSizeRefreshTimer){
+  photoSizeRefreshTimer=setTimeout(()=>{photoSizeRefreshTimer=null;if(!document.body.classList.contains('preview-exporting'))renderReport();},80);
+ }
+},true);
 
 function compressImage(file){return new Promise((resolve,reject)=>{const img=new Image(),url=URL.createObjectURL(file);img.onload=()=>{try{const scale=Math.min(1,1800/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale));c.getContext('2d').drawImage(img,0,0,c.width,c.height);resolve(c.toDataURL('image/jpeg',0.82))}catch(e){reject(e)}finally{URL.revokeObjectURL(url)}};img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('Formato de imagem não suportado'))};img.src=url})}
 // Arquivo BKP: JSON textual completo (inclui fotografias Base64, originais, camadas,
 // histórico, mapa e parâmetros do parecer). Somente o BKP permite recuperar a edição.
-function exportableParecerData(){const snapshot={...data,versao:'1.91'};delete snapshot.locationMapError;return snapshot}
+function exportableParecerData(){const snapshot={...data,versao:'1.99'};delete snapshot.locationMapError;return snapshot}
 function backupFileName(){return pdfFileBase().replace(/\.pdf$/i,'.bkp')}
 function backupBlob(){return new Blob([JSON.stringify(exportableParecerData(),null,2)],{type:'application/json;charset=utf-8'})}
 // No PDF, o anexo JSON preserva todo o conteúdo descritivo e as camadas vetoriais,
@@ -2924,9 +3021,15 @@ function paginatePreview(){
    }
    node.remove();
   }
+  // Guarda o título do item (e do subitem, se houver) para páginas com figura exclusiva.
+  // Quando o título ficou no final da folha anterior, transfere-se o original,
+  // evitando uma folha composta apenas por um cabeçalho órfão.
+  let currentItemHeading=null,currentSubHeading=null;
   while(source.firstChild){
    const node=source.firstChild;
    if(node.nodeType!==1){source.removeChild(node);continue}
+   if(node.matches('.r-section')){currentItemHeading=node.cloneNode(true);currentSubHeading=null;}
+   else if(node.matches('.r-sub'))currentSubHeading=node.cloneNode(true);
    if(node.matches('table')){moveTable(node);continue}
    if(node.matches('.r-p,.image-annotation')){sheet.append(node);if(!canFit()){node.remove();placeFlowText(node)}continue}
    // O resumo sempre inicia uma folha nova; as figuras em modo 'pagina' também.
@@ -2941,10 +3044,26 @@ function paginatePreview(){
    if(node.matches('.figure.image-size-pagina')){
     node.classList.add('single-page-figure');
     if(node.querySelector('.caption,.image-annotation'))node.classList.add('has-page-caption');
+    // Apanhar os títulos imediatamente anteriores à figura, sem os deixar
+    // sozinhos na folha de origem. Quando há conteúdo entre título e imagem,
+    // repetir o título do item como contexto na folha A4 exclusiva.
+    const precedingHeadings=[];
+    while(sheet.lastElementChild?.matches('.r-section,.r-sub')){
+     precedingHeadings.unshift(sheet.lastElementChild);
+     sheet.lastElementChild.remove();
+    }
     if(sheet.children.length)sheet=newSheet();
     sheet.classList.add('exclusive-image-sheet');
+    if(!precedingHeadings.some(heading=>heading.matches('.r-section'))&&currentItemHeading){
+     sheet.append(currentItemHeading.cloneNode(true));
+    }
+    for(const heading of precedingHeadings)sheet.append(heading);
+    if(!precedingHeadings.some(heading=>heading.matches('.r-sub'))&&currentSubHeading){
+     sheet.append(currentSubHeading.cloneNode(true));
+    }
     sheet.append(node);
-    // Margem de 0,4cm em toda a folha; dimensionamento proporcional é feito por CSS.
+    // O flexbox reserva o espaço dos cabeçalhos antes de enquadrar a figura;
+    // a margem mínima de 0,4 cm permanece aplicada na folha inteira.
     sheet=newSheet();
     continue;
    }
@@ -2988,6 +3107,11 @@ function paginatePreview(){
    }
    if(!canFit()&&sheet.children.length>1){node.remove();sheet=newSheet();sheet.append(node)}
    if(node.matches('.r-section,.r-sub,.report-title')){
+    // Não usar a figura A4 exclusiva como teste de cabimento do título.
+    // A própria rotina da figura transfere o cabeçalho para sua folha.
+    const nextIsExclusive=source.firstElementChild?.matches('.figure.image-size-pagina')||
+     (source.firstElementChild?.matches('.mosaic-grid')&&!!source.firstElementChild.querySelector('.image-size-pagina'));
+    if(nextIsExclusive)continue;
     // Não exigir o parágrafo ou a tabela INTEIROS para acompanhar o título.
     // Bastam subtítulos próximos e as primeiras linhas do conteúdo: assim
     // evitamos lacunas enormes antes de títulos e subtítulos entre folhas.
@@ -3202,7 +3326,18 @@ async function pdfFromPreview(){
   return output;
  }finally{staging.remove()}
 }
+// O PDF usa as dimensões reais mesmo quando a prévia não foi aberta.
+async function prepararDimensoesFotosPercentuais(){
+ const pending=(data.fotos||[]).filter(p=>p.src&&p.dimensionamento==='manual'&&(!p.larguraImagemPx||!p.alturaImagemPx));
+ await Promise.all(pending.map(photo=>new Promise(resolve=>{
+  const img=new Image();
+  img.onload=()=>{photo.larguraImagemPx=img.naturalWidth;photo.alturaImagemPx=img.naturalHeight;resolve()};
+  img.onerror=()=>resolve();img.src=photo.src;
+ })));
+}
 async function generatePdfBlob(){
+ // Garantir porcentagens corretas também no primeiro PDF, sem precisar exibir a prévia.
+ await prepararDimensoesFotosPercentuais();
  // O mapa é atualizado somente por ação explícita nos controles do formulário.
  trackChanges();noteHistory('pdf_gerado','PDF gerado com JSON descritivo incorporado (imagens no BKP)');
  const pages=await pdfFromPreview(), enc=new TextEncoder(), chunks=[], offsets=[0];let pos=0;
@@ -3586,14 +3721,47 @@ function fichaImportChanges(raw){
 }
 function renderFichaPreview(file,changes,viaOCR=false){
  extractionResult.replaceChildren();
- const header=document.createElement('p');header.className='extraction-summary';header.textContent=`Arquivo: ${file.name} • ${changes.length} informações identificadas${viaOCR?' por OCR (PDF digitalizado)':' pelo texto do PDF'}.`;extractionResult.append(header);
- const table=document.createElement('table');table.className='extraction-table';
- for(const [key,value,label] of changes){
-  const tr=document.createElement('tr');const th=document.createElement('th'),td=document.createElement('td');
-  th.textContent=label;td.textContent=value;tr.append(th,td);table.append(tr);
+ const pending=pendingFichaExtrato;
+ if(!pending)return;
+ pending.selected=new Set(changes.map(([key])=>key));
+ const header=document.createElement('p');header.className='extraction-summary';
+ header.textContent=`Arquivo: ${file.name} • ${changes.length} informações identificadas${viaOCR?' por OCR (PDF digitalizado)':' pelo texto do PDF'}.`;
+ extractionResult.append(header);
+ const actions=document.createElement('div');actions.className='extraction-choices';
+ const selectedCount=document.createElement('span');selectedCount.className='extraction-selected-count';
+ const selectAll=document.createElement('button');selectAll.type='button';selectAll.className='small-btn';selectAll.textContent='Marcar todas';
+ const selectNone=document.createElement('button');selectNone.type='button';selectNone.className='small-btn';selectNone.textContent='Desmarcar todas';
+ const checkboxes=[];
+ function refresh(){
+  const n=pending.selected.size;
+  selectedCount.textContent=`${n} de ${changes.length} selecionadas`;
+  extractionApplyButton.disabled=n===0;
+  extractionApplyButton.textContent=n===1?'Preencher 1 informação':`Preencher ${n} informações`;
  }
- extractionResult.append(table);
- const note=document.createElement('p');note.className='autosave-help';note.textContent=(viaOCR?'Reconhecimento por imagem pode confundir caracteres e números: confira todos os valores antes de aplicar. ':'')+'Campos não localizados serão preservados. A documentação será adicionada ao item 1, sem duplicar uma linha idêntica.';extractionResult.append(note);
+ function markAll(selected){
+  pending.selected=selected?new Set(changes.map(([key])=>key)):new Set();
+  for(const input of checkboxes)input.checked=selected;
+  refresh();
+ }
+ selectAll.onclick=()=>markAll(true);selectNone.onclick=()=>markAll(false);
+ actions.append(selectAll,selectNone,selectedCount);extractionResult.append(actions);
+ const table=document.createElement('table');table.className='extraction-table';
+ const thead=document.createElement('thead');thead.innerHTML='<tr><th scope="col">Incorporar / Campo do formulário</th><th scope="col">Valor extraído do PDF</th></tr>';table.append(thead);
+ const tbody=document.createElement('tbody');
+ for(const [key,value,label] of changes){
+  const tr=document.createElement('tr'),th=document.createElement('th'),td=document.createElement('td');
+  const choice=document.createElement('label');choice.className='extraction-select-label';
+  const checkbox=document.createElement('input');checkbox.type='checkbox';checkbox.checked=true;checkbox.value=key;
+  checkbox.setAttribute('aria-label','Incorporar: '+label);
+  checkbox.addEventListener('change',()=>{if(checkbox.checked)pending.selected.add(key);else pending.selected.delete(key);refresh()});
+  checkboxes.push(checkbox);
+  const title=document.createElement('span');title.textContent=label;
+  choice.append(checkbox,title);th.append(choice);td.textContent=value;tr.append(th,td);tbody.append(tr);
+ }
+ table.append(tbody);extractionResult.append(table);
+ const note=document.createElement('p');note.className='autosave-help';
+ note.textContent=(viaOCR?'Reconhecimento por imagem pode confundir caracteres e números: confira todos os valores antes de aplicar. ':'')+'Somente os campos marcados serão incorporados; os demais valores do formulário serão preservados. O laudo será adicionado à documentação apenas se sua linha estiver marcada.';
+ extractionResult.append(note);refresh();
 }
 extractionFilePicker.addEventListener('change',async e=>{
  const file=e.target.files?.[0];e.target.value='';if(!file)return;
@@ -3630,9 +3798,10 @@ extractionFilePicker.addEventListener('change',async e=>{
 });
 extractionApplyButton.addEventListener('click',()=>{
  const pending=pendingFichaExtrato;if(!pending)return;
- const overrides=pending.changes.filter(([key,value])=>key!=='__documento'&&String(data[key]??'').trim()&&String(data[key]).trim()!==String(value).trim());
+ const changes=pending.changes.filter(([key])=>pending.selected?.has(key));
+ if(!changes.length)return;
+ const overrides=changes.filter(([key,value])=>key!=='__documento'&&String(data[key]??'').trim()&&String(data[key]).trim()!==String(value).trim());
  if(overrides.length&&!confirm(`A extração substituirá ${overrides.length} campo(s) já preenchido(s). Os demais campos do formulário serão mantidos. Deseja continuar?`))return;
- const changes=pending.changes;
  for(const [key,value] of changes){
   if(key==='__documento'){
    const nome=DOCUMENT_TYPES[0];
