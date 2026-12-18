@@ -226,7 +226,7 @@ details.responsaveis-panel > summary.responsaveis-title:focus-visible{outline:2p
 .preview .r-table.area{break-inside:avoid;page-break-inside:avoid}
 /* Ferramentas gráficas no editor de figuras. */
 .image-edit-controls input[type=color]{width:52px;height:34px;border:1px solid #a9becf;border-radius:6px;padding:2px;cursor:pointer}
-.image-edit-controls .tool-select{display:block;width:100%}.edit-tool-buttons{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.edit-tool-btn{width:42px;min-width:42px;height:38px;padding:0;display:inline-flex;align-items:center;justify-content:center}.edit-tool-btn .tool-icon{width:22px;height:22px;display:block}.edit-tool-btn .tool-icon svg{width:100%;height:100%;display:block;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.edit-tool-btn .tool-icon.text-icon{font-weight:800;font-size:19px;line-height:1;color:currentColor;display:flex;align-items:center;justify-content:center}.edit-tool-btn.active{background:#003857;color:#fff;border-color:#003857}.visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.image-edit-controls .tool-select{display:block;width:100%}.edit-tool-buttons{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.edit-tool-btn{width:42px;min-width:42px;height:38px;padding:0;display:inline-flex;align-items:center;justify-content:center}.edit-tool-btn .tool-icon{width:22px;height:22px;display:block}.edit-tool-btn .tool-icon svg{width:100%;height:100%;display:block;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.edit-tool-btn .tool-icon.text-icon{font-weight:800;font-size:19px;line-height:1;color:currentColor;display:flex;align-items:center;justify-content:center}.edit-tool-btn.active{background:#003857;color:#fff;border-color:#003857}.edit-layer-buttons{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.edit-layer-buttons .edit-btn{flex:1 1 0;min-width:120px}.visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .image-edit-controls .draw-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .image-edit-controls .draw-controls label{font-size:11px}
 .image-edit-controls .draw-controls .wide{grid-column:1/-1}.image-edit-controls .color-preset{display:block;width:100%;margin-top:5px;padding:6px 8px;border:1px solid #a9becf;border-radius:6px;background:#fff;color:#003857;font-size:12px}
@@ -524,7 +524,7 @@ input[type="button"], input[type="submit"], input[type="reset"],
    <a class="btn" href="https://prestoprestopresto.github.io/editor_dwg/" target="_blank" rel="noopener noreferrer">Editor DWG</a>
   </nav>
  </details>
- <div class="brand">PARECER TÉCNICO <small>Versão 2.27</small></div>
+ <div class="brand">PARECER TÉCNICO <small>Versão 2.28</small></div>
  <div id="autosaveTopIndicator" class="autosave-top-indicator" data-state="disabled" role="status" aria-live="polite" aria-atomic="true" title="Salvamento automático desativado">
   <span class="autosave-top-dot" aria-hidden="true"></span>
   <span class="autosave-top-text"><strong id="autosaveTopLabel">Salvamento automático desativado</strong><small id="autosaveTopDetail">Desativado • ative em Salvamento automático</small></span>
@@ -617,7 +617,7 @@ input[type="button"], input[type="submit"], input[type="reset"],
  <section class="image-edit-dialog" role="dialog" aria-modal="true" aria-labelledby="imageEditTitle">
   <header class="image-edit-titlebar"><h2 id="imageEditTitle">Editar fotografia ou figura</h2><div class="image-edit-window-actions"><button class="image-edit-circle-btn save" type="button" id="editCloseApply" aria-label="Fechar a janela de edição aplicando as alterações" title="Aplicar e fechar">✓</button><button class="image-edit-circle-btn cancel" type="button" id="editCloseDiscard" aria-label="Fechar a janela de edição sem salvar" title="Fechar sem salvar">×</button></div></header>
   <div class="image-edit-workspace">
-   <div class="image-edit-stage"><canvas id="imageEditCanvas" aria-label="Área de edição da imagem"></canvas><textarea id="editInlineText" class="image-inline-text" aria-label="Digite o texto diretamente na caixa desenhada" spellcheck="true" placeholder="Digite aqui"></textarea></div>
+   <div class="image-edit-stage"><canvas id="imageEditCanvas" tabindex="0" aria-label="Área de edição da imagem; selecione um elemento e pressione Delete para apagá-lo"></canvas><textarea id="editInlineText" class="image-inline-text" aria-label="Digite o texto diretamente na caixa desenhada" spellcheck="true" placeholder="Digite aqui"></textarea></div>
    <p class="image-edit-note" id="imageEditStatus" aria-live="polite">Selecione a área desejada arrastando sobre a imagem. Use Ctrl+Z para desfazer uma alteração.</p>
   </div>
   <div class="image-edit-controls">
@@ -628,6 +628,10 @@ input[type="button"], input[type="submit"], input[type="reset"],
     <button class="edit-btn edit-tool-btn" type="button" data-tool="arrow" title="Seta" aria-label="Seta"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 18L20 6"></path><path d="M14 6h6v6"></path></svg></span></button>
     <button class="edit-btn edit-tool-btn active" type="button" data-tool="move" title="Selecionar e mover" aria-label="Selecionar e mover"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18"></path><path d="M3 12h18"></path><path d="M12 3l-2.5 2.5"></path><path d="M12 3l2.5 2.5"></path><path d="M12 21l-2.5-2.5"></path><path d="M12 21l2.5-2.5"></path><path d="M3 12l2.5-2.5"></path><path d="M3 12l2.5 2.5"></path><path d="M21 12l-2.5-2.5"></path><path d="M21 12l-2.5 2.5"></path></svg></span></button>
    </div>
+   <div><label>Ordem do elemento selecionado</label><div class="edit-layer-buttons">
+    <button class="edit-btn" type="button" id="editBringToFront" title="Trazer o elemento selecionado para frente">Trazer à frente</button>
+    <button class="edit-btn" type="button" id="editSendToBack" title="Colocar o elemento selecionado para trás">Enviar para trás</button>
+   </div></div>
    </div>
    <div class="draw-controls">
     <div><label for="editStroke">Cor da borda / seta / texto</label><input id="editStroke" type="color" value="#003857"><select id="editStrokePreset" class="color-preset" tabindex="-1" aria-hidden="true"><option value="">Selecionar cor</option></select><details class="color-preset-menu" data-select-id="editStrokePreset"><summary class="color-preset-trigger" aria-label="Selecionar cor da borda, seta ou texto"><span class="color-current-swatch" aria-hidden="true"></span><span>Selecionar cor</span><span class="color-preset-chevron" aria-hidden="true">▾</span></summary><div class="color-options" role="group" aria-label="Cores para borda, seta ou texto"></div></details></div>
@@ -943,7 +947,7 @@ function item4ContatoEditor(){
  return container;
 }
 let data=blank(),handle=null;
-function blank(){const d={versao:'2.27',revisao:'R0',...FIXED_HEADER,dataParecer:new Date().toLocaleDateString('en-CA'),subordinada:'00',dataScap:'',mciCliente:'',numeroQL:'',valorImovel:'',padraoSaa:'',indicadoresItens:{},logradouro:'',numero:'',complemento:'',bairro:'',municipio:'',enderecoUf:'',cep:'',documentos:[],areas:[],areaColunas:[{id:'area_principal',titulo:'Área (m²)'}],areaTerreno:{},areaTotaisEditados:{},qtdPavimentos:0,existeAreaOciosa:false,areaOciosaColunas:[{id:'ociosa_principal',titulo:'Área ociosa (m²)'}],areaOciosaValores:[],areaOciosaTotaisEditados:{},legendasMosaico:{},observacoesResumo:'',dataConsultaInfra4all:'',responsaveisTecnicos:[{matricula:'',nome:''},{matricula:'',nome:''}],benfeitoriasRegistros:[],resumoRManual:false,resumoSManual:false,retornoAgencia:'',justificativaRetorno:'',areasSubutilizadasStatus:'',fotos:[],subitensAnalise:[],obrasRegistros:{obrasScap:[],fluxo:[],rede:[],planejamento:[],projetos:[]},historicoEdicao:[],potencialStatus:'',acessibilidadeStatus:'',avcbStatus:'',avcbVigencia:'',locationMapDataUrl:'',locationMapKey:'',locationMapError:'',locationMapSource:'',locationMapCredit:'',locationMapZoom:18,locationMapMode:'streets',locationMapShapes:[],locationMapRenderedUrl:'',locationMapLabelsStatus:'',resumo:SUMMARY_LABELS.map(rotulo=>({rotulo,valor:''}))};ensureSummaryChoices(d);return d}
+function blank(){const d={versao:'2.29',revisao:'R0',...FIXED_HEADER,dataParecer:new Date().toLocaleDateString('en-CA'),subordinada:'00',dataScap:'',mciCliente:'',numeroQL:'',valorImovel:'',padraoSaa:'',indicadoresItens:{},logradouro:'',numero:'',complemento:'',bairro:'',municipio:'',enderecoUf:'',cep:'',documentos:[],areas:[],areaColunas:[{id:'area_principal',titulo:'Área (m²)'}],areaTerreno:{},areaTotaisEditados:{},qtdPavimentos:0,existeAreaOciosa:false,areaOciosaColunas:[{id:'ociosa_principal',titulo:'Área ociosa (m²)'}],areaOciosaValores:[],areaOciosaTotaisEditados:{},legendasMosaico:{},observacoesResumo:'',dataConsultaInfra4all:'',responsaveisTecnicos:[{matricula:'',nome:''},{matricula:'',nome:''}],benfeitoriasRegistros:[],resumoRManual:false,resumoSManual:false,retornoAgencia:'',justificativaRetorno:'',areasSubutilizadasStatus:'',fotos:[],subitensAnalise:[],obrasRegistros:{obrasScap:[],fluxo:[],rede:[],planejamento:[],projetos:[]},historicoEdicao:[],potencialStatus:'',acessibilidadeStatus:'',avcbStatus:'',avcbVigencia:'',locationMapDataUrl:'',locationMapKey:'',locationMapError:'',locationMapSource:'',locationMapCredit:'',locationMapZoom:18,locationMapMode:'streets',locationMapShapes:[],locationMapRenderedUrl:'',locationMapLabelsStatus:'',resumo:SUMMARY_LABELS.map(rotulo=>({rotulo,valor:''}))};ensureSummaryChoices(d);return d}
 function example(){let d=blank();Object.assign(d,{dataParecer:'2026-11-06',scap:'90552675426',prefixo:'0938',subordinada:'00',dependencia:'JUNQUEIRÓPOLIS',logradouro:'Praça Álvaro Oliveira Junqueira',numero:'85',complemento:'',bairro:'Centro',municipio:'Junqueirópolis',enderecoUf:'SP',cep:'17890-008',descricao:'Imóvel comercial de três pavimentos (subsolo, térreo e 1º andar).',bemTerreno:'1022124',bemEdificacao:'1022125',perfil:'C',archibus:'SP0000193_001',latitude:'-21.511303',longitude:'-51.435462',retornoAgencia:'SIM',areasSubutilizadasStatus:'SIM',contato:'ANA LUCIA PELEGRINO',cargo:'GER MODULO UA',dataContato:'2026-11-05',relato:'O prédio da Agência está sendo totalmente utilizado pela Agência. Temos no subsolo uma sala de almoxarifado, que está ocupada com alguns móveis e documentos antigos, desde a fusão das Agências no nosso município. No segundo andar temos a sala de suporte que é utilizada diariamente por alguns funcionários e temos também a sala de reuniões.',analise:'Ocupação integral.',mercado:'Liquidez do imóvel é BAIXA (segundo o laudo de avaliações finalidade alienação número 260160120).',potencial:'O laudo 260160120 não apresentou parâmetros construtivos. Não localizado material na internet para definição do potencial construtivo. Prejudicado — existência de edificações de mais de dois pavimentos na região, indicando possível potencial construtivo.',acessibilidade:'Dependência acessível.',avcb:'A dependência não possui AVCB vigente.',padrao:'Varejo 2.0',obrasScap:'90992643012 — Manutenção no telhado: surgimento de goteiras em chuvas fortes.\n90992594670 — Subestação: OS 250161710, envolvendo transformador provisório.',fluxo:'Sem registros relevantes.',rede:'Sem registros relevantes.',planejamento:'Sem registros relevantes.',projetos:'2026-002259 PPCI / AVCB RENOVAÇÃO;\n2026001687 REFORMA DE TELHADO COBERTURA.',benfeitorias:'Sinais de infiltração.',documentos:[['Laudo de Avaliação final. Alienação','260160120','13/10/2026'],['Laudo de Avaliação final. Locação','260160120','13/10/2026'],['Laudo Circunstanciado','260160313','20/10/2026'],['Certidão de inteiro teor','2.001','07/08/2025'],['Certidão Negativa','001080000','2025'],['AVCB - CLCB','-','-'],['Projetos em DWG (mapoteca)','','']].map(x=>({nome:canonicalDoc(x[0]),descricao:[x[1]&&'Registro: '+x[1],x[2]&&'Data: '+x[2]].filter(Boolean).join(' | ')})),areas:[['1º Andar','Banco do Brasil','-','-','400,00','-','408,95','391,24','-','405,00'],['Térreo','Banco do Brasil','-','-','412,90','-','408,95','444,20','-','435,00'],['Subsolo','Banco do Brasil','-','-','135,00','-','130,00','137,30','-','-'],['Construída total','','947,90','947,90','947,90','947,90','947,90','972,74','948,00','-'],['Terreno','','988,00','988,00','-','988,00','988,00','988,00','988,00','988,00']].map(x=>Object.fromEntries(['pavimento','ocupacao',...LEGACY_AREA_KEYS].map((k,i)=>[k,x[i]])))});const vals=['3','988,00 m²','972,74 m²','947,90 m²','972,74 m²','100%','0,00 m²','SIM','-','-','-','-','-','-','-','NÃO','SIM','SIM','SIM','PREJUDICADO','SIM','NÃO','BAIXA'];d.resumo.forEach((x,i)=>x.valor=vals[i]);d.documentos=d.documentos.map(normalizeDocument);setupArea(d,{areas:d.areas});d.potencialStatus='Prejudicado';d.acessibilidadeStatus='Agencia acessível';d.liquidez='BAIXA';d.laudoAlienacaoNumero='260160120';return d}
 function el(tag,attrs={},children=[]){const e=document.createElement(tag);Object.entries(attrs).forEach(([k,v])=>{if(k==='class')e.className=v;else if(k==='text')e.textContent=v;else e.setAttribute(k,v)});children.forEach(c=>e.append(c));return e}
 // Máscaras locais, sem bibliotecas externas. Evitar remonta do formulário a cada tecla.
@@ -2732,6 +2736,7 @@ function renderImageEditorCanvas(){
   }
  }
  if(s.inlineTextIndex>=0)updateInlineTextPosition();
+ updateImageLayerButtons();
 }
 function openImageEditor(photo){
  if(!photo?.src)return;
@@ -2744,15 +2749,15 @@ function openImageEditor(photo){
  editElement('editStroke').value='#003857';editElement('editFill').value='#fcfc30';syncColorPresetSelects();
  editElement('editStrokePreset').value='';editElement('editFillPreset').value='';
  editElement('editTool').value='move';imageEditorCanvas.style.cursor='default';syncEditToolButtons();editElement('editArrowWidth').value=3;editElement('editArrowWidthValue').textContent='3 px';editElement('editFontSize').value=16;editElement('editFontSizeValue').textContent='16 px';editElement('editFreeformNoStroke').checked=false;updateEditFreeformNoStrokeUI();
- editElement('imageAdjustmentsFold').open=false;imageEditorOverlay.hidden=false;document.body.style.overflow='hidden';
+ editElement('imageAdjustmentsFold').open=false;imageEditorOverlay.hidden=false;document.body.style.overflow='hidden';updateImageLayerButtons();
  // Ao reabrir, não conservar a posição rolada da janela da edição anterior.
  imageEditorOverlay.scrollTop=0;imageEditorOverlay.querySelector('.image-edit-dialog').scrollTop=0;
- imageEditorStatus('Selecionar e mover está ativo. Clique em um desenho para mover ou ajustar. Para recortar, escolha Recorte e arraste as alças dos cantos ou das bordas. Ctrl+Z desfaz.');
+ imageEditorStatus('Selecionar e mover está ativo. Clique num desenho e pressione Delete para excluí-lo. Ctrl+Z desfaz. Para recortar, escolha Recorte e arraste as alças.');
  image.onload=()=>{if(activePhotoEditor===state)renderImageEditorCanvas()};
  image.onerror=()=>imageEditorStatus('Não foi possível abrir a imagem.');
  image.src=photo.annotationBase||photo.src;
 }
-function closeImageEditor(){inlineImageTextInput.style.display='none';activePhotoEditor=null;imageEditorOverlay.hidden=true;document.body.style.overflow=''}
+function closeImageEditor(){inlineImageTextInput.style.display='none';activePhotoEditor=null;imageEditorOverlay.hidden=true;document.body.style.overflow='';updateImageLayerButtons()}
 // v1.74 — histórico de desfazer restrito à sessão do editor, sem copiar imagens em Base64.
 // Não altera o JSON do BKP: armazena somente geometria, estilos e ajustes temporários.
 function imageUndoSnapshot(state){
@@ -2849,9 +2854,16 @@ document.addEventListener('keydown',e=>{
   if(document.activeElement===inlineImageTextInput)return;
   e.preventDefault();e.stopImmediatePropagation();undoImageEditor();return;
  }
- if(e.key==='Delete'&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&activePhotoEditor.selected>=0){
-  const tag=(document.activeElement?.tagName||'').toUpperCase();
-  if(!['INPUT','TEXTAREA'].includes(tag)&&!document.activeElement?.isContentEditable)pushImageUndo();
+ if(key==='delete'&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&!e.shiftKey){
+  const focused=document.activeElement;
+  const tag=(focused?.tagName||'').toUpperCase();
+  // Delete deve editar o texto, não apagar o desenho, enquanto se digita num campo.
+  if(['INPUT','TEXTAREA','SELECT'].includes(tag)||focused?.isContentEditable)return;
+  if(deleteSelectedImageShape()){
+   e.preventDefault();e.stopImmediatePropagation();
+   imageEditorStatus('Elemento selecionado excluído. Ctrl+Z desfaz a exclusão.');
+  }
+  return;
  }
 },true);
 function normalizeCrop(rect){if(!rect)return null;const x=clip01(rect.x),y=clip01(rect.y);const w=Math.max(0,Math.min(rect.w,1-x)),h=Math.max(0,Math.min(rect.h,1-y));return w>.015&&h>.015?{x,y,w,h}:null}
@@ -3007,6 +3019,7 @@ imageEditorCanvas.addEventListener('pointerdown',e=>{
  else if(tool==='move'){
   const hit=getEditHit(s,p);s.selected=hit.index;s.editMode=hit.mode;s.vertexIndex=hit.vertexIndex??-1;
   if(s.selected>=0){
+   imageEditorCanvas.focus({preventScroll:true});
    const sh=s.shapes[s.selected];
    editElement('editStroke').value=sh.stroke||'#003857';editElement('editFill').value=sh.fill||'#fcfc30';syncColorPresetSelects();
    editElement('editOpacity').value=Math.round((sh.opacity??.35)*100);
@@ -3205,8 +3218,40 @@ for(const id of ['editStroke','editFill'])editElement(id).oninput=()=>{applyCurr
 editElement('editFreeformNoStroke').onchange=()=>{updateEditFreeformNoStrokeUI();applyCurrentStyleToSelected(false)};
 editElement('editTextContent').addEventListener('input',()=>applyCurrentStyleToSelected(false));
 editElement('editFontSize').oninput=e=>{editElement('editFontSizeValue').textContent=e.target.value+' px';applyCurrentStyleToSelected(false);updateInlineTextPosition()};
-function deleteSelectedImageShape(){const s=activePhotoEditor;if(!s||s.selected<0)return false;s.shapes.splice(s.selected,1);s.selected=-1;renderImageEditorCanvas();return true};
-document.addEventListener('keydown',e=>{if(e.key!=='Delete')return;if(imageEditOverlay.hidden)return;const tag=(document.activeElement?.tagName||'').toUpperCase();if(tag==='INPUT'||tag==='TEXTAREA'||document.activeElement?.isContentEditable)return;if(deleteSelectedImageShape()){e.preventDefault();imageEditorStatus('Desenho selecionado excluído.')}});
+function updateImageLayerButtons(){
+ const s=activePhotoEditor,front=editElement('editBringToFront'),back=editElement('editSendToBack');
+ if(!front||!back)return;
+ const enabled=!!(s&&!imageEditOverlay.hidden&&s.inlineTextIndex<0&&s.selected>=0&&s.selected<s.shapes.length&&s.shapes.length>1);
+ front.disabled=!enabled;back.disabled=!enabled;
+ if(!enabled)return;
+ front.disabled=s.selected===s.shapes.length-1;
+ back.disabled=s.selected===0;
+}
+function moveSelectedImageLayer(direction){
+ const s=activePhotoEditor;
+ if(!s||imageEditOverlay.hidden||s.inlineTextIndex>=0||s.selected<0||s.selected>=s.shapes.length||s.shapes.length<2)return false;
+ const from=s.selected;
+ const to=direction==='front'?s.shapes.length-1:0;
+ if(from===to)return false;
+ pushImageUndo();
+ const [shape]=s.shapes.splice(from,1);
+ s.shapes.splice(to,0,shape);
+ s.selected=direction==='front'?s.shapes.length-1:0;
+ s.editMode=null;s.vertexIndex=-1;
+ renderImageEditorCanvas();
+ imageEditorCanvas.focus({preventScroll:true});
+ imageEditorStatus(direction==='front'?'Elemento trazido para frente.':'Elemento enviado para trás.');
+ return true;
+}
+editElement('editBringToFront').onclick=()=>moveSelectedImageLayer('front');
+editElement('editSendToBack').onclick=()=>moveSelectedImageLayer('back');
+function deleteSelectedImageShape(){
+ const s=activePhotoEditor;
+ if(!s||imageEditOverlay.hidden||s.inlineTextIndex>=0||s.selected<0||s.selected>=s.shapes.length)return false;
+ pushImageUndo();
+ s.shapes.splice(s.selected,1);s.selected=-1;s.editMode=null;s.vertexIndex=-1;
+ renderImageEditorCanvas();return true;
+}
 editElement('editClearCrop').onclick=()=>{if(!activePhotoEditor)return;activePhotoEditor.crop=editElement('editTool').value==='crop'?{x:0,y:0,w:1,h:1}:null;renderImageEditorCanvas();imageEditorStatus('Recorte removido.')};
 editElement('editResetAdjustments').onclick=()=>{const s=activePhotoEditor;if(!s)return;s.angle=0;s.flip=false;s.crop=null;s.brightness=100;s.contrast=100;s.saturation=100;for(const k of ['Brightness','Contrast','Saturation']){editElement('edit'+k).value=100;editElement('edit'+k+'Value').textContent='100%'}
  editElement('editSharpness').value=0;editElement('editSharpnessValue').textContent='0%';renderImageEditorCanvas()};
@@ -3429,7 +3474,7 @@ galleryReport.addEventListener('load',e=>{
 function compressImage(file){return new Promise((resolve,reject)=>{const img=new Image(),url=URL.createObjectURL(file);img.onload=()=>{try{const scale=Math.min(1,1800/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale));c.getContext('2d').drawImage(img,0,0,c.width,c.height);resolve(c.toDataURL('image/jpeg',0.82))}catch(e){reject(e)}finally{URL.revokeObjectURL(url)}};img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('Formato de imagem não suportado'))};img.src=url})}
 // Arquivo BKP: JSON textual completo (inclui fotografias Base64, originais, camadas,
 // histórico, mapa e parâmetros do parecer). Somente o BKP permite recuperar a edição.
-function exportableParecerData(){const snapshot={...data,versao:'2.27',locationMapZoom:18};delete snapshot.locationMapError;return snapshot}
+function exportableParecerData(){const snapshot={...data,versao:'2.29',locationMapZoom:18};delete snapshot.locationMapError;return snapshot}
 function backupFileName(){return pdfFileBase().replace(/\.pdf$/i,'.bkp')}
 function backupAutosaveSettings(){
  // O nome da pasta pode ser serializado; a permissão de escrita e o handle não podem.
