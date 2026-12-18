@@ -291,7 +291,14 @@ textarea{ text-align:justify; overflow-wrap:normal; word-break:normal; hyphens:n
 }
 .preview .complementary-gallery-grid .gallery-photo-box:active{cursor:grabbing}
 .preview .complementary-gallery-grid .gallery-photo-box.gallery-drop-target{
-  outline:3px solid #26688c;outline-offset:-3px;
+  outline:2px solid #26688c;outline-offset:-2px;
+}
+.preview .complementary-gallery-grid .gallery-photo-box.gallery-drop-target::after{
+  content:"";position:absolute;z-index:5;pointer-events:none;
+  top:0;bottom:0;left:0;width:6px;background:#147bc1;
+}
+.preview .complementary-gallery-grid .gallery-photo-box.gallery-drop-after::after{
+  left:auto;right:0;
 }
 .preview .complementary-gallery-grid .gallery-photo-box .r-img{
   display:block!important;margin:0!important;padding:0!important;
@@ -517,7 +524,7 @@ input[type="button"], input[type="submit"], input[type="reset"],
    <a class="btn" href="https://prestoprestopresto.github.io/editor_dwg/" target="_blank" rel="noopener noreferrer">Editor DWG</a>
   </nav>
  </details>
- <div class="brand">PARECER TÉCNICO <small>Versão 2.25</small></div>
+ <div class="brand">PARECER TÉCNICO <small>Versão 2.27</small></div>
  <div id="autosaveTopIndicator" class="autosave-top-indicator" data-state="disabled" role="status" aria-live="polite" aria-atomic="true" title="Salvamento automático desativado">
   <span class="autosave-top-dot" aria-hidden="true"></span>
   <span class="autosave-top-text"><strong id="autosaveTopLabel">Salvamento automático desativado</strong><small id="autosaveTopDetail">Desativado • ative em Salvamento automático</small></span>
@@ -936,7 +943,7 @@ function item4ContatoEditor(){
  return container;
 }
 let data=blank(),handle=null;
-function blank(){const d={versao:'2.25',revisao:'R0',...FIXED_HEADER,dataParecer:new Date().toLocaleDateString('en-CA'),subordinada:'00',dataScap:'',mciCliente:'',numeroQL:'',valorImovel:'',padraoSaa:'',indicadoresItens:{},logradouro:'',numero:'',complemento:'',bairro:'',municipio:'',enderecoUf:'',cep:'',documentos:[],areas:[],areaColunas:[{id:'area_principal',titulo:'Área (m²)'}],areaTerreno:{},areaTotaisEditados:{},qtdPavimentos:0,existeAreaOciosa:false,areaOciosaColunas:[{id:'ociosa_principal',titulo:'Área ociosa (m²)'}],areaOciosaValores:[],areaOciosaTotaisEditados:{},legendasMosaico:{},observacoesResumo:'',dataConsultaInfra4all:'',responsaveisTecnicos:[{matricula:'',nome:''},{matricula:'',nome:''}],benfeitoriasRegistros:[],resumoRManual:false,resumoSManual:false,retornoAgencia:'',justificativaRetorno:'',areasSubutilizadasStatus:'',fotos:[],subitensAnalise:[],obrasRegistros:{obrasScap:[],fluxo:[],rede:[],planejamento:[],projetos:[]},historicoEdicao:[],potencialStatus:'',acessibilidadeStatus:'',avcbStatus:'',avcbVigencia:'',locationMapDataUrl:'',locationMapKey:'',locationMapError:'',locationMapSource:'',locationMapCredit:'',locationMapZoom:18,locationMapMode:'streets',locationMapShapes:[],locationMapRenderedUrl:'',locationMapLabelsStatus:'',resumo:SUMMARY_LABELS.map(rotulo=>({rotulo,valor:''}))};ensureSummaryChoices(d);return d}
+function blank(){const d={versao:'2.27',revisao:'R0',...FIXED_HEADER,dataParecer:new Date().toLocaleDateString('en-CA'),subordinada:'00',dataScap:'',mciCliente:'',numeroQL:'',valorImovel:'',padraoSaa:'',indicadoresItens:{},logradouro:'',numero:'',complemento:'',bairro:'',municipio:'',enderecoUf:'',cep:'',documentos:[],areas:[],areaColunas:[{id:'area_principal',titulo:'Área (m²)'}],areaTerreno:{},areaTotaisEditados:{},qtdPavimentos:0,existeAreaOciosa:false,areaOciosaColunas:[{id:'ociosa_principal',titulo:'Área ociosa (m²)'}],areaOciosaValores:[],areaOciosaTotaisEditados:{},legendasMosaico:{},observacoesResumo:'',dataConsultaInfra4all:'',responsaveisTecnicos:[{matricula:'',nome:''},{matricula:'',nome:''}],benfeitoriasRegistros:[],resumoRManual:false,resumoSManual:false,retornoAgencia:'',justificativaRetorno:'',areasSubutilizadasStatus:'',fotos:[],subitensAnalise:[],obrasRegistros:{obrasScap:[],fluxo:[],rede:[],planejamento:[],projetos:[]},historicoEdicao:[],potencialStatus:'',acessibilidadeStatus:'',avcbStatus:'',avcbVigencia:'',locationMapDataUrl:'',locationMapKey:'',locationMapError:'',locationMapSource:'',locationMapCredit:'',locationMapZoom:18,locationMapMode:'streets',locationMapShapes:[],locationMapRenderedUrl:'',locationMapLabelsStatus:'',resumo:SUMMARY_LABELS.map(rotulo=>({rotulo,valor:''}))};ensureSummaryChoices(d);return d}
 function example(){let d=blank();Object.assign(d,{dataParecer:'2026-11-06',scap:'90552675426',prefixo:'0938',subordinada:'00',dependencia:'JUNQUEIRÓPOLIS',logradouro:'Praça Álvaro Oliveira Junqueira',numero:'85',complemento:'',bairro:'Centro',municipio:'Junqueirópolis',enderecoUf:'SP',cep:'17890-008',descricao:'Imóvel comercial de três pavimentos (subsolo, térreo e 1º andar).',bemTerreno:'1022124',bemEdificacao:'1022125',perfil:'C',archibus:'SP0000193_001',latitude:'-21.511303',longitude:'-51.435462',retornoAgencia:'SIM',areasSubutilizadasStatus:'SIM',contato:'ANA LUCIA PELEGRINO',cargo:'GER MODULO UA',dataContato:'2026-11-05',relato:'O prédio da Agência está sendo totalmente utilizado pela Agência. Temos no subsolo uma sala de almoxarifado, que está ocupada com alguns móveis e documentos antigos, desde a fusão das Agências no nosso município. No segundo andar temos a sala de suporte que é utilizada diariamente por alguns funcionários e temos também a sala de reuniões.',analise:'Ocupação integral.',mercado:'Liquidez do imóvel é BAIXA (segundo o laudo de avaliações finalidade alienação número 260160120).',potencial:'O laudo 260160120 não apresentou parâmetros construtivos. Não localizado material na internet para definição do potencial construtivo. Prejudicado — existência de edificações de mais de dois pavimentos na região, indicando possível potencial construtivo.',acessibilidade:'Dependência acessível.',avcb:'A dependência não possui AVCB vigente.',padrao:'Varejo 2.0',obrasScap:'90992643012 — Manutenção no telhado: surgimento de goteiras em chuvas fortes.\n90992594670 — Subestação: OS 250161710, envolvendo transformador provisório.',fluxo:'Sem registros relevantes.',rede:'Sem registros relevantes.',planejamento:'Sem registros relevantes.',projetos:'2026-002259 PPCI / AVCB RENOVAÇÃO;\n2026001687 REFORMA DE TELHADO COBERTURA.',benfeitorias:'Sinais de infiltração.',documentos:[['Laudo de Avaliação final. Alienação','260160120','13/10/2026'],['Laudo de Avaliação final. Locação','260160120','13/10/2026'],['Laudo Circunstanciado','260160313','20/10/2026'],['Certidão de inteiro teor','2.001','07/08/2025'],['Certidão Negativa','001080000','2025'],['AVCB - CLCB','-','-'],['Projetos em DWG (mapoteca)','','']].map(x=>({nome:canonicalDoc(x[0]),descricao:[x[1]&&'Registro: '+x[1],x[2]&&'Data: '+x[2]].filter(Boolean).join(' | ')})),areas:[['1º Andar','Banco do Brasil','-','-','400,00','-','408,95','391,24','-','405,00'],['Térreo','Banco do Brasil','-','-','412,90','-','408,95','444,20','-','435,00'],['Subsolo','Banco do Brasil','-','-','135,00','-','130,00','137,30','-','-'],['Construída total','','947,90','947,90','947,90','947,90','947,90','972,74','948,00','-'],['Terreno','','988,00','988,00','-','988,00','988,00','988,00','988,00','988,00']].map(x=>Object.fromEntries(['pavimento','ocupacao',...LEGACY_AREA_KEYS].map((k,i)=>[k,x[i]])))});const vals=['3','988,00 m²','972,74 m²','947,90 m²','972,74 m²','100%','0,00 m²','SIM','-','-','-','-','-','-','-','NÃO','SIM','SIM','SIM','PREJUDICADO','SIM','NÃO','BAIXA'];d.resumo.forEach((x,i)=>x.valor=vals[i]);d.documentos=d.documentos.map(normalizeDocument);setupArea(d,{areas:d.areas});d.potencialStatus='Prejudicado';d.acessibilidadeStatus='Agencia acessível';d.liquidez='BAIXA';d.laudoAlienacaoNumero='260160120';return d}
 function el(tag,attrs={},children=[]){const e=document.createElement(tag);Object.entries(attrs).forEach(([k,v])=>{if(k==='class')e.className=v;else if(k==='text')e.textContent=v;else e.setAttribute(k,v)});children.forEach(c=>e.append(c));return e}
 // Máscaras locais, sem bibliotecas externas. Evitar remonta do formulário a cada tecla.
@@ -1753,6 +1760,30 @@ function reorderPhotoWithinGroup(source,target,after=false){
  slots.forEach((slot,index)=>{data.fotos[slot]=ordered[index]});
  return true;
 }
+// A inserção no mosaico fica restrita às fotos consecutivas em modo
+// mosaico dentro do mesmo subgrupo. Uma imagem isolada separa subgrupos.
+function mosaicSubgroupContainsBoth(source,target){
+ if(!source||!target||source===target||source.group!==target.group)return false;
+ let run=0,inRun=false,sourceRun=-1,targetRun=-1;
+ for(const photo of data.fotos){
+  if(photo.group!==source.group||!photo.src)continue;
+  const mosaic=photoUsesMosaic(photo,source.group);
+  if(!mosaic){inRun=false;continue;}
+  if(!inRun){run++;inRun=true;}
+  if(photo===source)sourceRun=run;
+  if(photo===target)targetRun=run;
+ }
+ return sourceRun>0&&sourceRun===targetRun;
+}
+// Inserir na posição ANTERIORMENTE ocupada pelo alvo. Ex.: A B C D,
+// movendo A para C -> B C A D (em vez de trocar A e C).
+function insertMosaicPhotoAt(source,target){
+ if(!mosaicSubgroupContainsBoth(source,target))return false;
+ const ordered=data.fotos.filter(photo=>photo.group===source.group);
+ const from=ordered.indexOf(source),to=ordered.indexOf(target);
+ if(from<0||to<0||from===to)return false;
+ return reorderPhotoWithinGroup(source,target,from<to);
+}
 function setPhotoDropIndicator(card,e){
  const box=card.getBoundingClientRect(),after=(e.clientY-box.top)>box.height/2;
  card.classList.toggle('photo-drop-before',!after);
@@ -2304,7 +2335,7 @@ function imgs(group,grid=false){
    `style="width:${(fittedWidth*pct/100).toFixed(2)}px!important;max-width:100%!important;height:auto!important;max-height:${(fittedHeight*pct/100).toFixed(2)}px!important;object-fit:contain!important"`:'';
   const pageStyle=isPage?` style="--exclusive-scale:${pct}%"`:'';
   if(mosaic){
-   return `<figure class="figure gallery-figure"><div class="gallery-photo-box" data-gallery-index="${index}" title="Arraste para reordenar as fotos deste quadro"><img class="r-img" src="${x.src}" alt="Imagem ${i+1}" data-photo-index="${index}" draggable="false" style="object-position:50% 50%"></div>${caption?`<figcaption class="caption">${caption}</figcaption>`:''}${x.anotacoes?`<div class="image-annotation">${esc(x.anotacoes)}</div>`:''}</figure>`;
+   return `<figure class="figure gallery-figure"><div class="gallery-photo-box" data-gallery-index="${index}" title="Arraste para inserir a foto em outra posição do mesmo subgrupo"><img class="r-img" src="${x.src}" alt="Imagem ${i+1}" data-photo-index="${index}" draggable="false" style="object-position:50% 50%"></div>${caption?`<figcaption class="caption">${caption}</figcaption>`:''}${x.anotacoes?`<div class="image-annotation">${esc(x.anotacoes)}</div>`:''}</figure>`;
   }
   return `<figure class="figure image-size-${size} image-align-${["esquerda","direita"].includes(x.alinhamento)?x.alinhamento:"centro"}"${pageStyle}><img class="r-img" src="${x.src}" alt="Imagem ${i+1}" title="Clique para editar esta imagem" data-photo-index="${index}" ${manualStyle}>${caption?`<figcaption class="caption">${caption}</figcaption>`:''}${x.anotacoes?`<div class="image-annotation">${esc(x.anotacoes)}</div>`:''}</figure>`;
  };
@@ -3344,29 +3375,38 @@ galleryReport.addEventListener('pointermove',e=>{
  g.dx=e.clientX-g.startClientX;g.dy=e.clientY-g.startClientY;
  if(Math.hypot(g.dx,g.dy)>4)g.moved=true;
  if(!g.moved)return;
- galleryReport.querySelectorAll('.gallery-drop-target').forEach(box=>box.classList.remove('gallery-drop-target'));
+ galleryReport.querySelectorAll('.gallery-drop-target').forEach(box=>box.classList.remove('gallery-drop-target','gallery-drop-after'));
  const under=document.elementFromPoint(e.clientX,e.clientY)?.closest('.complementary-gallery-grid .gallery-photo-box');
- if(under&&under!==g.box)under.classList.add('gallery-drop-target');
+ const target=under&&data.fotos[Number(under.dataset.galleryIndex)];
+ if(under&&under!==g.box&&mosaicSubgroupContainsBoth(g.photo,target)){
+  under.classList.add('gallery-drop-target');
+  const positions=data.fotos.filter(photo=>photo.group===g.photo.group);
+  if(positions.indexOf(g.photo)<positions.indexOf(target))under.classList.add('gallery-drop-after');
+ }
 });
+function clearGalleryDropIndicators(){
+ galleryReport.querySelectorAll('.gallery-drop-target').forEach(box=>box.classList.remove('gallery-drop-target','gallery-drop-after'));
+}
 function finishGalleryGesture(e){
  const g=galleryGesture;if(!g||g.pointerId!==e.pointerId)return;
  galleryGesture=null;
- galleryReport.querySelectorAll('.gallery-drop-target').forEach(box=>box.classList.remove('gallery-drop-target'));
+ clearGalleryDropIndicators();
  if(g.box.hasPointerCapture(e.pointerId))g.box.releasePointerCapture(e.pointerId);
  if(!g.moved)return;
  galleryIgnoreClick=true;
  const under=document.elementFromPoint(e.clientX,e.clientY)?.closest('.complementary-gallery-grid .gallery-photo-box');
- if(under&&under!==g.box){
-  const target=data.fotos[Number(under.dataset.galleryIndex)];
-  if(target?.group===g.photo.group){
-   const a=data.fotos.indexOf(g.photo),b=data.fotos.indexOf(target);
-   if(a>=0&&b>=0)[data.fotos[a],data.fotos[b]]=[data.fotos[b],data.fotos[a]];
-  }
+ const target=under&&data.fotos[Number(under.dataset.galleryIndex)];
+ if(insertMosaicPhotoAt(g.photo,target)){
+  renderEditor();renderReport();
+  status('Foto inserida na nova posição; as demais fotos do subgrupo foram deslocadas mantendo a sequência.');
  }
- renderEditor();renderReport();
 }
 galleryReport.addEventListener('pointerup',finishGalleryGesture);
-galleryReport.addEventListener('pointercancel',finishGalleryGesture);
+galleryReport.addEventListener('pointercancel',e=>{
+ const g=galleryGesture;if(!g||g.pointerId!==e.pointerId)return;
+ galleryGesture=null;clearGalleryDropIndicators();
+ if(g.box.hasPointerCapture(e.pointerId))g.box.releasePointerCapture(e.pointerId);
+});
 galleryReport.addEventListener('click',e=>{
  if(galleryIgnoreClick){galleryIgnoreClick=false;e.stopImmediatePropagation();e.preventDefault();return;}
  const img=e.target.closest('img.r-img[data-photo-index]');if(!img)return;
@@ -3389,13 +3429,13 @@ galleryReport.addEventListener('load',e=>{
 function compressImage(file){return new Promise((resolve,reject)=>{const img=new Image(),url=URL.createObjectURL(file);img.onload=()=>{try{const scale=Math.min(1,1800/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale));c.getContext('2d').drawImage(img,0,0,c.width,c.height);resolve(c.toDataURL('image/jpeg',0.82))}catch(e){reject(e)}finally{URL.revokeObjectURL(url)}};img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('Formato de imagem não suportado'))};img.src=url})}
 // Arquivo BKP: JSON textual completo (inclui fotografias Base64, originais, camadas,
 // histórico, mapa e parâmetros do parecer). Somente o BKP permite recuperar a edição.
-function exportableParecerData(){const snapshot={...data,versao:'2.25',locationMapZoom:18};delete snapshot.locationMapError;return snapshot}
+function exportableParecerData(){const snapshot={...data,versao:'2.27',locationMapZoom:18};delete snapshot.locationMapError;return snapshot}
 function backupFileName(){return pdfFileBase().replace(/\.pdf$/i,'.bkp')}
 function backupAutosaveSettings(){
  // O nome da pasta pode ser serializado; a permissão de escrita e o handle não podem.
  const state=autoState;
  return {ativado:!!state.enabled,intervaloMinutos:state.minutes,
-  pastaSelecionada:state.folder?.name||state.folderNameHint||'',
+  pastaSelecionada:isFirefoxBrowser?'Downloads (padrão do Firefox)':state.folder?.name||state.folderNameHint||'',
   downloadsAutomaticos:!!state.browserDownload,
   destino:state.folder?'pasta':state.browserDownload?'downloads':'navegador'};
 }
@@ -3516,22 +3556,31 @@ function autoWriteFallbackPreferences(){
  try{localStorage.setItem(AUTO_PREFS_FALLBACK,JSON.stringify({enabled:autoState.enabled,minutes:autoState.minutes,browserDownload:autoState.browserDownload}))}catch{}
 }
 function autoRenderSettings(){
+ // Firefox: o destino é a pasta Downloads do próprio navegador.
+ // O site não necessita nem recebe permissão de escrita direta na pasta.
+ if(isFirefoxBrowser){autoState.browserDownload=true;autoState.folder=null;autoState.folderPermission='none';autoState.folderNameHint='Downloads (padrão do Firefox)';}
  autoUI('autosaveEnabled').checked=autoState.enabled;
  autoUI('autosaveMinutes').value=autoState.minutes;
  autoUI('autosaveBrowserDownload').checked=autoState.browserDownload;
- const supportsPicker=typeof window.showDirectoryPicker==='function';
- autoUI('autosaveFolderLabel').textContent=autoState.folder?'Pasta: '+autoState.folder.name
+ const supportsPicker=!isFirefoxBrowser&&typeof window.showDirectoryPicker==='function';
+ const folderBtn=autoUI('autosaveFolderBtn');
+ folderBtn.disabled=isFirefoxBrowser;
+ folderBtn.textContent='Selecionar / alterar pasta';
+ folderBtn.title=isFirefoxBrowser?'Destino definido pelo Firefox: pasta padrão de Downloads.': 'Selecionar ou alterar a pasta de salvamento';
+ autoUI('autosaveFolderLabel').textContent=isFirefoxBrowser?'Downloads (padrão do Firefox)'
+  :autoState.folder?'Pasta: '+autoState.folder.name
   :autoState.folderNameHint?'Pasta registrada no BKP: '+autoState.folderNameHint+(supportsPicker?' (selecione novamente para permitir a gravação)':' (configure a pasta de Downloads no navegador)')
   :supportsPicker?'Nenhuma pasta selecionada':autoState.browserDownload?'Downloads do navegador (pasta padrão)':'Somente armazenamento interno do navegador';
- // Nunca desabilitar: no Firefox o clique abre a alternativa para downloads.
- autoUI('autosaveFolderBtn').disabled=false;
- autoUI('autosaveFolderBtn').textContent='Selecionar / alterar pasta';
- autoUI('autosaveAuthorizeBtn').hidden=!autoState.folder||!supportsPicker||autoState.folderPermission==='granted';
- autoUI('autosaveBrowserFolderOptions').hidden=supportsPicker||!autoState.browserDownload;
- autoUI('autosaveFolderHelp').textContent=supportsPicker
-  ? 'Ao selecionar a pasta, o navegador solicita automaticamente a permissão de escrita. Em futuras aberturas pode exigir uma nova autorização. Também tentamos manter uma cópia no navegador.'
-  : 'Neste navegador, a pasta precisa ser definida nas configurações de Downloads. Clique em “Selecionar / alterar pasta” para ver os passos e habilitar, se desejar, os downloads automáticos. Sem essa opção, o backup automático permanece no armazenamento interno, quando disponível.';
+ autoUI('autosaveAuthorizeBtn').hidden=isFirefoxBrowser||!autoState.folder||!supportsPicker||autoState.folderPermission==='granted';
+ // No Firefox, o download periódico é obrigatório na configuração e não exige uma segunda checkbox.
+ autoUI('autosaveBrowserFolderOptions').hidden=isFirefoxBrowser||supportsPicker||!autoState.browserDownload;
+ autoUI('autosaveFolderHelp').textContent=isFirefoxBrowser
+  ?'Destino automático: a pasta de Downloads configurada no Firefox. Não é necessário selecionar nem autorizar uma pasta neste site. O Firefox pode pedir confirmação ou restringir downloads automáticos; confira os arquivos na lista de Downloads. Uma cópia de recuperação também será mantida no navegador, quando disponível.'
+  :supportsPicker
+  ?'Ao selecionar a pasta, o navegador solicita automaticamente a permissão de escrita. Em futuras aberturas pode exigir uma nova autorização. Também tentamos manter uma cópia no navegador.'
+  :'Neste navegador, a pasta precisa ser definida nas configurações de Downloads. Clique em “Selecionar / alterar pasta” para ver os passos e habilitar, se desejar, os downloads automáticos. Sem essa opção, o backup automático permanece no armazenamento interno, quando disponível.';
 }
+
 async function autoReadLatest(){
  const records=await autoDatabaseRequest('snapshots','getAll');
  return records.sort((a,b)=>String(b.savedAt).localeCompare(String(a.savedAt)))[0]||null;
@@ -3567,7 +3616,7 @@ async function autoSaveSnapshot(trigger='timer'){
   const blob=backupBlob(),filename=autoFilename(),savedAt=now.toISOString();
   // No Firefox o destino físico fica sob o controle do próprio navegador.
   // Download automático é opcional e pode exigir permissão do navegador.
-  if(autoState.browserDownload&&typeof window.showDirectoryPicker!=='function'){
+  if(autoState.browserDownload&&(isFirefoxBrowser||typeof window.showDirectoryPicker!=='function')){
    try{
     const suffix=now.toISOString().replace(/[-:]/g,'').replace('T','_').slice(0,15);
     const uniqueName=filename.replace(/\.bkp$/i,'_'+suffix+'.bkp');
@@ -3644,9 +3693,9 @@ function autoRestoreBackupSettings(parsed){
  if(!saved||typeof saved!=='object'||Array.isArray(saved))return;
  const minutes=Number(saved.intervaloMinutos);
  if(Number.isInteger(minutes)&&minutes>=1&&minutes<=120)autoState.minutes=minutes;
- autoState.browserDownload=!!saved.downloadsAutomaticos;
+ autoState.browserDownload=isFirefoxBrowser||!!saved.downloadsAutomaticos;
  const name=String(saved.pastaSelecionada||'').slice(0,255);
- autoState.folderNameHint=name;
+ autoState.folderNameHint=isFirefoxBrowser?'Downloads (padrão do Firefox)':name;
  // Nunca utilizar outra pasta do navegador para um BKP que registra um destino diferente.
  if(autoState.folder&&autoState.folder.name!==name){autoState.folder=null;autoState.folderPermission='prompt';}
  // Mesmo que o backup registre "ativado", abrir um formulário sempre exige nova ativação.
@@ -3655,10 +3704,12 @@ function autoRestoreBackupSettings(parsed){
  autoRenderSettings();autoUpdateTopIndicator('disabled');
 }
 function autoOpenModal(){
- autoRenderSettings();autoUI('autosaveOverlay').hidden=false;autoUI('autosaveFolderBtn').focus();
+ autoRenderSettings();autoUI('autosaveOverlay').hidden=false;
+ (isFirefoxBrowser?autoUI('autosaveMinutes'):autoUI('autosaveFolderBtn')).focus();
 }
 function autoCloseModal(){autoUI('autosaveOverlay').hidden=true;autoUI('configBtn').focus()}
 async function autoChooseFolder(){
+ if(isFirefoxBrowser){autoNotice('Destino definido: Downloads (padrão do Firefox). Não é necessário selecionar uma pasta.');return;}
  if(typeof window.showDirectoryPicker!=='function'){
   autoUI('autosaveBrowserFolderOptions').hidden=false;
   autoNotice('Escolha a pasta padrão nas configurações de Downloads do navegador. Marque a opção abaixo caso deseje baixar BKPs automaticamente.');
@@ -3705,7 +3756,7 @@ async function autoApplySettings(){
  const n=Number(autoUI('autosaveMinutes').value);
  if(!Number.isInteger(n)||n<1||n>120){alert('Informe um intervalo de 1 a 120 minutos.');autoUI('autosaveMinutes').focus();return}
  const enabled=autoUI('autosaveEnabled').checked;
- const browserDownload=typeof window.showDirectoryPicker!=='function'&&autoUI('autosaveBrowserDownload').checked;
+ const browserDownload=isFirefoxBrowser||(typeof window.showDirectoryPicker!=='function'&&autoUI('autosaveBrowserDownload').checked);
  if(enabled&&!autoState.dbAvailable&&!autoState.folder&&!browserDownload){
   alert('Não foi possível ativar: o navegador não oferece armazenamento interno e nenhuma pasta foi autorizada.');return;
  }
@@ -3717,7 +3768,7 @@ async function autoApplySettings(){
  }
  autoSchedule();
  const msg=enabled?'Salvamento automático ativado a cada '+n+' minuto(s).':'Salvamento automático desativado.';
- autoNotice(msg+(autoState.folder?' Pasta: '+autoState.folder.name+'.':autoState.dbAvailable?' Cópias no armazenamento do navegador.':'')+(browserDownload?' Também serão solicitados downloads de BKP para a pasta configurada no navegador.':''));
+ autoNotice(msg+(isFirefoxBrowser?' Destino: Downloads (padrão do Firefox).':autoState.folder?' Pasta: '+autoState.folder.name+'.':autoState.dbAvailable?' Cópias no armazenamento do navegador.':'')+(browserDownload?' Serão solicitados downloads de BKP a cada intervalo; confirme que o Firefox os permite.':''));
  status(msg);
  autoCloseModal();
 }
@@ -3758,6 +3809,7 @@ async function autoInit(){
   autoNotice('Armazenamento interno não está disponível. Para salvar automaticamente, use um navegador com suporte à seleção de pasta.');
  }
  if(!Number.isInteger(autoState.minutes)||autoState.minutes<1||autoState.minutes>120)autoState.minutes=5;
+ if(isFirefoxBrowser){autoState.browserDownload=true;autoState.folder=null;autoState.folderNameHint='Downloads (padrão do Firefox)';}
  // Cada nova abertura da página começa desativada, independentemente da preferência anterior.
  autoState.enabled=false;autoState.lastRun='';
  autoState.initDone=true;autoRenderSettings();autoSchedule();
@@ -3766,6 +3818,7 @@ async function autoInit(){
 // Ambos suportam a seleção de pasta quando a File System Access API está liberada.
 const browserBrands=navigator.userAgentData?.brands;
 const browserUA=navigator.userAgent||'';
+const isFirefoxBrowser=/(?:Firefox|FxiOS)\/\d+/i.test(browserUA);
 const isMicrosoftEdge=/(?:Edg|Edge|EdgiOS|EdgA)\/\d+/i.test(browserUA)
  || (Array.isArray(browserBrands)&&browserBrands.some(x=>/Microsoft Edge/i.test(x.brand)));
 const googleChromeByBrand=Array.isArray(browserBrands)&&browserBrands.some(x=>x.brand==='Google Chrome');
@@ -3773,7 +3826,7 @@ const googleChromeByUA=/(?:Chrome|CriOS)\/\d+/i.test(browserUA)
  && !/(?:Edg|Edge|EdgiOS|EdgA|OPR|Opera|SamsungBrowser|Vivaldi|YaBrowser|Firefox|FxiOS|DuckDuckGo)\/\d+/i.test(browserUA);
 const isBraveBrowser=!!(navigator.brave&&typeof navigator.brave.isBrave==='function');
 const isGoogleChrome=(Array.isArray(browserBrands)?googleChromeByBrand:googleChromeByUA)&&!isBraveBrowser&&!isMicrosoftEdge;
-autoUI('configBtn').hidden=!(isGoogleChrome||isMicrosoftEdge);
+autoUI('configBtn').hidden=!(isGoogleChrome||isMicrosoftEdge||isFirefoxBrowser);
 autoUI('configBtn').onclick=autoOpenModal;
 autoUI('autosaveCloseBtn').onclick=autoCloseModal;
 autoUI('autosaveFolderBtn').onclick=autoChooseFolder;
