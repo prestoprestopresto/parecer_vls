@@ -11,6 +11,7 @@
 @media(max-width:1100px){.preview{overflow-x:auto}.preview .paper{margin-left:0}}
 @media print{.preview .paper{width:100%;background:#fff}.preview .sheet{box-shadow:none;margin:0;width:210mm;height:297mm;padding:11.9mm;break-after:page;page-break-after:always}.preview .sheet:last-child{break-after:auto;page-break-after:auto}.preview .sheet:after{display:none}@page{size:A4;margin:0}}
 .area-actions{display:flex;gap:14px;align-items:end;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}.area-table-wrap{overflow-x:auto;max-width:100%}.area-edit-table{border-collapse:collapse;min-width:580px;width:100%;font-size:12px}.area-edit-table th,.area-edit-table td{border:1px solid #d4dee7;padding:6px;min-width:130px;vertical-align:middle}.area-edit-table th:nth-child(2),.area-edit-table td:nth-child(2){min-width:205px}.area-edit-table thead{background:#e8f0f7}.area-edit-table input,.area-edit-table select{padding:7px;font-size:12px}.area-edit-table .remove{margin-top:5px;font-size:10px}.area-totals{background:#e5f3e8;font-weight:bold}.area-totals input{font-weight:bold;background:#eef6ef!important}.r-table.area{table-layout:fixed;width:100%;font-size:9px}.r-table.area th{white-space:normal;word-break:normal;overflow-wrap:normal;hyphens:manual;line-height:1.3}.r-table.area td{white-space:normal;word-break:keep-all;overflow-wrap:normal;hyphens:none}.area-editor{min-width:0}
+.area-ociosa-toggle{grid-column:1/-1;min-width:0;padding:2px 0 4px}.area-ociosa-toggle label{display:flex;align-items:center;justify-content:flex-start;gap:9px;width:max-content;max-width:100%;margin:0;cursor:pointer;color:#003857;font-weight:700}.area-ociosa-toggle input[type=checkbox]{width:18px!important;height:18px!important;min-width:18px!important;flex:0 0 18px;appearance:auto;padding:0!important;margin:0;accent-color:#003857;cursor:pointer}
 
 /* 1.11: zoom apenas na prévia, sem alterar as coordenadas A4 do PDF. */
 @media screen{.preview #report{zoom:.78}.preview .r-img{max-width:100%;max-height:580px;width:auto;height:auto;object-fit:contain}.preview .figure{max-width:100%;width:100%;break-inside:avoid;page-break-inside:avoid}.preview .photo-grid{break-inside:avoid;page-break-inside:avoid}.preview .photo-grid .r-img{max-height:245px}.preview .sheet{overflow:hidden}}
@@ -34,7 +35,7 @@
 .photo-dropzone.dragging,.photo-dropzone:focus{border-color:#003857;background:#dfeaf6;outline:2px solid #9ec3dc}
 .location-map-panel{grid-column:1/-1;border:1px solid #cbdce9;background:#f7fafc;border-radius:10px;padding:12px;margin-top:4px}
 .location-map-title{font-weight:700;color:#003857;margin:0 0 8px;font-size:14px}
-.location-map-frame{width:100%;height:250px;border:1px solid #b8cad8;border-radius:8px;background:#e9f0f5;overflow:hidden}
+.location-map-frame{width:100%;max-width:720px;aspect-ratio:720 / 350;height:auto;margin:0 auto;border:1px solid #b8cad8;border-radius:8px;background:#e9f0f5;overflow:hidden}
 .location-map-frame iframe{width:100%;height:100%;border:0;display:block}
 .location-map-note{margin:8px 0 0;font-size:11px;color:#516373;line-height:1.35}
 .location-map-empty{display:flex;align-items:center;justify-content:center;height:100%;padding:18px;text-align:center;color:#516373;font-size:12px;background:linear-gradient(180deg,#eef5fa,#e6eef5)}
@@ -44,6 +45,14 @@
 .location-map-buttons input[type=file]{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
 .location-map-frame img{width:100%;height:100%;object-fit:contain;display:block}
 .location-map-panel .location-map-frame{position:relative}
+.location-map-stage{position:relative;width:100%;height:100%;aspect-ratio:720 / 350}
+.location-map-stage img,.location-map-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:fill}
+.location-map-stage canvas{touch-action:none;pointer-events:auto;cursor:default}
+.location-map-stage.drawing canvas{cursor:crosshair}
+.location-map-stage.editing canvas{cursor:grab}
+.location-map-stage.editing canvas:active{cursor:grabbing}
+.location-map-buttons button.active,.location-zoom-controls button.active{background:#003857;color:#fff;border-color:#003857}
+.location-map-draw-hint{margin:6px 0 0;font-size:11px;color:#516373;line-height:1.35}
 .location-zoom-controls{display:flex;align-items:center;justify-content:flex-end;gap:6px;margin:8px 0 2px}
 .location-zoom-controls button{display:inline-flex;align-items:center;justify-content:center;min-width:38px;height:33px;font-size:20px;font-weight:700;border-radius:6px;border:1px solid #b6cddb;background:#e8f3fb;color:#003857;cursor:pointer}
 .location-zoom-controls button:disabled{opacity:.45;cursor:not-allowed}
@@ -71,6 +80,12 @@
 /* 1.23: registro complementar em mosaico; demais fotografias mantêm seu layout. */
 .preview .mosaic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;align-items:stretch;margin:7px 0 10px;break-inside:avoid;page-break-inside:avoid}
 .preview .mosaic-grid .figure{min-width:0;width:auto!important;max-width:100%;display:flex;flex-direction:column;margin:0!important;padding:0!important}
+/* v2.23 — reutilização dos campos de legenda e fonte da primeira foto sob cada imagem do mosaico. */
+.mosaic-caption-editor{margin:10px 0 0;padding:10px;border:1px solid #c4d8e7;background:#f0f7fc;border-radius:7px;min-width:0}
+.mosaic-caption-editor .mosaic-caption-toggle{display:flex;align-items:flex-start;gap:9px;margin:0;color:#003857;font-size:12px;line-height:1.4;cursor:pointer}
+.mosaic-caption-editor .mosaic-caption-toggle input[type=checkbox]{flex:0 0 17px;width:17px!important;min-width:17px;height:17px;margin:0!important;padding:0!important;accent-color:#003857}
+.mosaic-caption-editor .mosaic-caption-help{margin:7px 0 0;color:#526879;font-size:11px;line-height:1.4}
+.preview .mosaic-grid .figure .caption{white-space:pre-wrap;overflow-wrap:anywhere}
 /* 1.24: mosaico sem recorte; medidas naturais ajustadas aos limites A4. */
 .preview .mosaic-grid{align-items:start!important;grid-auto-flow:row!important}
 .preview .mosaic-grid .figure{height:auto!important;align-items:center!important;justify-content:flex-start!important}
@@ -137,6 +152,9 @@ details.responsaveis-panel > summary.responsaveis-title:focus-visible{outline:2p
 .responsavel-row input[list]{width:100%}
 /* 1.38 — layout editorial compacto e coerente entre A4 da tela e PDF vetorial. */
 .preview .sheet{background:#fff}
+/* 2.20 — indicador temporário do trecho do formulário correspondente à prévia. */
+.editor .preview-nav-focus{outline:2px solid #d5a017!important;outline-offset:2px;border-radius:5px;box-shadow:0 0 0 3px rgba(252,252,48,.16)}
+
 .preview .r-header{font-size:10.5px;line-height:1.35;color:#304352}
 .preview .r-header .date{font-size:12.5px;margin-bottom:6px;color:#183e58}
 .preview .report-title{font-size:15px;line-height:1.22;margin:16px 0 12px;color:#003857;letter-spacing:.12px}
@@ -166,9 +184,7 @@ details.responsaveis-panel > summary.responsaveis-title:focus-visible{outline:2p
 .image-edit-btn:hover{background:#dfeaf6}
 .image-edit-overlay[hidden]{display:none!important}
 .image-edit-overlay{position:fixed;inset:0;z-index:60;background:rgba(8,23,39,.77);display:grid;place-items:center;padding:5px;overflow:auto}
-.image-edit-dialog{width:calc(100vw - 10px);max-width:none;height:calc(100vh - 10px);max-height:calc(100vh - 10px);overflow:hidden;background:#fff;border-radius:9px;box-shadow:0 18px 60px #0007;display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,325px);gap:12px;padding:12px;color:#182b3b}.image-edit-dialog>div:first-child{min-width:0;min-height:0;display:flex;flex-direction:column}.image-edit-controls{min-height:0;overflow-y:auto;overflow-x:hidden;padding-right:4px}
-.image-edit-dialog h2{font-size:17px;margin:0 0 4px;color:#003857}
-.image-edit-dialog .edit-meta{font-size:12px;color:#52697a;margin:0 0 12px}
+.image-edit-dialog{position:relative;width:calc(100vw - 10px);max-width:none;height:calc(100vh - 10px);max-height:calc(100vh - 10px);overflow:hidden;background:#fff;border-radius:9px;box-shadow:0 18px 60px #0007;display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,325px);grid-template-rows:auto minmax(0,1fr);gap:12px;padding:12px;color:#182b3b}.image-edit-workspace{grid-column:1;grid-row:2;min-width:0;min-height:0;display:flex;flex-direction:column}.image-edit-controls{grid-column:2;grid-row:2;min-height:0;overflow-y:auto;overflow-x:hidden;padding:0 4px 0 0;display:flex;flex-direction:column}.image-edit-titlebar{grid-column:1/-1;grid-row:1;min-width:0;min-height:45px;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 12px;background:#003857;border-radius:7px;color:#fff}.image-edit-titlebar h2{margin:0;color:#fff;font-size:17px;line-height:1.2;font-weight:700}.image-edit-window-actions{display:flex;gap:9px;align-items:center;justify-content:flex-end;flex-shrink:0}.image-edit-circle-btn{width:22px;height:22px;border-radius:50%;border:1px solid transparent;padding:0;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;line-height:1;box-shadow:0 1px 2px rgba(0,0,0,.18)}.image-edit-circle-btn.cancel{background:#d93025;border-color:#b7241c;color:#fff}.image-edit-circle-btn.save{background:#1e8e3e;border-color:#176f31;color:#fff}.image-edit-circle-btn:hover{filter:brightness(.96)}
 .image-edit-stage{position:relative;background:#e9eef3;border:1px solid #cfdae4;border-radius:9px;min-height:220px;flex:1 1 auto;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:6px}.image-inline-text{position:absolute;z-index:4;display:none;box-sizing:border-box;border:1px dashed #05619a;outline:1px solid #fff;background:transparent;resize:none;overflow:hidden;text-align:center;color:#003857;font-family:Aptos,Arial,sans-serif;font-weight:600;line-height:1.25;white-space:pre-wrap;overflow-wrap:normal;word-break:normal;hyphens:none;box-shadow:0 0 0 1px #00385766}.image-inline-text:focus{border:1px dashed #0b5592;outline:2px solid #fff}
 #imageEditCanvas{max-width:100%;max-height:calc(100vh - 132px);width:auto;height:auto;touch-action:none;cursor:crosshair;box-shadow:0 4px 16px #0002;background:white}
 .image-edit-controls{display:flex;flex-direction:column;gap:12px}
@@ -176,11 +192,22 @@ details.responsaveis-panel > summary.responsaveis-title:focus-visible{outline:2p
 .image-edit-controls .edit-btn{border:1px solid #a9becf;border-radius:6px;background:#f4f8fb;color:#003857;padding:9px 10px;font-weight:700;font-size:12px}
 .image-edit-controls .edit-btn.primary{background:#003857;color:#fff;border-color:#003857}
 .image-edit-controls .edit-btn.warning{background:#fff4ee;border-color:#e4bca5;color:#934d2b}
+.image-edit-controls .image-adjustments-fold{display:block;flex:0 0 auto;width:100%;border:1px solid #c2d6e5;border-radius:8px;background:#f8fbfe;overflow:visible}
+.image-edit-controls .image-adjustments-fold>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 10px;background:#e7f1f9;border-radius:7px;color:#003857;font-size:13px;font-weight:700;cursor:pointer;user-select:none}
+.image-edit-controls .image-adjustments-fold>summary::-webkit-details-marker{display:none}
+.image-edit-controls .image-adjustments-fold[open]>summary{border-radius:7px 7px 0 0;border-bottom:1px solid #c2d6e5}
+.image-edit-controls .image-adjustments-chevron{transition:transform .15s ease;flex:0 0 auto}
+.image-edit-controls .image-adjustments-fold[open] .image-adjustments-chevron{transform:rotate(180deg)}
+.image-edit-controls .image-adjustments-fold-body{padding:12px 10px;display:flex;flex-direction:column;gap:12px}
+.image-edit-controls .image-adjustments-fold-body>div{min-width:0}
+.image-edit-controls .image-adjustments-fold-body label{display:block;font-size:12px;margin-bottom:5px}
+.image-edit-controls .image-adjustments-fold-body .edit-btn-row{display:flex;gap:5px;flex-wrap:wrap}
+.image-edit-controls .image-adjustments-fold-body .edit-btn{max-width:100%;white-space:normal}
 .image-edit-controls label{margin:0;color:#324f65}
 .image-edit-controls input[type=range]{width:100%;accent-color:#003857}
 .image-edit-note{font-size:11px;color:#536c7c;line-height:1.4;background:#eef5fb;padding:9px;border-radius:7px}
-.image-edit-bottom{display:flex;gap:7px;justify-content:flex-end;flex-wrap:wrap;margin-top:auto}
-@media(max-width:750px){.image-edit-dialog{grid-template-columns:1fr;grid-template-rows:minmax(260px,55vh) minmax(0,1fr);height:calc(100vh - 10px)}.image-edit-dialog>div:first-child{min-height:0}.image-edit-stage{min-height:160px}#imageEditCanvas{max-height:calc(55vh - 125px)}}
+.image-edit-bottom{display:flex;gap:6px;justify-content:space-between;flex-wrap:nowrap;align-items:stretch;margin-top:auto;position:sticky;bottom:0;z-index:2;background:linear-gradient(180deg,rgba(255,255,255,0),#fff 28px);padding:18px 0 0;align-self:stretch}.image-edit-bottom .edit-btn{min-width:0;flex:1 1 0;height:40px;display:inline-flex;align-items:center;justify-content:center;text-align:center;font-size:11px;padding:7px 4px;white-space:normal}.image-edit-check-left{display:flex!important;align-items:center;justify-content:flex-start;gap:8px;text-align:left!important;width:100%}.image-edit-check-left input{width:auto!important;flex:0 0 auto;margin:0}.image-edit-disabled-control{opacity:.5}
+@media(max-width:750px){.image-edit-dialog{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(200px,48vh) minmax(0,1fr);height:calc(100vh - 10px)}.image-edit-titlebar{grid-column:1;grid-row:1}.image-edit-workspace{grid-column:1;grid-row:2;min-height:0}.image-edit-controls{grid-column:1;grid-row:3;min-height:0}.image-edit-stage{min-height:130px}#imageEditCanvas{max-height:calc(48vh - 115px)}}
 
 /* 1.38: opções de alinhamento e ordem das fotografias. */
 .preview .figure.image-align-esquerda:not(.single-page-figure) .r-img{margin-left:0!important;margin-right:auto!important}
@@ -199,7 +226,7 @@ details.responsaveis-panel > summary.responsaveis-title:focus-visible{outline:2p
 .preview .r-table.area{break-inside:avoid;page-break-inside:avoid}
 /* Ferramentas gráficas no editor de figuras. */
 .image-edit-controls input[type=color]{width:52px;height:34px;border:1px solid #a9becf;border-radius:6px;padding:2px;cursor:pointer}
-.image-edit-controls .tool-select{display:block;width:100%}.edit-tool-buttons{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.edit-tool-btn.active{background:#003857;color:#fff;border-color:#003857}.visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.image-edit-controls .tool-select{display:block;width:100%}.edit-tool-buttons{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.edit-tool-btn{width:42px;min-width:42px;height:38px;padding:0;display:inline-flex;align-items:center;justify-content:center}.edit-tool-btn .tool-icon{width:22px;height:22px;display:block}.edit-tool-btn .tool-icon svg{width:100%;height:100%;display:block;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.edit-tool-btn .tool-icon.text-icon{font-weight:800;font-size:19px;line-height:1;color:currentColor;display:flex;align-items:center;justify-content:center}.edit-tool-btn.active{background:#003857;color:#fff;border-color:#003857}.visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .image-edit-controls .draw-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .image-edit-controls .draw-controls label{font-size:11px}
 .image-edit-controls .draw-controls .wide{grid-column:1/-1}.image-edit-controls .color-preset{display:block;width:100%;margin-top:5px;padding:6px 8px;border:1px solid #a9becf;border-radius:6px;background:#fff;color:#003857;font-size:12px}
@@ -384,9 +411,10 @@ textarea{ text-align:justify; overflow-wrap:normal; word-break:normal; hyphens:n
 .autosave-top-text{display:flex;flex-direction:column;gap:2px;min-width:0}
 .autosave-top-text strong{font-size:12px;font-weight:700;color:#fff}
 .autosave-top-text small{font-size:10px;color:#dceaf1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.autosave-top-indicator[data-state="saving"] .autosave-top-dot{background:#ffe17a;box-shadow:0 0 0 3px rgba(255,225,122,.2);animation:auto-saving-pulse 1.2s ease-in-out infinite}
-.autosave-top-indicator[data-state="warning"] .autosave-top-dot{background:#ffc16b;box-shadow:0 0 0 3px rgba(255,193,107,.17)}
-.autosave-top-indicator[data-state="error"] .autosave-top-dot{background:#ff8991;box-shadow:0 0 0 3px rgba(255,137,145,.17)}
+.autosave-top-indicator[data-state="disabled"] .autosave-top-dot{background:#ed4048;box-shadow:0 0 0 3px rgba(237,64,72,.18)}
+.autosave-top-indicator[data-state="saving"] .autosave-top-dot{animation:auto-saving-pulse 1.2s ease-in-out infinite}
+.autosave-top-indicator[data-state="warning"] .autosave-top-text small{color:#ffe3a6}
+.autosave-top-indicator[data-state="error"] .autosave-top-text small{color:#ffb0b4}
 @keyframes auto-saving-pulse{50%{opacity:.48;transform:scale(.8)}}
 @media(prefers-reduced-motion:reduce){.autosave-top-indicator .autosave-top-dot{animation:none!important}}
 @media(max-width:700px){.toolbar{flex-wrap:wrap}.autosave-top-indicator{max-width:none;flex:1 1 100%;margin-left:0}.autosave-top-text small{white-space:normal}}
@@ -445,6 +473,22 @@ textarea{ text-align:justify; overflow-wrap:normal; word-break:normal; hyphens:n
  max-height:100%!important;
  min-height:0!important;
 }
+
+/* v2.09 — indicadores luminosos individuais dos itens do formulário. */
+.group > summary{position:relative;min-height:45px;padding-right:44px}
+.group > summary .item-status-lamp{position:absolute;right:13px;top:50%;transform:translateY(-50%);width:21px;height:21px;min-width:21px;padding:0;border-radius:50%;border:2px solid rgba(255,255,255,.96);cursor:pointer;background:radial-gradient(circle at 34% 29%,#fff9 0%,var(--lamp-color) 35%,var(--lamp-color) 70%,#3337 100%);box-shadow:0 1px 4px #253c5280,0 0 0 1px #2c42594d,inset 0 -2px 3px #0004;vertical-align:middle;outline-offset:3px}
+.group > summary .item-status-lamp[data-status="vermelho"]{--lamp-color:#e72d2d}
+.group > summary .item-status-lamp[data-status="amarelo"]{--lamp-color:#f5d522}
+.group > summary .item-status-lamp[data-status="verde"]{--lamp-color:#16af4c}
+.group > summary .item-status-lamp[data-status="azul"]{--lamp-color:#167af5}
+.group > summary .item-status-lamp:focus-visible{outline:3px solid #1673cc}
+.responsaveis-panel > summary.responsaveis-title{position:relative;padding-right:34px;min-height:24px}
+.responsaveis-panel > summary.responsaveis-title .item-status-lamp{position:absolute;right:0;top:50%;transform:translateY(-50%);width:21px;height:21px;min-width:21px;padding:0;border-radius:50%;border:2px solid #fff;cursor:pointer;box-shadow:0 1px 4px #253c5280,0 0 0 1px #2c42594d,inset 0 -2px 3px #0004;background:radial-gradient(circle at 34% 29%,#fff9 0%,var(--lamp-color) 35%,var(--lamp-color) 70%,#3337 100%);outline-offset:3px}
+.responsaveis-panel > summary.responsaveis-title .item-status-lamp[data-status="vermelho"]{--lamp-color:#e72d2d}
+.responsaveis-panel > summary.responsaveis-title .item-status-lamp[data-status="amarelo"]{--lamp-color:#f5d522}
+.responsaveis-panel > summary.responsaveis-title .item-status-lamp[data-status="verde"]{--lamp-color:#16af4c}
+.responsaveis-panel > summary.responsaveis-title .item-status-lamp[data-status="azul"]{--lamp-color:#167af5}
+.responsaveis-panel > summary.responsaveis-title .item-status-lamp:focus-visible{outline:3px solid #1673cc}
 </style><style id="padrao-fonte-botoes-v183">
 /* 1.83 — tipografia uniforme para todos os controles de ação, sem modificar o restante da interface. */
 :root { --button-font-size: 13px; }
@@ -468,15 +512,15 @@ input[type="button"], input[type="submit"], input[type="reset"],
    <button class="btn" id="expandAllBtn" type="button">Abrir todos os itens</button>
    <button class="btn" id="togglePreviewBtn" type="button" aria-pressed="false" aria-controls="report">Mostrar prévia</button>
    <div class="main-menu-separator" role="separator"></div>
-   <button class="btn" id="configBtn" type="button" aria-haspopup="dialog" aria-controls="autosaveOverlay" hidden>Configurações</button>
+   <button class="btn" id="configBtn" type="button" aria-haspopup="dialog" aria-controls="autosaveOverlay" hidden>Salvamento automático</button>
    <a class="btn" href="https://prestoprestopresto.github.io/vls_croqui/" target="_blank" rel="noopener noreferrer">Croqui</a>
    <a class="btn" href="https://prestoprestopresto.github.io/editor_dwg/" target="_blank" rel="noopener noreferrer">Editor DWG</a>
   </nav>
  </details>
- <div class="brand">PARECER TÉCNICO <small>Versão 1.99</small></div>
- <div id="autosaveTopIndicator" class="autosave-top-indicator" data-state="active" hidden role="status" aria-live="polite" aria-atomic="true" title="Salvamento automático ativado">
+ <div class="brand">PARECER TÉCNICO <small>Versão 2.25</small></div>
+ <div id="autosaveTopIndicator" class="autosave-top-indicator" data-state="disabled" role="status" aria-live="polite" aria-atomic="true" title="Salvamento automático desativado">
   <span class="autosave-top-dot" aria-hidden="true"></span>
-  <span class="autosave-top-text"><strong id="autosaveTopLabel">Salvamento automático ativo</strong><small id="autosaveTopDetail">Aguardando a próxima cópia</small></span>
+  <span class="autosave-top-text"><strong id="autosaveTopLabel">Salvamento automático desativado</strong><small id="autosaveTopDetail">Desativado • ative em Salvamento automático</small></span>
  </div>
 </div><input id="bkpPicker" type="file" accept=".bkp,.json,application/json" hidden>
 <input id="extractionFilePicker" type="file" accept=".pdf,application/pdf" hidden>
@@ -490,19 +534,19 @@ input[type="button"], input[type="submit"], input[type="reset"],
 </div>
 <div id="autosaveOverlay" class="autosave-overlay" hidden>
  <section class="autosave-dialog" role="dialog" aria-modal="true" aria-labelledby="autosaveTitle" aria-describedby="autosaveDescription">
-  <div class="autosave-head"><h2 id="autosaveTitle">Configurações</h2><button id="autosaveCloseBtn" class="autosave-close" type="button" aria-label="Fechar configurações">✕</button></div>
+  <div class="autosave-head"><h2 id="autosaveTitle">Salvamento automático</h2><button id="autosaveCloseBtn" class="autosave-close" type="button" aria-label="Fechar salvamento automático">✕</button></div>
   <p class="autosave-intro" id="autosaveDescription">Defina como o formulário será salvo automaticamente, incluindo fotografias, anotações e todos os demais dados do arquivo BKP.</p>
-  <div class="autosave-row"><label class="autosave-check" for="autosaveEnabled"><input id="autosaveEnabled" type="checkbox"> Ativar salvamento automático do formulário</label></div>
   <div class="autosave-row"><label for="autosaveMinutes">Tempo entre os salvamentos (minutos)</label><input id="autosaveMinutes" type="number" min="1" max="120" step="1" value="5"><p class="autosave-help">Intervalo de 1 a 120 minutos. O salvamento ocorre enquanto o site estiver aberto.</p></div>
   <div class="autosave-row"><label>Destino das cópias automáticas</label><div class="autosave-dir-select"><button id="autosaveFolderBtn" class="btn" type="button">Selecionar / alterar pasta</button><button id="autosaveAuthorizeBtn" class="btn" type="button" hidden>Autorizar acesso à pasta</button><span class="autosave-dir-label" id="autosaveFolderLabel">Nenhuma pasta selecionada</span></div>
    <p class="autosave-help" id="autosaveFolderHelp">Quando disponível, o navegador grava arquivos BKP com prefixo AUTO_ na pasta escolhida. Uma cópia de recuperação também é guardada localmente pelo navegador, quando permitido.</p>
    <div id="autosaveBrowserFolderOptions" class="autosave-browser-panel" hidden>
-    <strong>Firefox — escolher a pasta dos backups</strong>
-    <p>Por segurança, o Firefox não permite que este HTML selecione diretamente uma pasta de gravação. Para definir a pasta: abra o menu ☰ do Firefox → <b>Configurações</b> → <b>Geral</b> → <b>Arquivos e aplicativos</b> → <b>Downloads</b> → <b>Salvar arquivos em</b> → <b>Procurar</b>.</p>
+    <strong>Escolher a pasta de downloads do navegador</strong>
+    <p>A seleção direta de pastas não está disponível nesta sessão do navegador. Defina a pasta padrão nas configurações de Downloads. No Firefox: ☰ → <b>Configurações</b> → <b>Geral</b> → <b>Downloads</b>.</p>
     <label class="autosave-check" for="autosaveBrowserDownload"><input id="autosaveBrowserDownload" type="checkbox"> Também baixar o arquivo BKP automaticamente a cada intervalo</label>
-    <p class="autosave-help">Com esta opção, cada cópia será enviada à pasta definida nas configurações do Firefox, caso o navegador permita os downloads automáticos. Se estiver configurado para sempre perguntar onde salvar, poderá surgir uma janela a cada intervalo. A cópia no armazenamento interno continua sendo tentada independentemente desta opção.</p>
+    <p class="autosave-help">Com esta opção, cada cópia será enviada à pasta definida nas configurações do navegador, caso o navegador permita os downloads automáticos. Se estiver configurado para sempre perguntar onde salvar, poderá surgir uma janela a cada intervalo. A cópia no armazenamento interno continua sendo tentada independentemente desta opção.</p>
    </div>
   </div>
+  <div class="autosave-row"><label class="autosave-check" for="autosaveEnabled"><input id="autosaveEnabled" type="checkbox"> Ativar salvamento automático do formulário</label></div>
   <div class="autosave-bottom">
    <button id="autosaveApplyBtn" class="btn primary" type="button">Salvar configurações</button>
   </div>
@@ -543,43 +587,66 @@ input[type="button"], input[type="submit"], input[type="reset"],
 .responsavel-manual input{width:auto!important;min-width:16px;accent-color:#003857;margin:0}
 .image-enhance-note{font-size:11px;color:#536779;line-height:1.3;margin:6px 0 0}
 
+
+/* v2.24 — tabela de áreas ociosas, compacta e adaptável à folha A4. */
+.area-ociosa-panel{grid-column:1/-1;min-width:0;margin-top:9px;padding:12px;border:1px solid #cbdde9;border-radius:8px;background:#f7fafc}
+.area-ociosa-panel[hidden]{display:none!important}
+.area-ociosa-panel .repeat-head{margin:0 0 12px;color:#003857}
+.area-ociosa-panel .area-actions{margin-bottom:10px}
+.area-ociosa-panel .area-edit-table{min-width:max-content;width:auto}
+.area-ociosa-panel .area-edit-table th,.area-ociosa-panel .area-edit-table td{min-width:115px;width:145px}
+.area-ociosa-panel .area-edit-table th:first-child,.area-ociosa-panel .area-edit-table td:first-child{width:150px;min-width:140px}
+.area-ociosa-panel .area-edit-table thead th{vertical-align:top}
+.area-ociosa-panel .area-edit-table thead input{min-width:95px}
+.area-ociosa-panel .area-edit-table .remove{display:block;margin-top:4px}
+.preview .r-table.area-ociosa{width:min(100%,var(--ociosa-table-width,100%))!important;max-width:100%;margin:7px 0 12px;table-layout:fixed;border-collapse:collapse}
+.preview .r-table.area-ociosa th,.preview .r-table.area-ociosa td{box-sizing:border-box;min-width:0;max-width:none;overflow-wrap:anywhere!important;word-break:normal;white-space:normal;hyphens:none;line-height:1.2;padding:4px 5px;vertical-align:middle}
+.preview .r-table.area-ociosa td:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+.preview .r-table.area-ociosa .ociosa-total-row{font-weight:700;background:#eef4ef}
+@media print{.preview .r-table.area-ociosa{max-width:100%!important}.preview .r-table.area-ociosa th,.preview .r-table.area-ociosa td{padding:3px 4px;overflow-wrap:anywhere!important}}
 </style>
 <div class="layout"><aside class="editor"><h2>Dados do parecer</h2><p class="hint">Preencha os campos e, quando desejar, clique em “Mostrar prévia” para conferir o relatório. Gere o PDF compacto e salve o BKP completo. Para continuar a edição, abra o arquivo BKP.</p><div id="formGroups"></div><div id="responsaveisEditor"></div><div class="status" id="status" style="color:#42596d"></div></aside><main class="preview"><div class="preview-title"><span class="preview-summary">Prévia paginada • folhas A4</span><span class="preview-help">Clique na imagem para editar • Visualização A4</span></div><article id="report" class="paper"></article></main></div>
 <div class="image-edit-overlay" id="imageEditOverlay" role="presentation" hidden>
  <section class="image-edit-dialog" role="dialog" aria-modal="true" aria-labelledby="imageEditTitle">
-  <div><h2 id="imageEditTitle">Editar fotografia ou figura</h2><p class="edit-meta">Gire, recorte, ajuste a iluminação e adicione polígonos livres, caixas de texto e setas.</p>
+  <header class="image-edit-titlebar"><h2 id="imageEditTitle">Editar fotografia ou figura</h2><div class="image-edit-window-actions"><button class="image-edit-circle-btn save" type="button" id="editCloseApply" aria-label="Fechar a janela de edição aplicando as alterações" title="Aplicar e fechar">✓</button><button class="image-edit-circle-btn cancel" type="button" id="editCloseDiscard" aria-label="Fechar a janela de edição sem salvar" title="Fechar sem salvar">×</button></div></header>
+  <div class="image-edit-workspace">
    <div class="image-edit-stage"><canvas id="imageEditCanvas" aria-label="Área de edição da imagem"></canvas><textarea id="editInlineText" class="image-inline-text" aria-label="Digite o texto diretamente na caixa desenhada" spellcheck="true" placeholder="Digite aqui"></textarea></div>
    <p class="image-edit-note" id="imageEditStatus" aria-live="polite">Selecione a área desejada arrastando sobre a imagem. Use Ctrl+Z para desfazer uma alteração.</p>
   </div>
   <div class="image-edit-controls">
    <div><label for="editTool">Ferramentas de desenho</label><input id="editTool" class="visually-hidden" aria-hidden="true" value="move"><div class="edit-tool-buttons" id="editToolButtons" role="toolbar" aria-label="Ferramentas de desenho">
-    <button class="edit-btn edit-tool-btn" type="button" data-tool="crop" title="Ajustar recorte puxando as bordas ou cantos">Recorte</button>
-    <button class="edit-btn edit-tool-btn" type="button" data-tool="freeform">Polígono livre</button>
-    <button class="edit-btn edit-tool-btn" type="button" data-tool="text">Caixa de texto</button>
-    <button class="edit-btn edit-tool-btn" type="button" data-tool="arrow">Seta</button>
-    <button class="edit-btn edit-tool-btn active" type="button" data-tool="move">Selecionar e mover</button>
+    <button class="edit-btn edit-tool-btn" type="button" data-tool="crop" title="Recorte" aria-label="Recorte"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3v14a2 2 0 0 0 2 2h12"></path><path d="M3 7h14a2 2 0 0 1 2 2v12"></path><path d="M9 9h8v8H9z"></path></svg></span></button>
+    <button class="edit-btn edit-tool-btn" type="button" data-tool="freeform" title="Polígono livre" aria-label="Polígono livre"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 7l5-3 8 4 1 8-7 4-8-4z"></path><circle cx="5" cy="7" r="1.2" fill="currentColor" stroke="none"></circle><circle cx="10" cy="4" r="1.2" fill="currentColor" stroke="none"></circle><circle cx="18" cy="8" r="1.2" fill="currentColor" stroke="none"></circle><circle cx="19" cy="16" r="1.2" fill="currentColor" stroke="none"></circle><circle cx="12" cy="20" r="1.2" fill="currentColor" stroke="none"></circle><circle cx="4" cy="16" r="1.2" fill="currentColor" stroke="none"></circle></svg></span></button>
+    <button class="edit-btn edit-tool-btn" type="button" data-tool="text" title="Caixa de texto" aria-label="Caixa de texto"><span class="tool-icon text-icon" aria-hidden="true">T</span></button>
+    <button class="edit-btn edit-tool-btn" type="button" data-tool="arrow" title="Seta" aria-label="Seta"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 18L20 6"></path><path d="M14 6h6v6"></path></svg></span></button>
+    <button class="edit-btn edit-tool-btn active" type="button" data-tool="move" title="Selecionar e mover" aria-label="Selecionar e mover"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18"></path><path d="M3 12h18"></path><path d="M12 3l-2.5 2.5"></path><path d="M12 3l2.5 2.5"></path><path d="M12 21l-2.5-2.5"></path><path d="M12 21l2.5-2.5"></path><path d="M3 12l2.5-2.5"></path><path d="M3 12l2.5 2.5"></path><path d="M21 12l-2.5-2.5"></path><path d="M21 12l-2.5 2.5"></path></svg></span></button>
    </div>
    </div>
    <div class="draw-controls">
     <div><label for="editStroke">Cor da borda / seta / texto</label><input id="editStroke" type="color" value="#003857"><select id="editStrokePreset" class="color-preset" tabindex="-1" aria-hidden="true"><option value="">Selecionar cor</option></select><details class="color-preset-menu" data-select-id="editStrokePreset"><summary class="color-preset-trigger" aria-label="Selecionar cor da borda, seta ou texto"><span class="color-current-swatch" aria-hidden="true"></span><span>Selecionar cor</span><span class="color-preset-chevron" aria-hidden="true">▾</span></summary><div class="color-options" role="group" aria-label="Cores para borda, seta ou texto"></div></details></div>
     <div><label for="editFill">Cor do preenchimento</label><input id="editFill" type="color" value="#fcfc30"><select id="editFillPreset" class="color-preset" tabindex="-1" aria-hidden="true"><option value="">Selecionar cor</option></select><details class="color-preset-menu" data-select-id="editFillPreset"><summary class="color-preset-trigger" aria-label="Selecionar cor de preenchimento"><span class="color-current-swatch" aria-hidden="true"></span><span>Selecionar cor</span><span class="color-preset-chevron" aria-hidden="true">▾</span></summary><div class="color-options" role="group" aria-label="Cores de preenchimento"></div></details></div>
     <div class="wide"><label for="editOpacity">Transparência do preenchimento: <output id="editOpacityValue">35%</output> opaco</label><input id="editOpacity" type="range" min="0" max="100" step="5" value="35"></div>
-    <div class="wide"><label for="editStrokeWidth">Espessura da borda: <output id="editStrokeWidthValue">3 px</output></label><input id="editStrokeWidth" type="range" min="1" max="15" value="3"></div><div class="wide"><label style="display:flex;align-items:center;gap:8px"><input id="editFreeformNoStroke" type="checkbox"> Poligonal livre sem borda</label></div>
+    <div class="wide" id="editStrokeWidthWrap"><label for="editStrokeWidth">Espessura da borda: <output id="editStrokeWidthValue">3 px</output></label><input id="editStrokeWidth" type="range" min="1" max="15" value="3"></div><div class="wide"><label class="image-edit-check-left"><input id="editFreeformNoStroke" type="checkbox"> Poligonal sem borda</label></div>
     <div class="wide"><label for="editArrowWidth">Espessura da seta: <output id="editArrowWidthValue">3 px</output></label><input id="editArrowWidth" type="range" min="1" max="25" step="1" value="3"></div>
     <div hidden><textarea id="editTextContent" aria-hidden="true" tabindex="-1"></textarea></div>
     <div class="wide"><label for="editFontSize">Tamanho da fonte: <output id="editFontSizeValue">16 px</output></label><input id="editFontSize" type="range" min="10" max="48" step="1" value="16"></div>
     
    </div>
-   <div><label>Orientação e enquadramento</label><div class="edit-btn-row">
-    <button class="edit-btn" type="button" id="editRotateLeft">↶ Girar 90°</button>
-    <button class="edit-btn" type="button" id="editRotateRight">↷ Girar 90°</button>
-    <button class="edit-btn" type="button" id="editMirror">↔ Espelhar</button>
-   </div></div>
-   <div><label for="editBrightness">Brilho: <output id="editBrightnessValue">100%</output></label><input id="editBrightness" type="range" min="50" max="150" value="100" step="1"></div>
-   <div><label for="editContrast">Contraste: <output id="editContrastValue">100%</output></label><input id="editContrast" type="range" min="50" max="150" value="100" step="1"></div>
-   <div><label for="editSaturation">Saturação: <output id="editSaturationValue">100%</output></label><input id="editSaturation" type="range" min="0" max="170" value="100" step="1"></div>
-   <div><label for="editSharpness">Nitidez: <output id="editSharpnessValue">0%</output></label><input id="editSharpness" type="range" min="0" max="100" value="0" step="5"></div>
-   <div><label>Melhoria automática da imagem</label><button class="edit-btn" id="editEnhance" type="button">✦ Melhorar qualidade automaticamente</button></div>
+   <details class="image-adjustments-fold" id="imageAdjustmentsFold">
+    <summary>Ajustes da imagem <span class="image-adjustments-chevron" aria-hidden="true">▾</span></summary>
+    <div class="image-adjustments-fold-body">
+     <div><label>Orientação e enquadramento</label><div class="edit-btn-row">
+      <button class="edit-btn" type="button" id="editRotateLeft">↶ Girar 90°</button>
+      <button class="edit-btn" type="button" id="editRotateRight">↷ Girar 90°</button>
+      <button class="edit-btn" type="button" id="editMirror">↔ Espelhar</button>
+     </div></div>
+     <div><label for="editBrightness">Brilho: <output id="editBrightnessValue">100%</output></label><input id="editBrightness" type="range" min="50" max="150" value="100" step="1"></div>
+     <div><label for="editContrast">Contraste: <output id="editContrastValue">100%</output></label><input id="editContrast" type="range" min="50" max="150" value="100" step="1"></div>
+     <div><label for="editSaturation">Saturação: <output id="editSaturationValue">100%</output></label><input id="editSaturation" type="range" min="0" max="170" value="100" step="1"></div>
+     <div><label for="editSharpness">Nitidez: <output id="editSharpnessValue">0%</output></label><input id="editSharpness" type="range" min="0" max="100" value="0" step="5"></div>
+     <div><label>Melhoria automática da imagem</label><button class="edit-btn" id="editEnhance" type="button">✦ Melhorar qualidade automaticamente</button></div>
+    </div>
+   </details>
    <div hidden><label>Área de recorte</label><div class="edit-btn-row"><button class="edit-btn" type="button" id="editClearCrop">Limpar recorte</button><button class="edit-btn" type="button" id="editResetAdjustments">Redefinir ajustes</button></div></div>
    <div class="image-edit-bottom"><button class="edit-btn warning" type="button" id="editRestoreOriginal">Restaurar original</button><button class="edit-btn" type="button" id="editCancel">Cancelar</button><button class="edit-btn primary" type="button" id="editSave">Aplicar edição</button></div>
   </div>
@@ -678,6 +745,46 @@ function setupArea(d,source){
 }
 function areaTotalFromRows(rows,id){const values=(rows||[]).map(a=>areaNumber(a.valores?.[id]));return values.some(x=>x!==null)?areaFormatted(values.reduce((n,x)=>n+(x||0),0)):''}
 function displayAreaTotal(c){return Object.prototype.hasOwnProperty.call(data.areaTotaisEditados||{},c.id)?data.areaTotaisEditados[c.id]:areaTotal(c)}
+// Tabela independente de áreas ociosas, vinculada à quantidade de pavimentos do item 2.
+function syncAreaOciosaRows(d=data){
+ if(!Array.isArray(d.areaOciosaColunas))d.areaOciosaColunas=[];
+ // Manter as mesmas referências: os inputs de título editam estes objetos diretamente.
+ for(let i=d.areaOciosaColunas.length-1;i>=0;i--){
+  const c=d.areaOciosaColunas[i];
+  if(!c||typeof c!=='object'){d.areaOciosaColunas.splice(i,1);continue}
+  c.id=String(c.id||('ociosa_'+i));c.titulo=String(c.titulo??'Área ociosa (m²)');
+ }
+ if(!Array.isArray(d.areaOciosaValores))d.areaOciosaValores=[];
+ const length=(d.areas||[]).length;
+ d.areaOciosaValores.length=length;
+ for(let i=0;i<length;i++){
+  if(!d.areaOciosaValores[i]||typeof d.areaOciosaValores[i]!=='object')d.areaOciosaValores[i]={valores:{}};
+  if(!d.areaOciosaValores[i].valores||typeof d.areaOciosaValores[i].valores!=='object'||Array.isArray(d.areaOciosaValores[i].valores))d.areaOciosaValores[i].valores={};
+ }
+ if(!d.areaOciosaTotaisEditados||typeof d.areaOciosaTotaisEditados!=='object'||Array.isArray(d.areaOciosaTotaisEditados))d.areaOciosaTotaisEditados={};
+}
+function areaOciosaTotal(column){
+ const values=(data.areaOciosaValores||[]).map(r=>areaNumber(r.valores?.[column.id]));
+ return values.some(v=>v!==null)?areaFormatted(values.reduce((n,v)=>n+(v||0),0)):'';
+}
+function displayAreaOciosaTotal(column){
+ return Object.prototype.hasOwnProperty.call(data.areaOciosaTotaisEditados||{},column.id)?data.areaOciosaTotaisEditados[column.id]:areaOciosaTotal(column);
+}
+function areaOciosaPreviewTable(){
+ if(!data.existeAreaOciosa)return '';
+ syncAreaOciosaRows();
+ const cols=data.areaOciosaColunas||[];
+ const first=Math.max(18,Math.min(42,100/(cols.length+1)*1.12));
+ const font=Math.max(6.2,Math.min(9.5,11.2-cols.length*.52));
+ const width=145+cols.length*120;
+ const colgroup='<colgroup><col style="width:'+first.toFixed(2)+'%">'+cols.map(()=>'<col style="width:'+((100-first)/Math.max(1,cols.length)).toFixed(2)+'%">').join('')+'</colgroup>';
+ const cell=value=>{const n=areaNumber(value);return n===null?'—':esc(areaFormatted(n))};
+ const rows=(data.areas||[]).map((a,i)=>'<tr data-preview-ociosa-index="'+i+'"><td>'+esc(a.pavimento||'Pavimento '+(i+1))+'</td>'+cols.map(c=>'<td>'+cell(data.areaOciosaValores[i]?.valores?.[c.id])+'</td>').join('')+'</tr>').join('');
+ const total='<tr class="ociosa-total-row"><td>Área ociosa total</td>'+cols.map(c=>'<td>'+cell(displayAreaOciosaTotal(c))+'</td>').join('')+'</tr>';
+ return '<h3 class="r-sub area-ociosa-title">Ocupação por pavimento</h3><table class="r-table area-ociosa" style="--ociosa-table-width:'+width+'px;font-size:'+font+'px">'+colgroup+'<thead><tr><th>Pavimento</th>'+cols.map(c=>'<th>'+esc(c.titulo||'Área ociosa (m²)')+'</th>').join('')+'</tr></thead><tbody>'+rows+total+'</tbody></table>';
+}
+function areaOciosaPdfRows(){syncAreaOciosaRows();const cols=data.areaOciosaColunas||[];return [...(data.areas||[]).map((a,i)=>[a.pavimento||'Pavimento '+(i+1),...cols.map(c=>data.areaOciosaValores[i]?.valores?.[c.id]||'—')]),['Área ociosa total',...cols.map(c=>displayAreaOciosaTotal(c)||'—')]];}
+
 function areaTableRows(){const cols=data.areaColunas||[],floors=data.areas||[];const cell=v=>v?esc(v):'—';return floors.map(a=>`<tr><td>${esc(a.pavimento)}</td><td>${esc(a.ocupacao)}</td>${cols.map(c=>`<td>${cell(a.valores?.[c.id])}</td>`).join('')}</tr>`).join('')+`<tr class="soft"><td><b>Construída total</b></td><td>—</td>${cols.map(c=>`<td><b>${cell(displayAreaTotal(c))}</b></td>`).join('')}</tr>`+`<tr><td><b>Terreno</b></td><td>—</td>${cols.map(c=>`<td>${cell(data.areaTerreno?.[c.id])}</td>`).join('')}</tr>`}
 function areaTableHeaders(){return ['Pavimento','Ocupação',...(data.areaColunas||[]).map(c=>c.titulo)]}
 
@@ -829,7 +936,7 @@ function item4ContatoEditor(){
  return container;
 }
 let data=blank(),handle=null;
-function blank(){const d={versao:'1.99',revisao:'R0',...FIXED_HEADER,dataParecer:new Date().toLocaleDateString('en-CA'),subordinada:'00',dataScap:'',mciCliente:'',numeroQL:'',valorImovel:'',padraoSaa:'',logradouro:'',numero:'',complemento:'',bairro:'',municipio:'',enderecoUf:'',cep:'',documentos:[],areas:[],areaColunas:[{id:'area_principal',titulo:'Área (m²)'}],areaTerreno:{},areaTotaisEditados:{},qtdPavimentos:0,observacoesResumo:'',dataConsultaInfra4all:'',responsaveisTecnicos:[{matricula:'',nome:''},{matricula:'',nome:''}],benfeitoriasRegistros:[],resumoRManual:false,resumoSManual:false,retornoAgencia:'',justificativaRetorno:'',areasSubutilizadasStatus:'',fotos:[],subitensAnalise:[],obrasRegistros:{obrasScap:[],fluxo:[],rede:[],planejamento:[],projetos:[]},historicoEdicao:[],potencialStatus:'',acessibilidadeStatus:'',avcbStatus:'',avcbVigencia:'',locationMapDataUrl:'',locationMapKey:'',locationMapError:'',locationMapSource:'',locationMapCredit:'',locationMapZoom:16,resumo:SUMMARY_LABELS.map(rotulo=>({rotulo,valor:''}))};ensureSummaryChoices(d);return d}
+function blank(){const d={versao:'2.25',revisao:'R0',...FIXED_HEADER,dataParecer:new Date().toLocaleDateString('en-CA'),subordinada:'00',dataScap:'',mciCliente:'',numeroQL:'',valorImovel:'',padraoSaa:'',indicadoresItens:{},logradouro:'',numero:'',complemento:'',bairro:'',municipio:'',enderecoUf:'',cep:'',documentos:[],areas:[],areaColunas:[{id:'area_principal',titulo:'Área (m²)'}],areaTerreno:{},areaTotaisEditados:{},qtdPavimentos:0,existeAreaOciosa:false,areaOciosaColunas:[{id:'ociosa_principal',titulo:'Área ociosa (m²)'}],areaOciosaValores:[],areaOciosaTotaisEditados:{},legendasMosaico:{},observacoesResumo:'',dataConsultaInfra4all:'',responsaveisTecnicos:[{matricula:'',nome:''},{matricula:'',nome:''}],benfeitoriasRegistros:[],resumoRManual:false,resumoSManual:false,retornoAgencia:'',justificativaRetorno:'',areasSubutilizadasStatus:'',fotos:[],subitensAnalise:[],obrasRegistros:{obrasScap:[],fluxo:[],rede:[],planejamento:[],projetos:[]},historicoEdicao:[],potencialStatus:'',acessibilidadeStatus:'',avcbStatus:'',avcbVigencia:'',locationMapDataUrl:'',locationMapKey:'',locationMapError:'',locationMapSource:'',locationMapCredit:'',locationMapZoom:18,locationMapMode:'streets',locationMapShapes:[],locationMapRenderedUrl:'',locationMapLabelsStatus:'',resumo:SUMMARY_LABELS.map(rotulo=>({rotulo,valor:''}))};ensureSummaryChoices(d);return d}
 function example(){let d=blank();Object.assign(d,{dataParecer:'2026-11-06',scap:'90552675426',prefixo:'0938',subordinada:'00',dependencia:'JUNQUEIRÓPOLIS',logradouro:'Praça Álvaro Oliveira Junqueira',numero:'85',complemento:'',bairro:'Centro',municipio:'Junqueirópolis',enderecoUf:'SP',cep:'17890-008',descricao:'Imóvel comercial de três pavimentos (subsolo, térreo e 1º andar).',bemTerreno:'1022124',bemEdificacao:'1022125',perfil:'C',archibus:'SP0000193_001',latitude:'-21.511303',longitude:'-51.435462',retornoAgencia:'SIM',areasSubutilizadasStatus:'SIM',contato:'ANA LUCIA PELEGRINO',cargo:'GER MODULO UA',dataContato:'2026-11-05',relato:'O prédio da Agência está sendo totalmente utilizado pela Agência. Temos no subsolo uma sala de almoxarifado, que está ocupada com alguns móveis e documentos antigos, desde a fusão das Agências no nosso município. No segundo andar temos a sala de suporte que é utilizada diariamente por alguns funcionários e temos também a sala de reuniões.',analise:'Ocupação integral.',mercado:'Liquidez do imóvel é BAIXA (segundo o laudo de avaliações finalidade alienação número 260160120).',potencial:'O laudo 260160120 não apresentou parâmetros construtivos. Não localizado material na internet para definição do potencial construtivo. Prejudicado — existência de edificações de mais de dois pavimentos na região, indicando possível potencial construtivo.',acessibilidade:'Dependência acessível.',avcb:'A dependência não possui AVCB vigente.',padrao:'Varejo 2.0',obrasScap:'90992643012 — Manutenção no telhado: surgimento de goteiras em chuvas fortes.\n90992594670 — Subestação: OS 250161710, envolvendo transformador provisório.',fluxo:'Sem registros relevantes.',rede:'Sem registros relevantes.',planejamento:'Sem registros relevantes.',projetos:'2026-002259 PPCI / AVCB RENOVAÇÃO;\n2026001687 REFORMA DE TELHADO COBERTURA.',benfeitorias:'Sinais de infiltração.',documentos:[['Laudo de Avaliação final. Alienação','260160120','13/10/2026'],['Laudo de Avaliação final. Locação','260160120','13/10/2026'],['Laudo Circunstanciado','260160313','20/10/2026'],['Certidão de inteiro teor','2.001','07/08/2025'],['Certidão Negativa','001080000','2025'],['AVCB - CLCB','-','-'],['Projetos em DWG (mapoteca)','','']].map(x=>({nome:canonicalDoc(x[0]),descricao:[x[1]&&'Registro: '+x[1],x[2]&&'Data: '+x[2]].filter(Boolean).join(' | ')})),areas:[['1º Andar','Banco do Brasil','-','-','400,00','-','408,95','391,24','-','405,00'],['Térreo','Banco do Brasil','-','-','412,90','-','408,95','444,20','-','435,00'],['Subsolo','Banco do Brasil','-','-','135,00','-','130,00','137,30','-','-'],['Construída total','','947,90','947,90','947,90','947,90','947,90','972,74','948,00','-'],['Terreno','','988,00','988,00','-','988,00','988,00','988,00','988,00','988,00']].map(x=>Object.fromEntries(['pavimento','ocupacao',...LEGACY_AREA_KEYS].map((k,i)=>[k,x[i]])))});const vals=['3','988,00 m²','972,74 m²','947,90 m²','972,74 m²','100%','0,00 m²','SIM','-','-','-','-','-','-','-','NÃO','SIM','SIM','SIM','PREJUDICADO','SIM','NÃO','BAIXA'];d.resumo.forEach((x,i)=>x.valor=vals[i]);d.documentos=d.documentos.map(normalizeDocument);setupArea(d,{areas:d.areas});d.potencialStatus='Prejudicado';d.acessibilidadeStatus='Agencia acessível';d.liquidez='BAIXA';d.laudoAlienacaoNumero='260160120';return d}
 function el(tag,attrs={},children=[]){const e=document.createElement(tag);Object.entries(attrs).forEach(([k,v])=>{if(k==='class')e.className=v;else if(k==='text')e.textContent=v;else e.setAttribute(k,v)});children.forEach(c=>e.append(c));return e}
 // Máscaras locais, sem bibliotecas externas. Evitar remonta do formulário a cada tecla.
@@ -861,7 +968,7 @@ function restoreScrollPosition(s){
 }
 function preserveEditScroll(action){const s=captureScrollPosition();action();restoreScrollPosition(s)}
 function field(key,label,type='text',target=data){
-const wrap=el('div',{class:type==='textarea'?'wide':''});const l=el('label',{text:label});let inp;
+const wrap=el('div',{class:type==='textarea'?'wide':''});wrap.dataset.formFieldKey=key;const l=el('label',{text:label});let inp;
 if(type==='uf-select'||type==='perfil-select'||type==='document-select'||type==='liquidez-select'||type==='potencial-select'||type==='acessibilidade-select'||type==='avcb-select'||type==='padrao-select'||type==='padrao-saa-select'){
  inp=el('select');const opts=type==='uf-select'?BRAZIL_STATES:type==='perfil-select'?['A','B','C']:type==='liquidez-select'?['ALTA','MÉDIA','BAIXA']:type==='potencial-select'?['Possui potencial construtivo','Não possui potencial construtivo','Prejudicado']:type==='acessibilidade-select'?['Agencia acessível','Não acessível','Acessibilidade em andamento']:type==='avcb-select'?['Possui AVCB','Não possui AVCB']:type==='padrao-select'?['Padrão BNC','Padrão 98','Padrão 2.0','Padrão 3.0','Sem padrão']:type==='padrao-saa-select'?['Padrão BNC','Padrão 98','Padrão 2.0','Padrão 3.0','Sem padrão','High-Tech']:DOCUMENT_TYPES;
  inp.append(el('option',{value:'',text:'Selecione...'}));opts.forEach(value=>inp.append(el('option',{value,text:value})));
@@ -891,10 +998,31 @@ function formatCEP(value){const raw=String(value||'').trim();const digits=raw.re
 function formattedAddress(d){const street=[d.logradouro,d.numero].filter(Boolean).join(', ');const city=[d.municipio,d.enderecoUf].filter(Boolean).join(' – ');const items=[street,d.complemento,d.bairro,city,d.cep?'CEP '+formatCEP(d.cep):''].filter(Boolean);return items.join(', ')||d.endereco||''}
 function normalizeImportedData(parsed){
  const d={...blank(),...parsed};
+ // Indicadores: backups anteriores iniciam com a luz vermelha em cada item.
+ const coresValidas=new Set(['vermelho','amarelo','verde','azul']);
+ const antigos=parsed?.indicadoresItens;
+ d.indicadoresItens={};
+ if(antigos&&typeof antigos==='object'&&!Array.isArray(antigos)){
+  for(const [chave,cor] of Object.entries(antigos)){
+   if((/^\d{1,2}$/.test(chave)||chave==='responsaveis')&&coresValidas.has(cor))d.indicadoresItens[chave]=cor;
+  }
+ }
  // Campos institucionais são imutáveis mesmo nos arquivos de versões anteriores.
- Object.assign(d,FIXED_HEADER);d.versao='1.99';d.revisao=String(parsed.revisao??parsed.numeroRevisao??'R0');
+ Object.assign(d,FIXED_HEADER);d.versao='2.25';d.revisao=String(parsed.revisao??parsed.numeroRevisao??'R0');
+ // As preferências de salvamento pertencem ao BKP, não ao conteúdo do parecer ou ao PDF.
+ delete d.salvamentoAutomatico;
  d.dataConsultaInfra4all=String(parsed.dataConsultaInfra4all||'');
  d.resumoSManual=parsed.resumoSManual===true; // Ausente nos backups antigos: manter o preenchimento automático.
+ d.existeAreaOciosa=parsed.existeAreaOciosa===true; // Checkbox interna do item 2, sem conteúdo na prévia ou no PDF.
+ // A legenda compartilhada utiliza Legenda e Fonte / data da primeira foto.
+ // Backups 2.22 que possuíam texto separado conservam-no para compatibilidade.
+ d.legendasMosaico={};
+ if(parsed.legendasMosaico&&typeof parsed.legendasMosaico==='object'&&!Array.isArray(parsed.legendasMosaico)){
+  for(const [group,option] of Object.entries(parsed.legendasMosaico)){
+   if(!group||typeof option!=='object'||!option||Array.isArray(option))continue;
+   d.legendasMosaico[group]={ativa:option.ativa===true,texto:String(option.texto||'').slice(0,4000)};
+  }
+ }
  d.responsaveisTecnicos=[0,1].map(i=>{
   const r=Array.isArray(parsed.responsaveisTecnicos)?parsed.responsaveisTecnicos[i]:null;
   const raw=String(r?.matricula||'').trim();
@@ -910,7 +1038,7 @@ function normalizeImportedData(parsed){
   else{d.logradouro=original;d.numero='';d.bairro='';d.municipio='';d.cep=''}
  }
  d.documentos=Array.isArray(parsed.documentos)?parsed.documentos.map(normalizeDocument):[];
- setupArea(d,parsed);
+ setupArea(d,parsed);syncAreaOciosaRows(d);
  d.fotos=Array.isArray(parsed.fotos)?parsed.fotos.filter(x=>x&&typeof x.src==='string'&&(/^data:image\/(?:jpeg|png|webp|gif);base64,/.test(x.src)||!x.src)):[];
  d.subitensAnalise=Array.isArray(parsed.subitensAnalise)?parsed.subitensAnalise.map((x,i)=>({id:String(x.id||('legado_'+i)),titulo:String(x.titulo||''),texto:String(x.texto||'')})):[];
  d.historicoEdicao=Array.isArray(parsed.historicoEdicao)?parsed.historicoEdicao:[];
@@ -941,7 +1069,7 @@ function normalizeImportedData(parsed){
   d.benfeitoriasRegistros=legacy&&!isBlankObrasValue(legacy)?[{id:'benfeitoria_legada',controle:'',informacao:legacy}]:[];
  }
  d.areaResumoColunas=parsed.areaResumoColunas&&typeof parsed.areaResumoColunas==='object'?{...parsed.areaResumoColunas}:{};
- d.locationMapDataUrl=String(parsed.locationMapDataUrl||'');d.locationMapKey=String(parsed.locationMapKey||'');d.locationMapError=String(parsed.locationMapError||'');d.locationMapSource=String(parsed.locationMapSource||(d.locationMapDataUrl?'automatic':''));d.locationMapCredit=String(parsed.locationMapCredit||'');d.locationMapZoom=Math.max(12,Math.min(19,Math.round(Number(parsed.locationMapZoom)||16)));if(d.locationMapDataUrl&&d.locationMapKey&&!d.locationMapKey.includes('@')&&d.locationMapSource!=='manual')d.locationMapKey+='@16';
+ d.locationMapDataUrl=String(parsed.locationMapDataUrl||'');d.locationMapKey=String(parsed.locationMapKey||'');d.locationMapError=String(parsed.locationMapError||'');d.locationMapSource=String(parsed.locationMapSource||(d.locationMapDataUrl?'automatic':''));d.locationMapCredit=String(parsed.locationMapCredit||'');d.locationMapZoom=18;d.locationMapMode=String(parsed.locationMapMode||'streets').toLowerCase()==='satellite'?'satellite':'streets';d.locationMapRenderedUrl=String(parsed.locationMapRenderedUrl||'');d.locationMapLabelsStatus=String(parsed.locationMapLabelsStatus||'');d.locationMapShapes=Array.isArray(parsed.locationMapShapes)?parsed.locationMapShapes.map(shape=>({points:Array.isArray(shape?.points)?shape.points.map(pt=>({x:Math.max(0,Math.min(1,Number(pt?.x)||0)),y:Math.max(0,Math.min(1,Number(pt?.y)||0))})).filter(pt=>Number.isFinite(pt.x)&&Number.isFinite(pt.y)):[]})).filter(shape=>shape.points.length>=3):[];if(d.locationMapDataUrl&&d.locationMapKey&&!d.locationMapKey.includes('@')&&d.locationMapSource!=='manual'&&!/^(streets|satellite):/.test(d.locationMapKey))d.locationMapKey+='@16';
  ensureSummaryChoices(d);
  if(!d.liquidez&&parsed.mercado){const m=String(parsed.mercado).match(/Liquidez do im[oó]vel [ée]+\s*(ALTA|M[ÉE]DIA|BAIXA)/i);if(m)d.liquidez=m[1].toUpperCase().replace('MEDIA','MÉDIA')}
  if(!d.laudoAlienacaoNumero&&parsed.mercado){const m=String(parsed.mercado).match(/aliena[cç][aã]o n[úu]mero\s+([0-9A-Za-z.\/-]+)/i);if(m)d.laudoAlienacaoNumero=m[1]}
@@ -977,59 +1105,286 @@ function normalizeDocument(x){
 }
 function coordText(value){const s=String(value||'').trim().replace(/[º°]$/,'');return s?esc(s)+'°':'<span class="empty">Não informado</span>'}
 function parseCoordinateValue(value,kind){const raw=String(value||'').trim().replace(/[º°]/g,'').replace(',','.');if(!raw)return null;const n=Number(raw);if(!Number.isFinite(n))return null;const limit=kind==='lat'?90:180;return Math.abs(n)<=limit?n:null}
-function locationMapEmbedURL(lat,lng){const dLat=0.004,dLng=0.006;return `https://www.openstreetmap.org/?mlat=${lat.toFixed(6)}&mlon=${lng.toFixed(6)}#map=16/${lat.toFixed(6)}/${lng.toFixed(6)}`}
-function locationZoomLevel(){return Math.max(12,Math.min(19,Math.round(Number(data.locationMapZoom)||16)))}
-function changeLocationMapZoom(delta){
- const next=Math.max(12,Math.min(19,locationZoomLevel()+delta));
- if(next===locationZoomLevel())return;
- data.locationMapZoom=next;
- // Regenerar a imagem por tiles no nível escolhido, para manter ruas legíveis
- // tanto no formulário quanto na prévia e no PDF.
- clearLocationMapCache(true);
- renderReport();ensureLocationMapAsset(true);updateEditorLocationMap();
+function locationMapEmbedURL(lat,lng){const dLat=0.004,dLng=0.006;return `https://www.openstreetmap.org/?mlat=${lat.toFixed(6)}&mlon=${lng.toFixed(6)}#map=18/${lat.toFixed(6)}/${lng.toFixed(6)}`}
+function locationMapMode(){return String(data.locationMapMode||'streets').toLowerCase()==='satellite'?'satellite':'streets'}
+function locationMapModeLabel(mode=locationMapMode()){return mode==='satellite'?'satélite':'ruas'}
+// O mapa é fixo no nível 18, inclusive após abrir backups antigos.
+function locationZoomLevel(){return 18}
+let locationMapDrawMode=false,locationMapDrawState=null,locationMapEditIndex=-1,locationMapEditDrag=null,locationMapLastVertexClick=null;
+function setLocationMapMode(mode){
+ const next=String(mode||'streets').toLowerCase()==='satellite'?'satellite':'streets';
+ // Cada clique em Ruas ou Satélite atualiza a imagem, mesmo no modo atual.
+ data.locationMapMode=next;
+ clearTimeout(locationMapRefreshTimer);
+ clearLocationMapCache(true);renderReport();updateEditorLocationMap();ensureLocationMapAsset(true);
+}
+function setLocationMapDrawMode(active){
+ if(active&&locationMapEditIndex>=0)finishLocationMapEditing();
+ locationMapDrawMode=!!active;
+ locationMapLastVertexClick=null;
+ if(!locationMapDrawMode)locationMapDrawState=null;
+ else if(!locationMapDrawState)locationMapDrawState={points:[],hover:null};
+ updateLocationMapModeButtons();renderLocationMapOverlay();
+}
+
+function updateLocationMapModeButtons(){
+ const streets=document.getElementById('locationMapModeStreets'),sat=document.getElementById('locationMapModeSatellite'),draw=document.getElementById('locationMapDrawToggle'),clear=document.getElementById('locationMapClearShapes'),finishEdit=document.getElementById('locationMapFinishEdit'),hint=document.getElementById('locationMapDrawHint');
+ if(streets)streets.classList.toggle('active',locationMapMode()==='streets');
+ if(sat)sat.classList.toggle('active',locationMapMode()==='satellite');
+ if(draw){draw.classList.toggle('active',locationMapDrawMode);draw.textContent=locationMapDrawMode?'Cancelar desenho':'Polígono livre';}
+ if(clear)clear.disabled=!(data.locationMapShapes||[]).length;
+ if(finishEdit)finishEdit.style.display=locationMapEditIndex>=0?'':'none';
+ if(hint){
+  hint.style.display=(locationMapDrawMode||locationMapEditIndex>=0)?'':'none';
+  hint.textContent=locationMapEditIndex>=0?'Edição ativa: arraste os pontos destacados para ajustar os vértices, ou arraste o contorno para mover o polígono. Clique em Concluir edição para finalizar.':
+   'Clique uma vez por vértice e pressione Enter para concluir. Duplo clique não cria vértices e permite editar um polígono existente. Escape cancela o desenho. Sem preenchimento, borda vermelha.';
+ }
 }
 function editorLocationMap(){
  const panel=el('div',{class:'location-map-panel',id:'editorLocationMapPanel'});
- panel.append(el('div',{class:'location-map-title',text:'Localização no mapa — ruas'}));
+ panel.append(el('div',{class:'location-map-title',text:'Localização no mapa'}));
+ const buttons=el('div',{class:'location-map-buttons',role:'group','aria-label':'Visualização e marcação do mapa'});
+ const streets=el('button',{type:'button',text:'Ruas'});streets.id='locationMapModeStreets';streets.onclick=()=>setLocationMapMode('streets');
+ const sat=el('button',{type:'button',text:'Satélite'});sat.id='locationMapModeSatellite';sat.onclick=()=>setLocationMapMode('satellite');
+ const draw=el('button',{type:'button',text:'Polígono livre'});draw.id='locationMapDrawToggle';draw.onclick=()=>setLocationMapDrawMode(!locationMapDrawMode);
+ const finishEdit=el('button',{type:'button',text:'Concluir edição'});finishEdit.id='locationMapFinishEdit';finishEdit.style.display='none';finishEdit.onclick=finishLocationMapEditing;
+ const clear=el('button',{type:'button',text:'Limpar marcações'});clear.id='locationMapClearShapes';clear.onclick=()=>{if(!(data.locationMapShapes||[]).length)return;if(confirm('Remover todas as marcações do mapa?')){locationMapEditIndex=-1;locationMapEditDrag=null;data.locationMapShapes=[];data.locationMapRenderedUrl='';setLocationMapDrawMode(false);renderLocationMapOverlay();renderReport();updateLocationMapModeButtons();}};
+ buttons.append(streets,sat,draw,finishEdit,clear);panel.append(buttons);
  const frame=el('div',{class:'location-map-frame',id:'editorLocationMapFrame'});
- frame.addEventListener('wheel',e=>{
-  if(!locationCurrentKey())return;
-  e.preventDefault();changeLocationMapZoom(e.deltaY<0?1:-1);
- },{passive:false});
  panel.append(frame);
- const ctrls=el('div',{class:'location-zoom-controls',role:'group','aria-label':'Zoom do mapa'});
- const less=el('button',{type:'button',text:'−','aria-label':'Afastar mapa'});less.id='locationZoomOut';less.onclick=()=>changeLocationMapZoom(-1);
- const indicator=el('span',{class:'zoom-indicator',id:'locationZoomLevel',text:'Zoom 16'});
- const more=el('button',{type:'button',text:'+','aria-label':'Aproximar mapa'});more.id='locationZoomIn';more.onclick=()=>changeLocationMapZoom(1);
- const refresh=el('button',{type:'button',text:'Atualizar mapa','aria-label':'Atualizar mapa com ruas'});refresh.id='locationMapRefresh';refresh.onclick=()=>{clearTimeout(locationMapRefreshTimer);clearLocationMapCache(true);renderReport();ensureLocationMapAsset(true);updateEditorLocationMap();};
- ctrls.append(less,indicator,more,refresh);panel.append(ctrls);
- panel.append(el('p',{class:'location-map-note',text:'O mapa só é atualizado ao clicar em +, −, usar a roda do mouse ou selecionar Atualizar mapa. As ruas exigem conexão com a internet.'}));
+ panel.append(el('p',{class:'location-map-draw-hint',id:'locationMapDrawHint',text:'Clique para marcar os vértices. Conclua somente com Enter. Duplo clique não marca vértices. Escape cancela o polígono em andamento. Sem preenchimento, borda vermelha.'}));
  panel.append(el('div',{class:'location-map-meta',id:'editorLocationMapMeta'}));
  setTimeout(updateEditorLocationMap,0);return panel;
 }
+function locationMapShapeStyle(){return {stroke:'#e60000',outline:'rgba(255,255,255,.94)',lineWidth:3.7}}
+function drawLocationMapShape(ctx,shape,w,h,draft=false,editing=false){
+ const pts=shape?.points||[];if(!pts.length)return;
+ const style=locationMapShapeStyle(),factor=Math.max(.5,w/720);
+ ctx.save();ctx.lineJoin='round';ctx.lineCap='round';ctx.beginPath();ctx.moveTo(pts[0].x*w,pts[0].y*h);
+ for(let i=1;i<pts.length;i++)ctx.lineTo(pts[i].x*w,pts[i].y*h);
+ if(draft&&shape.hover)ctx.lineTo(shape.hover.x*w,shape.hover.y*h);
+ else if(!draft&&pts.length>=3)ctx.closePath();
+ // Sem preenchimento: o interior do polígono preserva integralmente o satélite.
+ if(pts.length>=2){
+  ctx.strokeStyle=style.outline;ctx.lineWidth=(style.lineWidth+1.6)*factor;ctx.stroke();
+  ctx.strokeStyle=style.stroke;ctx.lineWidth=style.lineWidth*factor;ctx.stroke();
+ }
+ if(draft){
+  for(const p of pts){ctx.beginPath();ctx.arc(p.x*w,p.y*h,4*factor,0,2*Math.PI);ctx.fillStyle='#fff';ctx.fill();ctx.strokeStyle=style.stroke;ctx.lineWidth=1.8*factor;ctx.stroke();}
+ }else if(pts.length===1){ctx.beginPath();ctx.arc(pts[0].x*w,pts[0].y*h,3.5*factor,0,2*Math.PI);ctx.fillStyle=style.stroke;ctx.fill();}
+ if(editing){
+  for(const p of pts){
+   ctx.beginPath();ctx.arc(p.x*w,p.y*h,7*factor,0,2*Math.PI);
+   ctx.fillStyle='#ffffff';ctx.fill();ctx.strokeStyle='#cc0000';ctx.lineWidth=2.6*factor;ctx.stroke();
+   ctx.beginPath();ctx.arc(p.x*w,p.y*h,2.2*factor,0,2*Math.PI);ctx.fillStyle='#cc0000';ctx.fill();
+  }
+ }
+ ctx.restore();
+}
+function renderLocationMapOverlay(){
+ const canvas=document.getElementById('editorLocationMapOverlay'),stage=document.getElementById('editorLocationMapStage'),hint=document.getElementById('locationMapDrawHint');
+ if(!canvas||!stage)return;
+ const width=Math.max(1,Math.round(stage.clientWidth||canvas.clientWidth||720)),height=Math.max(1,Math.round(stage.clientHeight||canvas.clientHeight||250));
+ canvas.width=width;canvas.height=height;const ctx=canvas.getContext('2d');ctx.clearRect(0,0,width,height);
+ (data.locationMapShapes||[]).forEach((shape,i)=>drawLocationMapShape(ctx,shape,width,height,false,i===locationMapEditIndex));
+ if(locationMapDrawState?.points?.length)drawLocationMapShape(ctx,locationMapDrawState,width,height,true);
+ stage.classList.toggle('drawing',locationMapDrawMode);
+ stage.classList.toggle('editing',locationMapEditIndex>=0);
+ updateLocationMapModeButtons();
+}
+function updateLocationMapRenderedAsset(image){
+ const img=image||document.getElementById('editorLocationMapImage');
+ if(!img||!img.complete||!img.naturalWidth){data.locationMapRenderedUrl=data.locationMapDataUrl||'';return;}
+ if(!(data.locationMapShapes||[]).length){data.locationMapRenderedUrl=data.locationMapDataUrl||'';return;}
+ const c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;const ctx=c.getContext('2d');ctx.drawImage(img,0,0,c.width,c.height);
+ for(const shape of data.locationMapShapes||[])drawLocationMapShape(ctx,shape,c.width,c.height);
+ data.locationMapRenderedUrl=c.toDataURL('image/jpeg',0.97);
+}
+function locationMapCanvasPointer(event,canvas){const r=canvas.getBoundingClientRect();return {x:Math.max(0,Math.min(1,(event.clientX-r.left)/r.width)),y:Math.max(0,Math.min(1,(event.clientY-r.top)/r.height))}}
+// Find the nearest polygon edge (not the empty interior), or one of its editable vertices.
+function locationMapPolygonHit(point,canvas,onlyIndex=-1,allowInterior=false){
+ const r=canvas.getBoundingClientRect(),w=r.width||720,h=r.height||350;
+ const px=point.x*w,py=point.y*h;
+ let closest=null,dist=Infinity;
+ const shapes=data.locationMapShapes||[];
+ for(let i=shapes.length-1;i>=0;i--){
+  if(onlyIndex>=0&&i!==onlyIndex)continue;
+  const pts=shapes[i]?.points||[];if(pts.length<3)continue;
+  for(let v=0;v<pts.length;v++){
+   const d=Math.hypot(pts[v].x*w-px,pts[v].y*h-py);
+   if(d<=13&&d<dist){closest={index:i,mode:'vertex',vertex:v};dist=d;}
+  }
+  if(closest?.mode==='vertex')continue;
+  for(let v=0;v<pts.length;v++){
+   const a=pts[v],b=pts[(v+1)%pts.length];
+   const ax=a.x*w,ay=a.y*h,bx=b.x*w,by=b.y*h,dx=bx-ax,dy=by-ay;
+   const t=Math.max(0,Math.min(1,(dx*dx+dy*dy)>0?((px-ax)*dx+(py-ay)*dy)/(dx*dx+dy*dy):0));
+   const d=Math.hypot(px-(ax+t*dx),py-(ay+t*dy));
+   if(d<=13&&d<dist){closest={index:i,mode:'move',vertex:-1};dist=d;}
+  }
+ }
+ if(!closest&&allowInterior){
+  // Interior is transparent visually, but also accepts double-click to enter editing.
+  for(let i=shapes.length-1;i>=0;i--){
+   if(onlyIndex>=0&&i!==onlyIndex)continue;
+   const pts=shapes[i]?.points||[];if(pts.length<3)continue;
+   let inside=false;
+   for(let j=0,k=pts.length-1;j<pts.length;k=j++){
+    const a=pts[j],b=pts[k];
+    if((a.y>point.y)!==(b.y>point.y)&&point.x<(b.x-a.x)*(point.y-a.y)/(b.y-a.y)+a.x)inside=!inside;
+   }
+   if(inside)return {index:i,mode:'move',vertex:-1};
+  }
+ }
+ return closest;
+}
+function finishLocationMapEditing(){
+ if(locationMapEditIndex<0)return;
+ locationMapEditIndex=-1;locationMapEditDrag=null;
+ updateLocationMapRenderedAsset();renderLocationMapOverlay();renderReport();
+ status('Edição do polígono concluída. Marcação mantida no mapa, na prévia e no PDF.');
+}
+function beginLocationMapEditDrag(event){
+ if(locationMapDrawMode||locationMapEditIndex<0||event.button!==0)return;
+ const canvas=event.currentTarget,p=locationMapCanvasPointer(event,canvas);
+ const hit=locationMapPolygonHit(p,canvas,locationMapEditIndex,true);
+ if(!hit)return;
+ event.preventDefault();canvas.setPointerCapture(event.pointerId);
+ const shape=data.locationMapShapes[locationMapEditIndex];if(!shape)return;
+ locationMapEditDrag={pointerId:event.pointerId,mode:hit.mode,vertex:hit.vertex,start:p,original:shape.points.map(q=>({...q})),moved:false};
+}
+function moveLocationMapEditDrag(event){
+ if(!locationMapEditDrag||locationMapEditDrag.pointerId!==event.pointerId)return false;
+ const canvas=event.currentTarget,p=locationMapCanvasPointer(event,canvas),drag=locationMapEditDrag;
+ const shape=data.locationMapShapes[locationMapEditIndex];if(!shape)return false;
+ drag.moved=true;
+ if(drag.mode==='vertex'){
+  shape.points[drag.vertex]={x:p.x,y:p.y};
+ }else if(drag.mode==='move'){
+  const dx=p.x-drag.start.x,dy=p.y-drag.start.y;
+  const minX=Math.min(...drag.original.map(q=>q.x)),maxX=Math.max(...drag.original.map(q=>q.x));
+  const minY=Math.min(...drag.original.map(q=>q.y)),maxY=Math.max(...drag.original.map(q=>q.y));
+  const sx=Math.max(-minX,Math.min(1-maxX,dx)),sy=Math.max(-minY,Math.min(1-maxY,dy));
+  shape.points=drag.original.map(q=>({x:q.x+sx,y:q.y+sy}));
+ }
+ renderLocationMapOverlay();return true;
+}
+function finishLocationMapEditDrag(event){
+ if(!locationMapEditDrag||locationMapEditDrag.pointerId!==event.pointerId)return;
+ const wasMoved=locationMapEditDrag.moved;locationMapEditDrag=null;
+ if(event.currentTarget.hasPointerCapture?.(event.pointerId))event.currentTarget.releasePointerCapture(event.pointerId);
+ if(wasMoved){updateLocationMapRenderedAsset();renderReport();status('Polígono atualizado. Arraste outros vértices ou clique em Concluir edição.');}
+ renderLocationMapOverlay();
+}
+
+function finishLocationMapPolygon(){
+ if(!locationMapDrawState)return false;
+ const pts=locationMapDrawState.points||[];
+ if(pts.length<3){status('Para concluir o polígono, marque pelo menos três vértices.');return false;}
+ data.locationMapShapes=[...(data.locationMapShapes||[]),{points:pts.map(p=>({...p}))}];
+ locationMapDrawState={points:[],hover:null};locationMapLastVertexClick=null;
+ updateLocationMapRenderedAsset();renderLocationMapOverlay();renderReport();
+ status('Polígono livre salvo no mapa, sem preenchimento e com contorno vermelho.');
+ return true;
+}
+function beginLocationMapPolygon(event){
+ if(!locationMapDrawMode||event.button!==0)return;
+ const canvas=event.currentTarget;
+ event.preventDefault();
+ // O segundo clique do duplo clique não é um novo vértice.
+ if(event.detail>=2)return;
+ const point=locationMapCanvasPointer(event,canvas);
+ if(!locationMapDrawState)locationMapDrawState={points:[],hover:null};
+ const pts=locationMapDrawState.points,last=pts[pts.length-1];
+ const bounds=canvas.getBoundingClientRect();
+ if(!last||Math.hypot((point.x-last.x)*bounds.width,(point.y-last.y)*bounds.height)>3){
+  pts.push(point);
+  locationMapLastVertexClick={point,at:Date.now(),index:pts.length-1};
+ }else locationMapLastVertexClick=null;
+ // Nem o clique no primeiro vértice nem o duplo clique fecham o desenho.
+ locationMapDrawState.hover=null;renderLocationMapOverlay();
+}
+function moveLocationMapPolygon(event){
+ if(moveLocationMapEditDrag(event))return;
+ const canvas=event.currentTarget,point=locationMapCanvasPointer(event,canvas);
+ if(locationMapDrawMode){
+  canvas.style.cursor='crosshair';
+  if(locationMapDrawState?.points?.length){locationMapDrawState.hover=point;renderLocationMapOverlay();}
+  return;
+ }
+ const hit=locationMapPolygonHit(point,canvas,locationMapEditIndex>=0?locationMapEditIndex:-1,true);
+ canvas.style.cursor=hit?(locationMapEditIndex>=0?(hit.mode==='vertex'?'crosshair':'move'):'pointer'):'default';
+}
+function onLocationMapPolygonDoubleClick(event){
+ event.preventDefault();
+ const canvas=event.currentTarget,p=locationMapCanvasPointer(event,canvas);
+ // Desfaz o eventual primeiro clique do par antes de tratar a edição.
+ if(locationMapDrawMode&&locationMapLastVertexClick&&locationMapDrawState){
+  const last=locationMapLastVertexClick,pts=locationMapDrawState.points||[];
+  const bounds=canvas.getBoundingClientRect();
+  const distance=Math.hypot((p.x-last.point.x)*bounds.width,(p.y-last.point.y)*bounds.height);
+  if(Date.now()-last.at<1000&&distance<=15&&last.index===pts.length-1){pts.pop();}
+  locationMapLastVertexClick=null;
+ }
+ const hit=locationMapPolygonHit(p,canvas,-1,true);
+ if(!hit){renderLocationMapOverlay();return;}
+ // Duplo clique é reservado a selecionar polígonos existentes, inclusive
+ // quando a ferramenta de criação estava ativa (o rascunho é cancelado).
+ if(locationMapDrawMode)setLocationMapDrawMode(false);
+ locationMapEditIndex=hit.index;locationMapEditDrag=null;
+ renderLocationMapOverlay();
+ status('Edição do polígono ativa: arraste os vértices marcados ou mova o contorno. Clique em Concluir edição para finalizar.');
+}
+document.addEventListener('keydown',event=>{
+ if(!locationMapDrawMode&&locationMapEditIndex<0)return;
+ if(['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName))return;
+ if(event.key==='Enter'){
+  if(locationMapDrawMode){event.preventDefault();finishLocationMapPolygon();}
+  else if(locationMapEditIndex>=0){event.preventDefault();finishLocationMapEditing();}
+ }
+ if(event.key==='Escape'){
+  event.preventDefault();
+  if(locationMapEditIndex>=0)finishLocationMapEditing();
+  else{locationMapDrawState={points:[],hover:null};locationMapLastVertexClick=null;renderLocationMapOverlay();status('Polígono em andamento cancelado.');}
+ }
+});
 function updateEditorLocationMap(){
  const frame=document.getElementById('editorLocationMapFrame'),meta=document.getElementById('editorLocationMapMeta');if(!frame||!meta)return;
  const lat=parseCoordinateValue(data.latitude,'lat'),lng=parseCoordinateValue(data.longitude,'lng');const zoom=locationZoomLevel();
- const indicator=document.getElementById('locationZoomLevel'),less=document.getElementById('locationZoomOut'),more=document.getElementById('locationZoomIn'),refresh=document.getElementById('locationMapRefresh');
- if(indicator)indicator.textContent=`Zoom ${zoom}`;
- if(less)less.disabled=lat===null||lng===null||zoom<=12;
- if(more)more.disabled=lat===null||lng===null||zoom>=19;
- if(refresh)refresh.disabled=lat===null||lng===null;
+ if(locationMapEditIndex>=(data.locationMapShapes||[]).length){locationMapEditIndex=-1;locationMapEditDrag=null;}
+ updateLocationMapModeButtons();
  frame.replaceChildren();
- if(lat===null||lng===null){frame.append(el('div',{class:'location-map-empty',text:'Preencha latitude e longitude para visualizar o mapa com ruas.'}));meta.textContent='';return}
+ if(lat===null||lng===null){frame.append(el('div',{class:'location-map-empty',text:'Preencha latitude e longitude para visualizar o mapa.'}));meta.textContent='';return}
  const valid=data.locationMapSource==='manual'||data.locationMapKey===locationCurrentKey();
- if(data.locationMapDataUrl&&valid){const img=el('img',{src:data.locationMapDataUrl,alt:'Mapa da localização com ruas, zoom '+zoom});img.draggable=false;frame.append(img)}
- else frame.append(el('div',{class:'location-map-empty',text:data.locationMapError?'Não foi possível carregar as ruas. Clique em Atualizar mapa para tentar novamente.':mapPromiseKey===locationCurrentKey()?'Atualizando mapa com ruas...':'Clique em Atualizar mapa para carregar as ruas.'}));
- meta.textContent=`Coordenadas: ${lat.toFixed(6)}°, ${lng.toFixed(6)}° · Zoom: ${zoom}`+(data.locationMapCredit?' · '+data.locationMapCredit:'');
+ if(data.locationMapDataUrl&&valid){
+  const stage=el('div',{class:'location-map-stage',id:'editorLocationMapStage'});
+  const img=el('img',{src:data.locationMapDataUrl,alt:'Mapa da localização, visualização de '+locationMapModeLabel()});img.id='editorLocationMapImage';img.draggable=false;
+  const canvas=document.createElement('canvas');canvas.id='editorLocationMapOverlay';canvas.setAttribute('aria-label','Marcação livre sobre o mapa');
+  canvas.addEventListener('click',beginLocationMapPolygon);
+  canvas.addEventListener('pointerdown',beginLocationMapEditDrag);
+  canvas.addEventListener('pointermove',moveLocationMapPolygon);
+  canvas.addEventListener('pointerup',finishLocationMapEditDrag);
+  canvas.addEventListener('pointercancel',finishLocationMapEditDrag);
+  canvas.addEventListener('dblclick',onLocationMapPolygonDoubleClick);
+  img.onload=()=>{renderLocationMapOverlay();updateLocationMapRenderedAsset(img);renderReport();};
+  stage.append(img,canvas);frame.append(stage);requestAnimationFrame(renderLocationMapOverlay);
+ }else frame.append(el('div',{class:'location-map-empty',text:data.locationMapError?'Falha ao carregar o mapa: '+data.locationMapError+'. Clique em Ruas ou Satélite para tentar novamente.':mapPromiseKey===locationCurrentKey()?'Atualizando mapa...':'Clique em Ruas ou Satélite para carregar a localização.'}));
+ meta.textContent=`Coordenadas: ${lat.toFixed(6)}°, ${lng.toFixed(6)}° · Visualização: ${locationMapMode()==='satellite'?'Satélite (Esri)':'Ruas'}`+(data.locationMapCredit?' · '+data.locationMapCredit:'')+(data.locationMapLabelsStatus?' · '+data.locationMapLabelsStatus:'');
 }
 function locationCurrentKey(){const lat=parseCoordinateValue(data.latitude,'lat'),lng=parseCoordinateValue(data.longitude,'lng');return lat===null||lng===null?'':locationMapSignature(lat,lng)}
 let locationMapRefreshTimer=null,locationMapPromise=null,mapEpoch=0,mapPromiseKey='';
-function locationMapSignature(lat,lng){return `${lat.toFixed(6)},${lng.toFixed(6)}@${locationZoomLevel()}`}
+function locationMapSignature(lat,lng){return `v216:${locationMapMode()}:${lat.toFixed(6)},${lng.toFixed(6)}@${locationZoomLevel()}`}
 function latLngToWorld(lat,lng,zoom){const bounded=Math.max(-85.051129,Math.min(85.051129,lat));const sin=Math.sin(bounded*Math.PI/180);const scale=256*Math.pow(2,zoom);return {x:(lng+180)/360*scale,y:(0.5-Math.log((1+sin)/(1-sin))/(4*Math.PI))*scale}}
-const MAP_PROVIDERS=[
- {id:'osm-fr',name:'OpenStreetMap France',credit:'© OpenStreetMap contributors · OSM France',url:(z,x,y)=>`https://a.tile.openstreetmap.fr/osmfr/${z}/${x}/${y}.png`},
- {id:'osm-hot',name:'OpenStreetMap HOT',credit:'© OpenStreetMap contributors · HOT',url:(z,x,y)=>`https://a.tile.openstreetmap.fr/hot/${z}/${x}/${y}.png`},
-];
+const MAP_PROVIDER_GROUPS={
+ streets:[
+  {id:'osm-fr',name:'OpenStreetMap France',credit:'© OpenStreetMap contributors · OSM France',url:(z,x,y)=>`https://a.tile.openstreetmap.fr/osmfr/${z}/${x}/${y}.png`},
+  {id:'osm-hot',name:'OpenStreetMap HOT',credit:'© OpenStreetMap contributors · HOT',url:(z,x,y)=>`https://a.tile.openstreetmap.fr/hot/${z}/${x}/${y}.png`},
+ ],
+ satellite:[
+  {id:'esri-world-imagery',name:'Esri World Imagery',credit:'Tiles © Esri',url:(z,x,y)=>`https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}`},
+
+ ]
+};
 function loadCrossOriginImage(url,timeoutMs=7500){return new Promise((resolve,reject)=>{
  const image=new Image();image.crossOrigin='anonymous';image.referrerPolicy='strict-origin-when-cross-origin';let settled=false;
  const timeout=setTimeout(()=>finish(false,new Error('Tempo limite excedido')),timeoutMs);
@@ -1040,25 +1395,248 @@ async function mapImageFromFile(file){if(!file.type.match(/^image\/(png|jpeg|web
  const src=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>reject(new Error('Falha ao ler arquivo'));r.readAsDataURL(file)});
  const img=await loadCrossOriginImage(src);const c=document.createElement('canvas'),scale=Math.min(1,1800/Math.max(img.naturalWidth,img.naturalHeight));c.width=Math.max(1,Math.round(img.naturalWidth*scale));c.height=Math.max(1,Math.round(img.naturalHeight*scale));c.getContext('2d').drawImage(img,0,0,c.width,c.height);return c.toDataURL('image/jpeg',0.95)
 }
-async function buildStaticLocationMap(lat,lng,zoom=16,width=720,height=350){
+// Os nomes das vias são desenhados a partir de tags highway/name do OpenStreetMap.
+// Não utilizar a camada gráfica de transporte Esri: ela também inclui números de rodovias
+// e outros símbolos que não podem ser removidos de uma imagem raster transparente.
+// v2.11: nomes das vias no satélite, com fonte Esri e fallback OpenStreetMap. Geometria viária do OpenStreetMap,
+// consultada somente ao carregar/atualizar o mapa (não a cada movimento do mouse).
+// As inscrições são desenhadas na imagem-base antes do marcador central e dos
+// polígonos, preservando a correspondência na prévia, PDF e BKP.
+const SATELLITE_STREET_NAMES_CACHE=new Map();
+function mapWorldToLatLng(x,y,zoom){
+ const scale=256*Math.pow(2,zoom);
+ return {lat:Math.atan(Math.sinh(Math.PI*(1-2*y/scale)))*180/Math.PI,lng:(x/scale*360-180)};
+}
+function satelliteStreetBoundingBox(lat,lng,zoom,width,height){
+ const center=latLngToWorld(lat,lng,zoom),margin=70;
+ const sw=mapWorldToLatLng(center.x-width/2-margin,center.y+height/2+margin,zoom);
+ const ne=mapWorldToLatLng(center.x+width/2+margin,center.y-height/2-margin,zoom);
+ return [sw.lat,sw.lng,ne.lat,ne.lng].map(n=>n.toFixed(7));
+}
+function namedRoadElementsToWays(elements){
+ if(!Array.isArray(elements))return [];
+ // A API oficial envia nós e referências, enquanto Overpass envia geometry diretamente.
+ const nodes=new Map(elements.filter(e=>e.type==='node'&&Number.isFinite(Number(e.lat))&&Number.isFinite(Number(e.lon)))
+  .map(e=>[String(e.id),{lat:Number(e.lat),lng:Number(e.lon)}]));
+ return elements.filter(e=>e.type==='way'&&e.tags?.highway&&typeof e.tags?.name==='string')
+  .map(e=>{
+   const geometry=Array.isArray(e.geometry)?e.geometry.map(p=>({lat:Number(p.lat),lng:Number(p.lon)})):
+    Array.isArray(e.nodes)?e.nodes.map(id=>nodes.get(String(id))).filter(Boolean):[];
+   return {name:String(e.tags.name).trim().slice(0,100),points:geometry.filter(p=>Number.isFinite(p.lat)&&Number.isFinite(p.lng))};
+  })
+  .filter(w=>w.name&&w.points.length>=2&&!/^(?:\d+(?:[-/.]\d+)*|(?:BR|SP|PR|SC|MG|RJ|RS|GO|MT|MS|BA|PE|CE|PA)[-\s]*\d+)$/i.test(w.name))
+  .slice(0,170);
+}
+async function fetchSatelliteStreetNames(lat,lng,zoom,width,height){
+ const bbox=satelliteStreetBoundingBox(lat,lng,zoom,width,height);
+ const key=`${zoom}:${bbox.join(',')}`;
+ const cached=SATELLITE_STREET_NAMES_CACHE.get(key);
+ if(cached&&Date.now()-cached.time<10*60*1000)return cached.items;
+ const query=`[out:json][timeout:14];way["highway"]["name"](${bbox.join(',')});out geom;`;
+ const osmBbox=[bbox[1],bbox[0],bbox[3],bbox[2]].join(',');
+ // Primeiro consultar Overpass e a API oficial em paralelo. Se um serviço
+ // estiver bloqueado por CORS ou sobrecarregado, o outro ainda pode funcionar.
+ const sources=[
+  {name:'Overpass Private.coffee',url:'https://overpass.private.coffee/api/interpreter?data='+encodeURIComponent(query)},
+  {name:'API OpenStreetMap',url:'https://api.openstreetmap.org/api/0.6/map.json?bbox='+osmBbox},
+ ];
+ async function request(source){
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),11000);
+  try{
+   const response=await fetch(source.url,{signal:controller.signal,mode:'cors',cache:'no-store'});
+   if(!response.ok)throw new Error(`HTTP ${response.status}`);
+   const json=await response.json();
+   const items=namedRoadElementsToWays(json.elements);
+   if(!items.length)throw new Error('Nenhuma via com nome cadastrada');
+   return items;
+  }catch(error){console.warn('Nomes das vias:',source.name,error?.message||error);throw error;}
+  finally{clearTimeout(timer)}
+ }
+ let items=[];
+ try{
+  items=await Promise.any(sources.map(request));
+ }catch{
+  try{items=await request({name:'Overpass API.de',url:'https://overpass-api.de/api/interpreter?data='+encodeURIComponent(query)});}
+  catch{items=[]}
+ }
+ if(items.length)SATELLITE_STREET_NAMES_CACHE.set(key,{items,time:Date.now()});
+ return items;
+}
+// Recorta segmentos ao retângulo do mapa, para posicionar os nomes mesmo quando
+// os vértices originais da via estão fora da imagem ou muito distantes.
+function clipMapStreetSegment(a,b,width,height){
+ const margin=12,lowX=margin,lowY=margin,highX=width-margin,highY=height-30;
+ let t0=0,t1=1,dx=b.x-a.x,dy=b.y-a.y;
+ for(const [p,q] of [[-dx,a.x-lowX],[dx,highX-a.x],[-dy,a.y-lowY],[dy,highY-a.y]]){
+  if(Math.abs(p)<1e-8){if(q<0)return null;continue;}
+  const t=q/p;
+  if(p<0){if(t>t1)return null;t0=Math.max(t0,t)}
+  else{if(t<t0)return null;t1=Math.min(t1,t)}
+ }
+ if(t1<t0)return null;
+ return {a:{x:a.x+t0*dx,y:a.y+t0*dy},b:{x:a.x+t1*dx,y:a.y+t1*dy}};
+}
+function drawSatelliteStreetNames(ctx,ways,lat,lng,zoom,width,height){
+ const center=latLngToWorld(lat,lng,zoom),left=center.x-width/2,top=center.y-height/2;
+ const candidates=new Map();
+ ctx.save();ctx.font='600 12px Arial, sans-serif';
+ for(const way of ways){
+  if(!way.name)continue;
+  const pts=way.points.map(p=>{const q=latLngToWorld(p.lat,p.lng,zoom);return {x:q.x-left,y:q.y-top}});
+  let best=null,total=0;
+  for(let i=1;i<pts.length;i++){
+   const a=pts[i-1],b=pts[i],dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy);
+   if(!len)continue;
+   const visible=clipMapStreetSegment(a,b,width,height);
+   if(!visible)continue;
+   const vx=visible.b.x-visible.a.x,vy=visible.b.y-visible.a.y,vlen=Math.hypot(vx,vy);
+   if(vlen<5)continue;
+   const mid={x:(visible.a.x+visible.b.x)/2,y:(visible.a.y+visible.b.y)/2};
+   total+=vlen;
+   const distance=Math.hypot(mid.x-width/2,mid.y-height/2);
+   const score=Math.min(vlen,150)-distance*.08;
+   if(!best||score>best.score){best={mid,angle:Math.atan2(vy,vx),score,len:vlen}};
+  }
+  if(!best||total<8)continue;
+  const prev=candidates.get(way.name.toLocaleLowerCase('pt-BR'));
+  const quality=best.score+Math.min(total,350)*.10;
+  if(!prev||prev.quality<quality)candidates.set(way.name.toLocaleLowerCase('pt-BR'),{...best,name:way.name,quality});
+ }
+ const accepted=[];
+ const ordered=[...candidates.values()].sort((a,b)=>b.quality-a.quality);
+ for(const item of ordered){
+  let fontSize=item.name.length>27?10:item.name.length>20?11:12;
+  ctx.font=`600 ${fontSize}px Arial, sans-serif`;
+  const w=ctx.measureText(item.name).width;
+  if(w>width*.67)continue;
+  let x=Math.max(w/2+12,Math.min(width-w/2-12,item.mid.x));
+  let y=Math.max(20,Math.min(height-39,item.mid.y));
+  // Não descartar o nome da rua que atravessa o próprio marcador central.
+  // Testar posições ao longo da via até encontrar uma distância legível.
+  if(Math.hypot(x-width/2,y-height/2)<38){
+   const ux=Math.cos(item.angle),uy=Math.sin(item.angle);
+   const options=[48,-48,75,-75].map(dist=>({
+    x:Math.max(w/2+12,Math.min(width-w/2-12,x+ux*dist)),
+    y:Math.max(20,Math.min(height-39,y+uy*dist))
+   }));
+   const alternate=options.find(p=>Math.hypot(p.x-width/2,p.y-height/2)>=38);
+   if(alternate){x=alternate.x;y=alternate.y;}
+   else{ // Em vias curtas, deslocamento lateral moderado é preferível à omissão.
+    x=Math.max(w/2+12,Math.min(width-w/2-12,x-Math.sin(item.angle)*38));
+    y=Math.max(20,Math.min(height-39,y+Math.cos(item.angle)*38));
+   }
+  }
+  if(accepted.some(p=>Math.abs(p.x-x)<Math.min(94,(p.w+w)*.51)&&Math.abs(p.y-y)<21))continue;
+  let angle=item.angle;
+  if(angle>Math.PI/2)angle-=Math.PI;
+  if(angle< -Math.PI/2)angle+=Math.PI;
+  ctx.save();ctx.translate(x,y);ctx.rotate(angle);
+  ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';
+  ctx.lineWidth=3.8;ctx.strokeStyle='rgba(0,0,0,.90)';ctx.fillStyle='#ffffff';
+  ctx.font=`600 ${fontSize}px Arial, sans-serif`;
+  ctx.strokeText(item.name,0,0);ctx.fillText(item.name,0,0);
+  ctx.restore();
+  accepted.push({x,y,w});
+  if(accepted.length>=10)break;
+ }
+ ctx.restore();
+ return accepted.length;
+}
+// A Esri retorna uma imagem PNG cinza com "Map data not yet available" e HTTP 200
+// quando um bloco não dispõe de fotografia em alta resolução. Um onload não basta.
+function isUnavailableSatelliteTile(image){
+ const sample=document.createElement('canvas');sample.width=48;sample.height=48;
+ const context=sample.getContext('2d',{willReadFrequently:true});
+ context.drawImage(image,0,0,48,48);
+ const pixels=context.getImageData(0,0,48,48).data;
+ let missingGrey=0,checked=0;
+ // Apenas a região interna: créditos e textos brancos nos cantos não atrapalham.
+ for(let y=4;y<44;y+=2)for(let x=4;x<44;x+=2){
+  const i=(y*48+x)*4,r=pixels[i],g=pixels[i+1],b=pixels[i+2];
+  checked++;
+  if(r>=195&&r<=213&&Math.abs(r-g)<=6&&Math.abs(g-b)<=6)missingGrey++;
+ }
+ return checked>0&&missingGrey/checked>0.64;
+}
+// Não reduzir o zoom VISUAL. Para cada bloco sem dados, usar o bloco pai
+// com imagem real e ampliar somente a parte correspondente à mesma região.
+async function loadAvailableSatelliteTile(provider,requestedZoom,requestX,requestY,cache){
+ for(let level=requestedZoom;level>=12;level--){
+  const delta=requestedZoom-level,divider=Math.pow(2,delta);
+  const x=Math.floor(requestX/divider),y=Math.floor(requestY/divider),key=`${level}/${x}/${y}`;
+  if(!cache.has(key))cache.set(key,(async()=>{
+   try{
+    const image=await loadCrossOriginImage(provider.url(level,x,y));
+    return provider.id==='esri-world-imagery'&&isUnavailableSatelliteTile(image)?null:image;
+   }catch(error){return null;}
+  })());
+  const image=await cache.get(key);
+  if(image)return {image,level,divider,offsetX:requestX-x*divider,offsetY:requestY-y*divider};
+ }
+ throw new Error('Não há imagens de satélite disponíveis nesta área, mesmo em resoluções inferiores.');
+}
+async function buildStaticLocationMap(lat,lng,zoom=18,width=720,height=350){
  const world=latLngToWorld(lat,lng,zoom),left=world.x-width/2,top=world.y-height/2,maxTile=Math.pow(2,zoom);
  const coords=[];for(let x=Math.floor(left/256);x<=Math.floor((left+width-1)/256);x++)for(let y=Math.floor(top/256);y<=Math.floor((top+height-1)/256);y++)if(y>=0&&y<maxTile)coords.push({x,y,wrapped:((x%maxTile)+maxTile)%maxTile});
- for(const provider of MAP_PROVIDERS){
+ const satellite=locationMapMode()==='satellite';
+ const providers=MAP_PROVIDER_GROUPS[locationMapMode()]||MAP_PROVIDER_GROUPS.streets;
+
+ for(const provider of providers){
   try{
-   // Se qualquer imagem falhar, descartar a tentativa inteira para não salvar mapas incompletos.
-   const tiles=await Promise.all(coords.map(t=>loadCrossOriginImage(provider.url(zoom,t.wrapped,t.y))));
-   const c=document.createElement('canvas');c.width=width;c.height=height;const ctx=c.getContext('2d');ctx.fillStyle='#eef4f8';ctx.fillRect(0,0,width,height);
-   coords.forEach((t,i)=>ctx.drawImage(tiles[i],Math.round(t.x*256-left),Math.round(t.y*256-top),256,256));
+   const cache=new Map();
+   const tiles=await Promise.all(coords.map(t=>satellite?
+    loadAvailableSatelliteTile(provider,zoom,t.wrapped,t.y,cache):
+    loadCrossOriginImage(provider.url(zoom,t.wrapped,t.y)).then(image=>({image,level:zoom,divider:1,offsetX:0,offsetY:0}))));
+   const c=document.createElement('canvas');c.width=width;c.height=height;
+   const ctx=c.getContext('2d');ctx.fillStyle='#eef4f8';ctx.fillRect(0,0,width,height);
+   ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+   coords.forEach((t,i)=>{
+    const tile=tiles[i],image=tile.image,scale=tile.divider;
+    const cropW=image.naturalWidth/scale,cropH=image.naturalHeight/scale;
+    const srcX=tile.offsetX*cropW,srcY=tile.offsetY*cropH;
+    ctx.drawImage(image,srcX,srcY,cropW,cropH,Math.round(t.x*256-left),Math.round(t.y*256-top),256,256);
+   });
+   if(satellite){const fallbackLevels=zoom-Math.min(...tiles.map(tile=>tile.level));sharpenSatelliteMap(c,fallbackLevels);}
+   let labelSource='';
+   if(satellite){
+    // Apenas nomes das vias cadastrados no OSM, sem números de imóveis,
+    // identificadores de rodovias nem mosaicos gráficos de transporte.
+    const ways=await fetchSatelliteStreetNames(lat,lng,zoom,width,height);
+    if(drawSatelliteStreetNames(ctx,ways,lat,lng,zoom,width,height)>0)labelSource='OpenStreetMap';
+   }
    const px=width/2,py=height/2;ctx.beginPath();ctx.arc(px,py,8,0,2*Math.PI);ctx.fillStyle='#d92d20';ctx.fill();ctx.lineWidth=3;ctx.strokeStyle='#fff';ctx.stroke();
-   ctx.fillStyle='rgba(255,255,255,.92)';ctx.fillRect(7,height-24,Math.min(width-14,320),20);ctx.font='12px Arial';ctx.fillStyle='#263c4d';ctx.fillText(provider.credit,13,height-9);
-   return {src:c.toDataURL('image/jpeg',.94),provider:provider.name,credit:provider.credit};
+   const minLevel=Math.min(...tiles.map(tile=>tile.level));
+   const credit=provider.credit+(satellite&&minLevel<zoom?` · imagem disponível no nível ${minLevel} (enquadramento 18)`:'')+(labelSource==='OpenStreetMap'?' · Vias © OpenStreetMap contributors':'');
+   ctx.fillStyle='rgba(255,255,255,.92)';ctx.fillRect(7,height-24,Math.min(width-14,520),20);ctx.font='12px Arial';ctx.fillStyle='#263c4d';ctx.fillText(credit,13,height-9,width-26);
+   return {src:c.toDataURL('image/jpeg',.97),provider:provider.name,credit,labelsStatus:satellite?(labelSource?'Nomes de vias: '+labelSource:'Nomes de vias indisponíveis — clique em Satélite para tentar novamente.'):''};
   }catch(err){console.warn('Mapa:',provider.name,err?.message||err)}
  }
- throw new Error('Não foi possível carregar o mapa com ruas.');
+ throw new Error(satellite?'Não foi possível obter imagens de satélite para esta localização.':'Não foi possível carregar o mapa com ruas.');
+}
+// Realce conservador de contornos sobre a composição raster do satélite.
+// Não cria detalhes inexistentes nas imagens em resolução inferior.
+function sharpenSatelliteMap(canvas,fallbackLevels=0){
+ const ctx=canvas.getContext('2d',{willReadFrequently:true}),w=canvas.width,h=canvas.height;
+ if(w<3||h<3)return;
+ const frame=ctx.getImageData(0,0,w,h),src=frame.data,dst=new Uint8ClampedArray(src);
+ const strength=fallbackLevels>2?0.33:fallbackLevels>0?0.43:0.30, row=w*4;
+ for(let y=1;y<h-1;y++){
+  for(let x=1;x<w-1;x++){
+   const i=(y*w+x)*4;
+   for(let ch=0;ch<3;ch++){
+    const mid=src[i+ch];
+    const blur=(mid*4+src[i-4+ch]+src[i+4+ch]+src[i-row+ch]+src[i+row+ch])/8;
+    const delta=mid-blur;
+    if(Math.abs(delta)<3)continue;
+    dst[i+ch]=Math.max(0,Math.min(255,Math.round(mid+strength*delta)));
+   }
+  }
+ }
+ frame.data.set(dst);ctx.putImageData(frame,0,0);
 }
 function clearLocationMapCache(force=false){
  if(data.locationMapSource==='manual'&&!force)return;
- mapEpoch++;data.locationMapDataUrl='';data.locationMapKey='';data.locationMapSource='';data.locationMapCredit='';data.locationMapError='';
+ mapEpoch++;data.locationMapDataUrl='';data.locationMapKey='';data.locationMapSource='';data.locationMapCredit='';data.locationMapError='';data.locationMapRenderedUrl='';data.locationMapLabelsStatus='';
 }
 async function ensureLocationMapAsset(force=false){
  const lat=parseCoordinateValue(data.latitude,'lat'),lng=parseCoordinateValue(data.longitude,'lng');if(lat===null||lng===null)return '';
@@ -1071,16 +1649,17 @@ async function ensureLocationMapAsset(force=false){
  locationMapPromise=(async()=>{try{
    const result=await buildStaticLocationMap(lat,lng,zoom);
    if(version!==mapEpoch||locationCurrentKey()!==key)return '';
-   data.locationMapDataUrl=result.src;data.locationMapKey=key;data.locationMapSource='automatic';data.locationMapCredit=result.credit;data.locationMapError='';return result.src;
-  }catch(e){if(version===mapEpoch){data.locationMapError=String(e.message||e);data.locationMapKey=key;data.locationMapDataUrl='';}return ''}
+   data.locationMapDataUrl=result.src;data.locationMapKey=key;data.locationMapSource='automatic';data.locationMapCredit=result.credit;data.locationMapError='';data.locationMapRenderedUrl='';data.locationMapLabelsStatus=result.labelsStatus||'';return result.src;
+  }catch(e){if(version===mapEpoch){data.locationMapError=String(e.message||e);data.locationMapKey=key;data.locationMapDataUrl='';data.locationMapRenderedUrl='';}return ''}
   finally{if(version===mapEpoch){updateEditorLocationMap();renderReport()}if(mapPromiseKey===key){locationMapPromise=null;mapPromiseKey='';}}
  })();return locationMapPromise;
 }
 function scheduleLocationMapRefresh(force=false){clearTimeout(locationMapRefreshTimer);if(!locationCurrentKey())return;locationMapRefreshTimer=setTimeout(()=>{ensureLocationMapAsset(force)},850)}
 function reportLocationMapHTML(){
  const lat=parseCoordinateValue(data.latitude,'lat'),lng=parseCoordinateValue(data.longitude,'lng');if(lat===null||lng===null)return '';
- const src=data.locationMapDataUrl||'',key=locationMapSignature(lat,lng),manual=data.locationMapSource==='manual';
- const caption=`Mapa de localização do imóvel — ${lat.toFixed(6)}°, ${lng.toFixed(6)}° · Zoom ${locationZoomLevel()}`;
+ const src=(data.locationMapRenderedUrl||data.locationMapDataUrl||''),key=locationMapSignature(lat,lng),manual=data.locationMapSource==='manual';
+ const vis=locationMapMode()==='satellite'?'visualização de satélite':'visualização de ruas';
+ const caption=`Mapa de localização do imóvel — ${vis} — ${lat.toFixed(6)}°, ${lng.toFixed(6)}° · Zoom ${locationZoomLevel()}`;
  if(src&&(manual||data.locationMapKey===key))return `<figure class="report-map-figure"><img class="r-img report-map-image" src="${src}" alt="${esc(caption)}"><figcaption class="caption">${esc(caption)}${data.locationMapCredit?' · '+esc(data.locationMapCredit):''}</figcaption></figure>`;
  return '';
 }
@@ -1205,13 +1784,37 @@ function enablePhotoDragOrdering(card,item){
   if(reorderPhotoWithinGroup(source,item,after)){renderEditor();renderReport();status('Ordem das imagens atualizada neste quadro.')}
  });
 }
-function editorRow(type,item,index,group){const div=el('div',{class:'repeat-item'});const h=el('div',{class:'repeat-head'});h.append(el('span',{text:(type==='photos'?'Imagem':type==='summary'?'Linha':'Registro')+' '+(index+1)}));const rm=el('button',{class:'remove',type:'button',text:'Excluir'});rm.onclick=()=>{if(type==='photos')data.fotos.splice(data.fotos.indexOf(item),1);else data[type==='documents'?'documentos':type==='areas'?'areas':'resumo'].splice(index,1);renderEditor();renderReport()};if(type==='photos'){for(const [delta,buttonText] of [[-1,'↑ Mover'],[1,'↓ Mover']]){const shift=el('button',{class:'small-btn',type:'button',text:buttonText});shift.style.cssText='margin-left:5px;padding:4px 7px;font-size:11px';const subset=data.fotos.filter(x=>x.group===item.group),loc=subset.indexOf(item);shift.disabled=loc+delta<0||loc+delta>=subset.length;shift.onclick=()=>{const neighbor=subset[loc+delta],a=data.fotos.indexOf(item),b=data.fotos.indexOf(neighbor);if(a<0||b<0)return;[data.fotos[a],data.fotos[b]]=[data.fotos[b],data.fotos[a]];renderEditor();renderReport()};h.append(shift)}}h.append(rm);div.append(h);const g=el('div',{class:'repeat-fields'});let keys=[],labels=[];if(type==='documents'){keys=['nome','descricao'];labels=['Documentação','Descrição']}if(type==='summary'){keys=['rotulo','valor'];labels=['Indicador','Valor']}if(type==='photos'){keys=['legenda','fonte','anotacoes'];labels=['Legenda','Fonte / data','Anotações da imagem']}
+function photoUsesMosaic(photo,group=photo?.group){
+ return !!photo&&((group==='galeria'&&!['pagina','manual','largura'].includes(photo.dimensionamento))||photo.dimensionamento==='mosaico');
+}
+function mosaicCaptionSettings(group){
+ data.legendasMosaico??={};
+ const saved=data.legendasMosaico[group];
+ if(!saved||typeof saved!=='object'||Array.isArray(saved))data.legendasMosaico[group]={ativa:false,texto:''};
+ return data.legendasMosaico[group];
+}
+function mosaicCaptionEditor(group){
+ const option=mosaicCaptionSettings(group);
+ const block=el('div',{class:'mosaic-caption-editor'});block.dataset.mosaicCaptionGroup=group;
+ const label=el('label',{class:'mosaic-caption-toggle'});
+ const check=el('input',{type:'checkbox','aria-label':'Legenda única para todas as fotos do agrupamento'});
+ check.checked=option.ativa===true;
+ label.append(check,el('span',{text:'Legenda única para todas as fotos do agrupamento'}));
+ const help=el('p',{class:'mosaic-caption-help',text:'Quando marcada, os campos “Legenda” e “Fonte / data” da primeira foto do agrupamento são repetidos abaixo de cada foto do mosaico.'});
+ help.hidden=!check.checked;
+ check.onchange=()=>{option.ativa=check.checked;help.hidden=!check.checked;renderReport()};
+ block.append(label,help);
+ return block;
+}
+function editorRow(type,item,index,group){const div=el('div',{class:'repeat-item'});div.dataset.recordType=type;div.dataset.recordIndex=String(index);if(type==='photos')div.dataset.photoIndex=String(data.fotos.indexOf(item));const h=el('div',{class:'repeat-head'});h.append(el('span',{text:(type==='photos'?'Imagem':type==='summary'?'Linha':'Registro')+' '+(index+1)}));const rm=el('button',{class:'remove',type:'button',text:'Excluir'});rm.onclick=()=>{if(type==='photos')data.fotos.splice(data.fotos.indexOf(item),1);else data[type==='documents'?'documentos':type==='areas'?'areas':'resumo'].splice(index,1);renderEditor();renderReport()};if(type==='photos'){for(const [delta,buttonText] of [[-1,'↑ Mover'],[1,'↓ Mover']]){const shift=el('button',{class:'small-btn',type:'button',text:buttonText});shift.style.cssText='margin-left:5px;padding:4px 7px;font-size:11px';const subset=data.fotos.filter(x=>x.group===item.group),loc=subset.indexOf(item);shift.disabled=loc+delta<0||loc+delta>=subset.length;shift.onclick=()=>{const neighbor=subset[loc+delta],a=data.fotos.indexOf(item),b=data.fotos.indexOf(neighbor);if(a<0||b<0)return;[data.fotos[a],data.fotos[b]]=[data.fotos[b],data.fotos[a]];renderEditor();renderReport()};h.append(shift)}}h.append(rm);div.append(h);const g=el('div',{class:'repeat-fields'});let keys=[],labels=[];if(type==='documents'){keys=['nome','descricao'];labels=['Documentação','Descrição']}if(type==='summary'){keys=['rotulo','valor'];labels=['Indicador','Valor']}if(type==='photos'){keys=['legenda','fonte','anotacoes'];labels=['Legenda','Fonte / data','Anotações da imagem']}
 keys.forEach((k,i)=>{const f=field(k,labels[i],type==='documents'?(k==='nome'?'document-select':'textarea'):(k==='anotacoes'?'textarea':'text'),item);if(type==='summary'&&k==='valor'&&[SUMMARY_LABELS[0],SUMMARY_LABELS[22],SUMMARY_LABELS[19],SUMMARY_LABELS[16]].includes(item.rotulo)){const control=f.querySelector('input');if(control){control.readOnly=true;control.title='Preenchimento automático com os dados dos itens 2 e 6';control.style.background='#e8eff4'}}g.append(f)});
 if(type==='photos'){enablePhotoDragOrdering(div,item);const upload=el('input',{type:'file',accept:'image/*',class:'photo-upload'});upload.onchange=async()=>{const f=upload.files&&upload.files[0];if(!f)return;if(f.size>12*1024*1024){alert('Imagem muito grande. Escolha imagem de até 12 MB.');return}try{item.src=await compressImage(f);renderReport();renderEditor()}catch(e){alert('Falha ao carregar imagem: '+e.message)}};const imgbox=el('div',{class:'full'});imgbox.append(el('label',{text:'Imagem'}),upload);if(item.src){const im=el('img',{src:item.src,alt:'Foto anexada'});im.style.cssText='max-width:100%;max-height:110px;object-fit:contain;margin-top:5px;border:1px solid #dbe4ea;border-radius:5px';imgbox.append(im);const edit=el('button',{type:'button',class:'image-edit-btn',text:'✎ Editar figura'});edit.onclick=()=>openImageEditor(item);imgbox.append(edit)}g.append(imgbox);
  const sizeLabel=el('label',{text:'Dimensionamento da imagem na folha A4'});
  const sizeSelect=el('select',{'aria-label':'Dimensionamento da imagem'});
- [['auto','Automático (ajustar ao espaço disponível)'],['largura','Ocupar a largura útil da folha'],['pagina','Figura sozinha na página A4 (ampliar para caber)'],['manual','Tamanho pela porcentagem'],['mosaico','Mosaico (duas fotos por linha, como o registro complementar)']].forEach(([val,label])=>sizeSelect.append(el('option',{value:val,text:label})));
- sizeSelect.value=(item.group==='galeria'&&(!item.dimensionamento||item.dimensionamento==='auto'))?'mosaico':(['auto','largura','pagina','manual','mosaico'].includes(item.dimensionamento)?item.dimensionamento:'auto');
+ [['auto','Automático (ajustar ao espaço disponível)'],['pagina','Figura sozinha na página A4 (ampliar para caber)'],['manual','Tamanho pela porcentagem'],['mosaico','Mosaico (duas fotos por linha, como o registro complementar)']].forEach(([val,label])=>sizeSelect.append(el('option',{value:val,text:label})));
+ // Converter dimensionamento legado 'largura' para o padrão atual.
+ if(item.dimensionamento==='largura')item.dimensionamento='auto';
+ sizeSelect.value=(item.group==='galeria'&&(!item.dimensionamento||item.dimensionamento==='auto'))?'mosaico':(['auto','pagina','manual','mosaico'].includes(item.dimensionamento)?item.dimensionamento:'auto');
  // Galeria legada continua em mosaico, sem mudar os backups anteriores.
  const sizeBox=el('div',{class:'full'});sizeBox.append(sizeLabel,sizeSelect);
  const percentBox=el('div',{class:'photo-manual-dimensions'});
@@ -1233,8 +1836,17 @@ if(type==='photos'){enablePhotoDragOrdering(div,item);const upload=el('input',{t
  };
  percentInput.oninput=()=>{const val=Number(percentInput.value);if(Number.isFinite(val)&&val>=10&&val<=Number(percentInput.max)){item.porcentagemImagem=val;renderReport()}};
  percentBox.append(percentLabel,percentInput,percentHelp);
- sizeSelect.onchange=()=>{item.dimensionamento=sizeSelect.value;showPercent();renderReport()};
- showPercent();sizeBox.append(percentBox);g.append(sizeBox);
+ sizeSelect.onchange=()=>{
+  const wasMosaic=photoUsesMosaic(item,item.group);
+  item.dimensionamento=sizeSelect.value;showPercent();
+  if(wasMosaic!==photoUsesMosaic(item,item.group))renderEditor();
+  renderReport();
+ };
+ showPercent();sizeBox.append(percentBox);
+ if(photoUsesMosaic(item,item.group)&&data.fotos.find(x=>x.group===item.group&&photoUsesMosaic(x,x.group))===item){
+  sizeBox.append(mosaicCaptionEditor(item.group));
+ }
+ g.append(sizeBox);
  const alignLabel=el('label',{text:'Alinhamento da imagem'});
  const alignSelect=el('select',{'aria-label':'Alinhamento da imagem'});
  [['centro','Centralizada'],['esquerda','À esquerda'],['direita','À direita']].forEach(([value,text])=>alignSelect.append(el('option',{value,text})));
@@ -1243,12 +1855,56 @@ if(type==='photos'){enablePhotoDragOrdering(div,item);const upload=el('input',{t
  const alignBox=el('div',{class:'full'});alignBox.append(alignLabel,alignSelect);g.append(alignBox);
  }div.append(g);return div}
 
+function areaOciosaEditor(){
+ syncAreaOciosaRows();
+ const panel=el('section',{class:'area-ociosa-panel wide'});panel.id='areaOciosaEditorPanel';
+ panel.append(el('div',{class:'repeat-head',text:'Ocupação por pavimento'}));
+ const actions=el('div',{class:'area-actions'});
+ const add=el('button',{type:'button',class:'small-btn',text:'+ Adicionar coluna de área ociosa'});
+ add.onclick=()=>{data.areaOciosaColunas.push({id:'oc'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),titulo:'Nova área ociosa'});renderEditor();renderReport()};
+ actions.append(add);panel.append(actions);
+ const wrap=el('div',{class:'area-table-wrap'});
+ const table=el('table',{class:'area-edit-table area-ociosa-edit-table'}),head=el('thead'),titles=el('tr');
+ titles.append(el('th',{text:'Pavimento'}));
+ (data.areaOciosaColunas||[]).forEach((c,i)=>{
+  const th=el('th');const title=el('input',{type:'text',placeholder:'Título da coluna','aria-label':'Título da coluna ociosa '+(i+1)});
+  title.value=c.titulo;title.oninput=()=>{c.titulo=title.value;preserveEditScroll(renderReport)};th.append(title);
+  const remove=el('button',{type:'button',class:'remove',text:'Remover coluna'});
+  remove.onclick=()=>{if(!confirm('Excluir esta coluna de área ociosa e seus valores?'))return;data.areaOciosaColunas.splice(i,1);renderEditor();renderReport()};
+  th.append(remove);titles.append(th);
+ });head.append(titles);table.append(head);
+ const body=el('tbody'),totals=[];
+ function entry(value,commit){
+  const input=el('input',{type:'text',inputmode:'decimal',placeholder:'0,00'});input.value=value||'';
+  const changed=()=>{commit(input.value);for(const x of totals)if(!Object.prototype.hasOwnProperty.call(data.areaOciosaTotaisEditados,x.column.id))x.input.value=areaOciosaTotal(x.column);preserveEditScroll(renderReport)};
+  input.oninput=()=>{const value=normalizeDecimalInput(input.value);if(value!==input.value){const pos=input.selectionStart;input.value=value;input.setSelectionRange(Math.min(pos,value.length),Math.min(pos,value.length))}changed()};
+  attachAreaMask(input,changed);return input;
+ }
+ (data.areas||[]).forEach((a,i)=>{
+  const row=el('tr');row.dataset.areaOciosaIndex=String(i);row.append(el('td',{text:a.pavimento||'Pavimento '+(i+1)}));
+  for(const c of data.areaOciosaColunas){const td=el('td');td.append(entry(data.areaOciosaValores[i]?.valores?.[c.id],value=>{data.areaOciosaValores[i].valores[c.id]=value}));row.append(td)}
+  body.append(row);
+ });
+ const total=el('tr',{class:'area-totals'});total.append(el('th',{text:'Área ociosa total'}));
+ for(const c of data.areaOciosaColunas){const td=el('td'),input=el('input',{type:'text',inputmode:'decimal','aria-label':'Total de área ociosa '+c.titulo});
+  input.value=displayAreaOciosaTotal(c);input.title='Soma automática dos pavimentos; também permite edição manual.';
+  const assign=value=>{data.areaOciosaTotaisEditados[c.id]=value;preserveEditScroll(renderReport)};
+  input.oninput=()=>{const value=normalizeDecimalInput(input.value);if(input.value!==value)input.value=value;assign(input.value)};
+  attachAreaMask(input,assign);
+  const reset=el('button',{type:'button',class:'small-btn',text:'↻ Recalcular'});reset.style.cssText='margin-top:4px;padding:3px 6px;font-size:10px';reset.onclick=()=>{delete data.areaOciosaTotaisEditados[c.id];input.value=areaOciosaTotal(c);preserveEditScroll(renderReport)};
+  td.append(input,reset);total.append(td);totals.push({column:c,input});
+ }
+ body.append(total);table.append(body);wrap.append(table);panel.append(wrap);
+ panel.append(el('p',{class:'mini',text:'Linhas vinculadas à quantidade de pavimentos acima. As áreas são informadas em m²; a última linha soma os pavimentos e permite correção manual.'}));
+ return panel;
+}
+
 function areaEditor(){
  const container=el('div',{class:'wide area-editor'});
  const top=el('div',{class:'area-actions'}), count=el('div');
  count.append(el('label',{text:'Quantidade de pavimentos'}));
  const num=el('input',{type:'number',min:'0',max:'100',step:'1'});num.value=data.areas.length;num.style.maxWidth='125px';
- num.onchange=()=>{const n=Number(num.value);if(!Number.isInteger(n)||n<0||n>100){alert('Informe de 0 a 100 pavimentos.');num.value=data.areas.length;return}while(data.areas.length<n)data.areas.push(makeAreaRow(data.areas.length));data.areas.length=n;data.qtdPavimentos=n;renderEditor();renderReport()};count.append(num);
+ num.onchange=()=>{const n=Number(num.value);if(!Number.isInteger(n)||n<0||n>100){alert('Informe de 0 a 100 pavimentos.');num.value=data.areas.length;return}while(data.areas.length<n)data.areas.push(makeAreaRow(data.areas.length));data.areas.length=n;data.qtdPavimentos=n;queueMicrotask(()=>{renderEditor();renderReport()})};count.append(num);
  top.append(count);
  const add=el('button',{class:'small-btn',type:'button',text:'+ Adicionar coluna de área'});add.onclick=()=>{const id='a'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);data.areaColunas.push({id,titulo:'Nova área'});renderEditor();renderReport()};top.append(add);container.append(top);
  const scroll=el('div',{class:'area-table-wrap'}),table=el('table',{class:'area-edit-table'}),thead=el('thead'),tr=el('tr');
@@ -1262,7 +1918,7 @@ function areaEditor(){
  attachAreaMask(input,commit);return input;
 }
  const totals=[];
- (data.areas||[]).forEach(a=>{const r=el('tr');const name=el('input',{type:'text',placeholder:'Nome do pavimento'});name.value=a.pavimento;name.oninput=()=>{a.pavimento=name.value;preserveEditScroll(renderReport)};const one=el('td');one.append(name);r.append(one);const occ=el('select');OCCUPATION_OPTIONS.forEach(o=>{const option=el('option',{value:o,text:o});occ.append(option)});occ.value=a.ocupacao||'Banco do Brasil';occ.onchange=()=>{a.ocupacao=occ.value;preserveEditScroll(renderReport)};const two=el('td');two.append(occ);r.append(two);(data.areaColunas||[]).forEach(c=>{const td=el('td');td.append(entry(a.valores?.[c.id],value=>{a.valores??={};a.valores[c.id]=value}));r.append(td)});body.append(r)});
+ (data.areas||[]).forEach(a=>{const r=el('tr');const name=el('input',{type:'text',placeholder:'Nome do pavimento'});name.value=a.pavimento;name.oninput=()=>{a.pavimento=name.value;const i=data.areas.indexOf(a);const second=document.querySelector('#areaOciosaEditorPanel tr[data-area-ociosa-index="'+i+'"] td:first-child');if(second)second.textContent=name.value;preserveEditScroll(renderReport)};const one=el('td');one.append(name);r.append(one);const occ=el('select');OCCUPATION_OPTIONS.forEach(o=>{const option=el('option',{value:o,text:o});occ.append(option)});occ.value=a.ocupacao||'Banco do Brasil';occ.onchange=()=>{a.ocupacao=occ.value;preserveEditScroll(renderReport)};const two=el('td');two.append(occ);r.append(two);(data.areaColunas||[]).forEach(c=>{const td=el('td');td.append(entry(a.valores?.[c.id],value=>{a.valores??={};a.valores[c.id]=value}));r.append(td)});body.append(r)});
  const sum=el('tr',{class:'area-totals'});sum.append(el('th',{text:'Construída total'}),el('td',{text:'Calculado / editável'}));(data.areaColunas||[]).forEach(c=>{const cell=el('td');const input=el('input',{type:'text',inputmode:'decimal','aria-label':'Total editável '+c.titulo});input.value=displayAreaTotal(c)||'';input.title='Total calculado automaticamente. Altere para definir um valor manual.';input.oninput=()=>{const next=normalizeDecimalInput(input.value);if(next!==input.value)input.value=next;data.areaTotaisEditados??={};data.areaTotaisEditados[c.id]=input.value;preserveEditScroll(renderReport)};
  attachAreaMask(input,v=>{data.areaTotaisEditados??={};data.areaTotaisEditados[c.id]=v;preserveEditScroll(renderReport)});const reset=el('button',{type:'button',class:'small-btn',text:'↻ Recalcular'});reset.style.cssText='margin-top:4px;padding:3px 6px;font-size:10px';reset.title='Remover a edição manual e usar a soma dos pavimentos';reset.onclick=()=>{delete data.areaTotaisEditados?.[c.id];input.value=areaTotal(c)||'';renderReport()};cell.append(input,reset);sum.append(cell);totals.push({col:c,input})});body.append(sum);
  const ground=el('tr');ground.append(el('th',{text:'Terreno'}),el('td',{text:'Área do terreno'}));(data.areaColunas||[]).forEach(c=>{const td=el('td');td.append(entry(data.areaTerreno?.[c.id],value=>{data.areaTerreno??={};data.areaTerreno[c.id]=value}));ground.append(td)});body.append(ground);table.append(body);scroll.append(table);container.append(scroll);
@@ -1298,11 +1954,11 @@ function benfeitoriasEditor(){
  data.benfeitoriasRegistros??=[];
  data.benfeitoriasRegistros.forEach((record,i)=>{
   record.id??=makeObraId();
-  const part=el('div',{class:'repeat-item obra-record'}),head=el('div',{class:'repeat-head'});
+  const part=el('div',{class:'repeat-item obra-record'}),head=el('div',{class:'repeat-head'});part.dataset.obraRecordId=record.id;
   head.append(el('span',{text:'Registro '+(i+1)}));
   const remove=el('button',{class:'remove',type:'button',text:'Excluir registro'});
   remove.onclick=()=>{data.fotos=data.fotos.filter(f=>f.group!=='benfeitoria-subitem-'+record.id);data.benfeitoriasRegistros.splice(i,1);renderEditor();renderReport()};
-  head.append(remove);part.append(head);
+  head.append(remove);part.dataset.benfeitoriaRecordId=record.id;part.append(head);
   const fields=el('div',{class:'repeat-fields'});
   fields.append(field('controle','Número de controle (letras, números e símbolos)','text',record));
   const content=field('informacao','Informação','textarea',record);content.classList.add('full');fields.append(content);
@@ -1386,7 +2042,8 @@ function renderResponsaveisEditor(){
  const panel=el('details',{class:'responsaveis-panel'});
  panel.open=responsaveisOpenState;
  panel.addEventListener('toggle',()=>{if(panel.isConnected)responsaveisOpenState=panel.open});
- panel.append(el('summary',{class:'responsaveis-title',text:'Responsáveis pelo parecer'}));
+ const tituloResponsaveis=el('summary',{class:'responsaveis-title',text:'Responsáveis pelo parecer'});
+ tituloResponsaveis.append(makeItemStatusLight('responsaveis','Responsáveis pelo parecer'));panel.append(tituloResponsaveis);
  const groups=el('div',{class:'responsaveis-groups'});
  const matriculasLista=el('datalist',{id:'sugestoesMatriculas'});
  const nomesLista=el('datalist',{id:'sugestoesNomes'});
@@ -1437,11 +2094,36 @@ function renderResponsaveisEditor(){
  mount.append(panel);
 }
 const groupOpenState={};
+const ITEM_LIGHT_COLORS=['vermelho','amarelo','verde','azul'];
+function makeItemStatusLight(groupIndex,groupTitle){
+ const key=String(groupIndex);
+ const button=el('button',{type:'button',class:'item-status-lamp'});
+ function syncLight(){
+  const cor=ITEM_LIGHT_COLORS.includes(data.indicadoresItens?.[key])?data.indicadoresItens[key]:'vermelho';
+  const proxima=ITEM_LIGHT_COLORS[(ITEM_LIGHT_COLORS.indexOf(cor)+1)%ITEM_LIGHT_COLORS.length];
+  button.dataset.status=cor;
+  button.setAttribute('aria-label',`Indicador do item ${groupTitle}: ${cor}. Clique para mudar para ${proxima}.`);
+  button.title=`Indicador: ${cor}. Clique para mudar para ${proxima}.`;
+ }
+ button.addEventListener('click',event=>{
+  // Um clique na luz não deve recolher/expandir o título de <details>.
+  event.preventDefault();event.stopPropagation();
+  const atual=ITEM_LIGHT_COLORS.includes(data.indicadoresItens?.[key])?data.indicadoresItens[key]:'vermelho';
+  const proxima=ITEM_LIGHT_COLORS[(ITEM_LIGHT_COLORS.indexOf(atual)+1)%ITEM_LIGHT_COLORS.length];
+  data.indicadoresItens??={};data.indicadoresItens[key]=proxima;
+  syncLight();trackChanges();
+ });
+ // O clique no botão não pode iniciar a alternância de <summary>.
+ button.addEventListener('dblclick',event=>{event.preventDefault();event.stopPropagation()});
+ syncLight();return button;
+}
 function renderEditor(){const scrollState=captureScrollPosition();syncSummaryFields();renderResponsaveisEditor();const root=document.getElementById('formGroups');
  [...root.querySelectorAll(':scope > details.group')].forEach(d=>{if(d.dataset.groupIndex!==undefined)groupOpenState[d.dataset.groupIndex]=d.open});
  const oldScroll=root.closest('.editor')?.scrollTop??0;
  root.replaceChildren();FIELD_GROUPS.forEach((group,idx)=>{const details=el('details',{class:'group'});details.dataset.groupIndex=String(idx);details.open=Object.hasOwn(groupOpenState,idx)?groupOpenState[idx]:false;
- details.addEventListener('toggle',()=>{if(details.isConnected)groupOpenState[idx]=details.open});details.append(el('summary',{text:group.title}));const inner=el('div',{class:'fields'});if(group.title.startsWith('6. ')){
+ details.addEventListener('toggle',()=>{if(details.isConnected)groupOpenState[idx]=details.open});
+ const summary=el('summary',{text:group.title});summary.append(makeItemStatusLight(idx,group.title));details.append(summary);
+ const inner=el('div',{class:'fields'});if(group.title.startsWith('6. ')){
    const definitions=[
     ['Situação mercadológica',[], 'mercado'],
     ['Potencial construtivo',['potencialStatus','potencial'],'potencial'],
@@ -1460,7 +2142,17 @@ function renderEditor(){const scrollState=captureScrollPosition();syncSummaryFie
    }
  }else if(group.item4Contact)inner.append(item4ContatoEditor());else if(group.fields)group.fields.forEach(f=>inner.append(field(...f)));
  if(group.title==='Identificação e cabeçalho')inner.append(editorLocationMap());
- if(group.analysisSubitems)inner.append(analysisSubitemsEditor());if(group.type==='obra-registros'){inner.append(obrasEditor());details.append(inner);root.append(details);return}if(group.type==='benfeitorias-registros'){inner.append(benfeitoriasEditor());details.append(inner);root.append(details);return}if(group.type==='areas'){const areaWrap=el('div',{class:'wide'});areaWrap.append(areaEditor());inner.prepend(areaWrap);details.append(inner);root.append(details);return}if(group.repeat){const list=el('div',{class:'wide'});if(group.photoGroup==='analise')list.append(el('div',{class:'repeat-head',text:'Fotos e figuras da análise'}));if(group.photoGroup==='inicio')list.append(el('div',{class:'repeat-head',text:'Fotografias com legenda — identificação do imóvel'}));const items=group.repeat==='fotos'?data.fotos.filter(f=>f.group===group.photoGroup):data[group.repeat];items.forEach((item,i)=>list.append(group.type==='summary'?summaryReadonlyRow(item,i):editorRow(group.type,item,i,group.photoGroup)));if(group.type==='documents'){const b=el('button',{class:'small-btn',text:'+ Adicionar '+(group.type==='photos'?'imagem':group.type==='summary'?'indicador':'linha')});b.onclick=()=>addRow(group.type,group.photoGroup);list.append(b);}
+ if(group.analysisSubitems)inner.append(analysisSubitemsEditor());if(group.type==='obra-registros'){inner.append(obrasEditor());details.append(inner);root.append(details);return}if(group.type==='benfeitorias-registros'){inner.append(benfeitoriasEditor());details.append(inner);root.append(details);return}if(group.type==='areas'){
+  const areaWrap=el('div',{class:'wide'});areaWrap.append(areaEditor());inner.prepend(areaWrap);
+  const checkboxWrap=el('div',{class:'area-ociosa-toggle wide'});checkboxWrap.dataset.formFieldKey='existeAreaOciosa';
+  const checkboxLabel=el('label');const checkbox=el('input',{type:'checkbox',id:'existeAreaOciosa'});
+  checkbox.checked=!!data.existeAreaOciosa;
+  const ociosaPanel=areaOciosaEditor();ociosaPanel.hidden=!checkbox.checked;
+  checkbox.addEventListener('change',()=>{data.existeAreaOciosa=checkbox.checked;ociosaPanel.hidden=!checkbox.checked;preserveEditScroll(renderReport)});
+  checkboxLabel.append(checkbox,el('span',{text:'Existe área ociosa?'}));checkboxWrap.append(checkboxLabel);
+  inner.append(checkboxWrap,ociosaPanel); // Checkbox somente no formulário; tabela condicional na prévia e no PDF.
+  details.append(inner);root.append(details);return
+ }if(group.repeat){const list=el('div',{class:'wide'});if(group.photoGroup==='analise')list.append(el('div',{class:'repeat-head',text:'Fotos e figuras da análise'}));if(group.photoGroup==='inicio')list.append(el('div',{class:'repeat-head',text:'Fotografias com legenda — identificação do imóvel'}));const items=group.repeat==='fotos'?data.fotos.filter(f=>f.group===group.photoGroup):data[group.repeat];items.forEach((item,i)=>list.append(group.type==='summary'?summaryReadonlyRow(item,i):editorRow(group.type,item,i,group.photoGroup)));if(group.type==='documents'){const b=el('button',{class:'small-btn',text:'+ Adicionar '+(group.type==='photos'?'imagem':group.type==='summary'?'indicador':'linha')});b.onclick=()=>addRow(group.type,group.photoGroup);list.append(b);}
  if(group.type==='summary'){
   const observations=field('observacoesResumo','Observações','textarea');
   observations.style.marginTop='16px';
@@ -1560,7 +2252,7 @@ function analysisSubitemsEditor(){
  data.subitensAnalise??=[];
  data.subitensAnalise.forEach((item,index)=>{
   item.id??='legado_'+index;
-  const part=el('div',{class:'repeat-item'}),head=el('div',{class:'repeat-head'});
+  const part=el('div',{class:'repeat-item'}),head=el('div',{class:'repeat-head'});part.dataset.subitemId=item.id;
   head.append(el('span',{text:'Subitem '+(index+1)}));
   const remove=el('button',{class:'remove',type:'button',text:'Excluir subitem'});
   remove.onclick=()=>{const group='analise-subitem-'+item.id;data.fotos=data.fotos.filter(f=>f.group!==group);data.subitensAnalise.splice(index,1);renderEditor();renderReport()};head.append(remove);part.append(head);
@@ -1579,16 +2271,24 @@ const sec=(n,name)=>`<h2 class="r-section">${n}. &nbsp; ${esc(name)}</h2>`;
 function imgs(group,grid=false){
  const a=data.fotos.filter(x=>x.group===group&&x.src);
  if(!a.length)return '';
+ const sharedOption=data.legendasMosaico?.[group];
+ const sharedActive=sharedOption?.ativa===true;
+ // Fonte única: a primeira imagem do agrupamento marcada para mosaico.
+ // A legenda e a fonte permanecem editáveis exclusivamente nos campos dessa foto.
+ const mosaicFirst=data.fotos.find(p=>p.group===group&&photoUsesMosaic(p,group));
+ const sharedLegend=mosaicFirst?.legenda||'';
+ const sharedSource=mosaicFirst?.fonte||'';
+ const sharedCaption=[sharedLegend?esc(sharedLegend):'',sharedSource?'(Fonte: '+esc(sharedSource)+')':''].filter(Boolean).join(' ');
  const figure=(x,i,mosaic=false)=>{
-  const size=['largura','pagina','manual','mosaico'].includes(x.dimensionamento)?x.dimensionamento:'auto';
+  const size=['pagina','manual','mosaico'].includes(x.dimensionamento)?x.dimensionamento:'auto';
   const n=Number(x.porcentagemImagem);
   const pct=Number.isFinite(n)&&n>=10?Math.min(100,n):100;
   const isPage=!mosaic&&size==='pagina';
   const origWidth=Number(x.larguraImagemPx)||0,origHeight=Number(x.alturaImagemPx)||0;
   const index=data.fotos.indexOf(x);
-  const caption=(group==='acessos'||group==='galeria') ?
+  const caption=sharedActive&&mosaic?sharedCaption:((group==='acessos'||group==='galeria') ?
    [x.legenda?esc(x.legenda):'',x.fonte?'(Fonte: '+esc(x.fonte)+')':''].filter(Boolean).join(' ') :
-   `${txt(x.legenda||'Imagem '+(i+1))}${x.fonte?' (Fonte: '+esc(x.fonte)+')':''}`;
+   `${txt(x.legenda||'Imagem '+(i+1))}${x.fonte?' (Fonte: '+esc(x.fonte)+')':''}`);
   // Em 'Tamanho pela porcentagem', 100% é a MAIOR imagem proporcional que
   // cabe na área interna A4 (794x1123 menos margens editoriais de 45 px).
   // Reservar espaço para legenda/observações impede cortá-las na paginação.
@@ -1610,10 +2310,13 @@ function imgs(group,grid=false){
  };
  let out='',batch=[];
  const flush=()=>{
-  while(batch.length){const pair=batch.splice(0,2);out+=`<div class="photo-grid mosaic-grid complementary-gallery-grid mosaic-count-${pair.length}">${pair.join('')}</div>`;}
+  while(batch.length){
+   const pair=batch.splice(0,2);
+   out+=`<div class="photo-grid mosaic-grid complementary-gallery-grid mosaic-count-${pair.length}">${pair.join('')}</div>`;
+  }
  };
  for(let i=0;i<a.length;i++){
-  const p=a[i],mosaic=(group==='galeria'&&!['pagina','manual','largura'].includes(p.dimensionamento))||p.dimensionamento==='mosaico';
+  const p=a[i],mosaic=photoUsesMosaic(p,group);
   if(mosaic)batch.push(figure(p,i,true));
   else {flush();out+=figure(p,i,false);}
  }
@@ -1626,6 +2329,55 @@ function item4PreviewHTML(d){
  if(answer==='NÃO')return question+`<table class="r-table item4-justification-table"><thead><tr><th>Justificativa</th></tr></thead><tbody><tr><td>${txt(d.justificativaRetorno)}</td></tr></tbody></table>`;
  return question+`<table class="r-table"><tr><th>Nome do contato</th><th>Cargo</th><th>Data</th></tr><tr><td>${txt(d.contato)}</td><td>${txt(d.cargo)}</td><td>${d.dataContato?new Date(d.dataContato+'T12:00:00').toLocaleDateString('pt-BR'):txt('')}</td></tr><tr><td colspan="3"><b>Breve relato:</b>${para(d.relato)}</td></tr></table>`;
 }
+// 2.20 — vínculos entre os blocos da prévia paginada e o formulário editável.
+// As marcas são incluídas ANTES da paginação: inclusive trechos divididos
+// entre folhas e linhas de tabelas passam a conservar sua origem.
+const PREVIEW_SECTION_TO_GROUP={1:2,2:3,3:4,4:6,5:7,6:8,7:9,8:10,9:11};
+function markPreviewNavigation(root){
+ let group=1,sub='',category='',subitemId='';
+ const charLabels=['Situação mercadológica','Potencial construtivo','Acessibilidade','AVCB','Padrão da Dependência'];
+ for(const node of [...root.children]){
+  if(node.matches('.r-section')){
+   const n=Number((node.textContent||'').trim().match(/^(\d{1,2})\s*\./)?.[1]);
+   if(PREVIEW_SECTION_TO_GROUP[n]!==undefined)group=PREVIEW_SECTION_TO_GROUP[n];
+   sub='';category='';subitemId='';
+  }
+  if(node.matches('.r-sub')){
+   const title=(node.textContent||'').trim();
+   if(group===7){const subIndex=Number(title.match(/^5\.(\d+)\s/)?.[1]);subitemId=subIndex?(data.subitensAnalise||[])[subIndex-1]?.id||'':'';}
+   if(group===8){sub=charLabels.find(x=>x.toLocaleLowerCase('pt-BR')===title.toLocaleLowerCase('pt-BR'))||'';}
+   if(group===9){category=OBRA_CATEGORIES.find(x=>x[1]===title)?.[0]||'';}
+  }
+  node.dataset.previewGroup=String(group);
+  if(sub)node.dataset.previewSub=sub;
+  if(category)node.dataset.previewCategory=category;
+  if(subitemId)node.dataset.previewSubitem=subitemId;
+  if(node.matches('.report-map-figure'))node.dataset.previewFocus='map';
+  if(node.matches('.responsavel-assinatura'))node.dataset.previewFocus='responsaveis';
+  if(group===9&&category&&node.matches('.r-p')){
+   const content=(node.textContent||'').trim();
+   const record=(data.obrasRegistros?.[category]||[]).find(r=>(r.controle&&content.includes(String(r.controle)))||(r.informacao&&content.includes(String(r.informacao).slice(0,90))));
+   if(record)node.dataset.previewRecordId=record.id;
+  }
+  if(group===10&&node.matches('.r-p')){
+   const content=(node.textContent||'').trim();
+   const record=(data.benfeitoriasRegistros||[]).find(r=>(r.controle&&content.includes(String(r.controle)))||(r.informacao&&content.includes(String(r.informacao).slice(0,90))));
+   if(record)node.dataset.previewRecordId=record.id;
+  }
+ }
+ const info=root.querySelector('.report-info');
+ if(info){
+  const keys=[['scap','dependencia'],['logradouro'],['descricao'],['bemTerreno','bemEdificacao'],['perfil','archibus'],['latitude']];
+  [...info.querySelectorAll('tr')].forEach((row,i)=>[...row.querySelectorAll('td')].forEach((td,j)=>{if(keys[i]?.[j])td.dataset.previewField=keys[i][j]}));
+ }
+ const docTable=[...root.children].find(node=>node.matches('table.r-table')&&node.dataset.previewGroup==='2');
+ if(docTable)[...docTable.querySelectorAll('tbody tr')].forEach((row,i)=>{row.dataset.previewRecordIndex=String(i);row.dataset.previewRecordType='documents';});
+ const areaTable=root.querySelector('table.r-table.area');
+ if(areaTable)[...areaTable.querySelectorAll('tbody tr')].forEach((row,i)=>{row.dataset.previewAreaIndex=String(i)});
+ const summaryTable=root.querySelector('table.summary-table');
+ if(summaryTable)[...summaryTable.querySelectorAll('tbody tr')].forEach((row,i)=>{row.dataset.previewSummaryIndex=String(i)});
+}
+
 let previewNeedsBuild=true;
 function renderReport({force=false}={}){
  if(!force && document.body.classList.contains('preview-exporting'))return;
@@ -1642,13 +2394,13 @@ const docRows=d.documentos.map(x=>`<tr><td>${txt(x.nome)}</td><td>${txt(x.descri
 let html=`<header class="r-header"><div class="date">${esc(FIXED_HEADER.cidadeData)}, ${dt||'____/____/________'}</div>${header}</header><h1 class="report-title">${esc(FIXED_HEADER.titulo)}</h1>
 <table class="report-info"><tr><td style="width:50%"><b>SCAP</b> ${txt(d.scap)}</td><td><b>PREFIXO</b> ${txt(d.prefixo)} ${txt(d.subordinada)} ${txt(d.dependencia)} ${txt(d.enderecoUf)}</td></tr><tr><td colspan="2"><b>Endereço:</b> ${txt(formattedAddress(d))}</td></tr><tr><td colspan="2"><b>Descrição do imóvel:</b> ${txt(d.descricao)}</td></tr><tr class="asset-row"><td><b>Número do bem terreno:</b> ${txt(d.bemTerreno)}</td><td><b>Número do bem edificação:</b> ${txt(d.bemEdificacao)}</td></tr><tr><td><b>Perfil do imóvel:</b> ${txt(d.perfil)}</td><td><b>ARCHIBUS:</b> ${txt(d.archibus)}</td></tr><tr><td colspan="2" style="text-align:right"><b>Latitude, Longitude:</b> ${coordText(d.latitude)}, ${coordText(d.longitude)}</td></tr></table>
 ${reportMap}${imgs('inicio')}${sec(1,'Documentação fornecida')}<table class="r-table"><thead><tr><th style="width:42%">Documentação</th><th>Descrição</th></tr></thead><tbody>${docRows||'<tr><td colspan="2">Nenhum documento cadastrado</td></tr>'}</tbody></table>
-${sec(2,'Ocupação e Áreas')}<table class="r-table area"><thead><tr>${areaTableHeaders().map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${areaRows}</tbody></table>${d.observacoesAreas?`<p class="r-p area-note"><b>Observações:</b> ${esc(d.observacoesAreas)}</p>`:''}
+${sec(2,'Ocupação e Áreas')}<table class="r-table area"><thead><tr>${areaTableHeaders().map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${areaRows}</tbody></table>${d.observacoesAreas?`<p class="r-p area-note"><b>Observações:</b> ${esc(d.observacoesAreas)}</p>`:''}${areaOciosaPreviewTable()}
 ${sec(3,'Ocupação / Acessos')}${imgs('acessos')}${imgs('galeria',true)}
 ${sec(4,'Áreas subutilizadas e/ou ociosas')}${item4PreviewHTML(d)}${imgs('item4')}
 ${sec(5,'Análise')}${d.analise?.trim()?para(d.analise):''}${(d.subitensAnalise||[]).map((sub,i)=>`<h3 class="r-sub">5.${i+1} ${esc(sub.titulo||'Subitem')}</h3>${sub.texto?.trim()?para(sub.texto):''}${imgs('analise-subitem-'+sub.id)}`).join('')}${imgs('analise')}${sec(6,'Características do imóvel')}<h3 class="r-sub">Situação mercadológica</h3>${situacaoMercadologicaHTML()?`<p class="r-p">${situacaoMercadologicaHTML()}</p>`:''}${imgs('mercado')}<h3 class="r-sub">Potencial construtivo</h3>${d.potencial?.trim()?para(d.potencial):''}${imgs('potencial')}<h3 class="r-sub">Acessibilidade</h3>${d.acessibilidadeStatus?`<p class="r-p">${esc(d.acessibilidadeStatus)}</p>`:''}${d.acessibilidade?.trim()?para(d.acessibilidade):''}${imgs('acessibilidade')}<h3 class="r-sub">AVCB</h3>${d.avcbStatus?`<p class="r-p">${esc(d.avcbStatus)}${d.avcbStatus==='Possui AVCB'&&d.avcbVigencia?' — Vigência: '+esc(formatDateBR(d.avcbVigencia)):''}</p>`:''}${d.avcb?.trim()?para(d.avcb):''}${imgs('avcb')}<h3 class="r-sub">Padrão da Dependência</h3>${d.padrao?(d.padraoSaa?para('Padrão da dependência: '+d.padrao):para(d.padrao)):''}${d.padraoSaa?para('Padrão da SAA: '+d.padraoSaa):''}${imgs('padrao')}
 ${sec(7,'Obras em execução ou em previsão')}${d.dataConsultaInfra4all?`<p class="r-p consulta-infra4all">Em consulta ao “Infra4all” na presente data ${esc(formatDateBR(d.dataConsultaInfra4all))}:</p>`:''}${renderObrasRelatorio()}
 ${sec(8,'Benfeitorias necessárias')}${renderBenfeitoriasRelatorio()}<h2 class="r-section">9. &nbsp; Tabela Resumo</h2><p><b>${txt(d.prefixo)} ${txt(d.subordinada||'00')} ${txt(d.dependencia)} ${txt(d.enderecoUf)}</b></p><table class="r-table summary-table"><tbody>${summary}</tbody></table>${d.observacoesResumo?.trim()?`<p class="r-p summary-observations"><b>Observações:</b> ${esc(d.observacoesResumo)}</p>`:''}${(d.responsaveisTecnicos||[]).map(r=>{const mat=String(r.matricula||'').trim(),nome=String(r.nome||'').trim();return mat||nome?`<p class="r-p responsavel-assinatura">${esc([mat,nome].filter(Boolean).join(' - '))}</p>`:''}).join('')}`;
-document.getElementById('report').innerHTML=html;paginatePreview();previewNeedsBuild=false;restoreScrollPosition(scrollState)}
+document.getElementById('report').innerHTML=html;markPreviewNavigation(document.getElementById('report'));paginatePreview();previewNeedsBuild=false;restoreScrollPosition(scrollState)}
 
 // 1.39 — editor de imagem offline, com formas livres, caixas e setas reeditáveis.
 let activePhotoEditor=null;
@@ -1960,8 +2712,8 @@ function openImageEditor(photo){
  inlineImageTextInput.style.display='none';inlineImageTextInput.value='';editElement('editTextContent').value='';
  editElement('editStroke').value='#003857';editElement('editFill').value='#fcfc30';syncColorPresetSelects();
  editElement('editStrokePreset').value='';editElement('editFillPreset').value='';
- editElement('editTool').value='move';imageEditorCanvas.style.cursor='default';syncEditToolButtons();editElement('editArrowWidth').value=3;editElement('editArrowWidthValue').textContent='3 px';editElement('editFontSize').value=16;editElement('editFontSizeValue').textContent='16 px';editElement('editFreeformNoStroke').checked=false;
- imageEditorOverlay.hidden=false;document.body.style.overflow='hidden';
+ editElement('editTool').value='move';imageEditorCanvas.style.cursor='default';syncEditToolButtons();editElement('editArrowWidth').value=3;editElement('editArrowWidthValue').textContent='3 px';editElement('editFontSize').value=16;editElement('editFontSizeValue').textContent='16 px';editElement('editFreeformNoStroke').checked=false;updateEditFreeformNoStrokeUI();
+ editElement('imageAdjustmentsFold').open=false;imageEditorOverlay.hidden=false;document.body.style.overflow='hidden';
  // Ao reabrir, não conservar a posição rolada da janela da edição anterior.
  imageEditorOverlay.scrollTop=0;imageEditorOverlay.querySelector('.image-edit-dialog').scrollTop=0;
  imageEditorStatus('Selecionar e mover está ativo. Clique em um desenho para mover ou ajustar. Para recortar, escolha Recorte e arraste as alças dos cantos ou das bordas. Ctrl+Z desfaz.');
@@ -1998,6 +2750,7 @@ function restoreImageUndo(snap){
   editElement('edit'+cap).value=snap[field];editElement('edit'+cap+'Value').textContent=snap[field]+'%';
  }
  for(const [id,value] of Object.entries(snap.fields)){if(id==='editFreeformNoStroke')editElement(id).checked=!!value;else editElement(id).value=value;}
+ updateEditFreeformNoStrokeUI();
  editElement('editOpacityValue').textContent=snap.fields.editOpacity+'%';
  editElement('editStrokeWidthValue').textContent=snap.fields.editStrokeWidth+' px';
  editElement('editArrowWidthValue').textContent=(snap.fields.editArrowWidth||'3')+' px';
@@ -2161,6 +2914,20 @@ function getEditHit(s,p){
  return {index:-1,mode:null};
 }
 function selectedShape(s,p){return getEditHit(s,p).index}
+function activateImageEditMoveTool(){
+ const input=editElement('editTool');
+ if(!input)return;
+ input.value='move';
+ imageEditorCanvas.style.cursor='default';
+ syncEditToolButtons();
+}
+function updateEditFreeformNoStrokeUI(){
+ const checkbox=editElement('editFreeformNoStroke'),slider=editElement('editStrokeWidth'),wrap=editElement('editStrokeWidthWrap');
+ if(!checkbox||!slider)return;
+ const disabled=!!checkbox.checked;
+ slider.disabled=disabled;
+ if(wrap)wrap.classList.toggle('image-edit-disabled-control',disabled);
+}
 function finishPolygonDraft(s){
  const poly=s.draft;if(!poly||poly.type!=='freeform'||poly.points.length<3)return false;
  // Remove pontos repetidos e feche o traçado sem precisar duplicar o primeiro vértice.
@@ -2168,8 +2935,8 @@ function finishPolygonDraft(s){
  if(points.length>3&&editorVertexDistance(points[0],points[points.length-1])<=10)points.pop();
  if(points.length<3)return false;
  poly.points=points;s.shapes.push(poly);s.selected=s.shapes.length-1;s.draft=null;
- s.polygonClicks=false;s.dragStart=null;s.dragMoved=false;
- imageEditorStatus('Polígono criado. Use Selecionar e mover para arrastar o conjunto ou seus vértices.');
+ s.polygonClicks=false;s.dragStart=null;s.dragMoved=false;activateImageEditMoveTool();
+ imageEditorStatus('Polígono criado. A ferramenta Selecionar e mover foi ativada para ajustar o conjunto ou seus vértices.');
  return true;
 }
 // Confirma o contorno que ainda está sendo desenhado. O botão Aplicar edição
@@ -2215,7 +2982,7 @@ imageEditorCanvas.addEventListener('pointerdown',e=>{
    editElement('editOpacityValue').textContent=editElement('editOpacity').value+'%';
    editElement('editStrokeWidth').value=Math.max(1,Math.min(15,Math.round(Number(sh.strokeWidth||3/740)*740)));
    editElement('editStrokeWidthValue').textContent=editElement('editStrokeWidth').value+' px';
-   editElement('editFreeformNoStroke').checked=!!sh.noStroke;
+   editElement('editFreeformNoStroke').checked=!!sh.noStroke;updateEditFreeformNoStrokeUI();
    if(sh.type==='arrow'){editElement('editArrowWidth').value=Math.max(1,Math.min(25,Math.round(Number(sh.strokeWidth||3/740)*740)));editElement('editArrowWidthValue').textContent=editElement('editArrowWidth').value+' px';}
    if(sh.type==='text'){
     editElement('editTextContent').value=sh.text||'';
@@ -2282,7 +3049,11 @@ imageEditorCanvas.addEventListener('pointerup',()=>{
    else imageEditorStatus('Clique nos vértices seguintes e depois no primeiro ponto para fechar o polígono.');
   }else{
    const valid=sh.type==='arrow'?Math.hypot(sh.x2-sh.x1,sh.y2-sh.y1)>.015:sh.w>.02&&sh.h>.035;
-   if(valid){if(sh.type==='text')autoFitTextShape(sh,imageEditorCanvas.width||740,imageEditorCanvas.height||450);s.shapes.push(sh);s.selected=s.shapes.length-1;imageEditorStatus('Desenho adicionado. Use Selecionar e mover para ajustar ou excluir.');}
+   if(valid){
+    if(sh.type==='text')autoFitTextShape(sh,imageEditorCanvas.width||740,imageEditorCanvas.height||450);
+    s.shapes.push(sh);s.selected=s.shapes.length-1;activateImageEditMoveTool();
+    imageEditorStatus(sh.type==='text'?'Caixa de texto criada. A ferramenta Selecionar e mover foi ativada; digite diretamente na caixa para concluir o conteúdo.':'Seta criada. A ferramenta Selecionar e mover foi ativada para ajustar ou excluir.');
+   }
    s.draft=null;
    if(valid&&sh.type==='text'){s.dragStart=null;s.editMode=null;renderImageEditorCanvas();beginInlineTextEditing(s.selected);return;}
   }
@@ -2400,7 +3171,7 @@ editElement('editMirror').onclick=()=>{const s=activePhotoEditor;if(!s)return;s.
 for(const label of ['Brightness','Contrast','Saturation'])editElement('edit'+label).oninput=e=>{const s=activePhotoEditor;if(!s)return;s[label.toLowerCase()]=Number(e.target.value);editElement('edit'+label+'Value').textContent=e.target.value+'%';renderImageEditorCanvas()};
 for(const [id,out,suffix] of [['editOpacity','editOpacityValue','%'],['editStrokeWidth','editStrokeWidthValue',' px'],['editArrowWidth','editArrowWidthValue',' px'],['editSharpness','editSharpnessValue','%']])editElement(id).oninput=e=>{editElement(out).textContent=e.target.value+suffix;if(id==='editSharpness'){const s=activePhotoEditor;if(s){s.sharpness=Number(e.target.value);renderImageEditorCanvas()}}else applyCurrentStyleToSelected(false)};
 for(const id of ['editStroke','editFill'])editElement(id).oninput=()=>{applyCurrentStyleToSelected(false);syncColorPresetSelects()};
-editElement('editFreeformNoStroke').onchange=()=>applyCurrentStyleToSelected(false);
+editElement('editFreeformNoStroke').onchange=()=>{updateEditFreeformNoStrokeUI();applyCurrentStyleToSelected(false)};
 editElement('editTextContent').addEventListener('input',()=>applyCurrentStyleToSelected(false));
 editElement('editFontSize').oninput=e=>{editElement('editFontSizeValue').textContent=e.target.value+' px';applyCurrentStyleToSelected(false);updateInlineTextPosition()};
 function deleteSelectedImageShape(){const s=activePhotoEditor;if(!s||s.selected<0)return false;s.shapes.splice(s.selected,1);s.selected=-1;renderImageEditorCanvas();return true};
@@ -2421,7 +3192,7 @@ editElement('editEnhance').onclick=()=>{
   renderImageEditorCanvas();imageEditorStatus('Melhoria automática aplicada. Confira o resultado e ajuste os controles, se necessário. Clique em Aplicar edição para salvar.');
  }catch(err){console.error(err);imageEditorStatus('Não foi possível melhorar automaticamente esta imagem.');}
 };
-editElement('editCancel').onclick=closeImageEditor;
+editElement('editCancel').onclick=closeImageEditor;editElement('editCloseDiscard').onclick=closeImageEditor;editElement('editCloseApply').onclick=()=>editElement('editSave').click();
 imageEditorOverlay.addEventListener('click',e=>{if(e.target===imageEditorOverlay)closeImageEditor()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!imageEditorOverlay.hidden){if(activePhotoEditor?.inlineTextIndex>=0){finishInlineTextEditing();e.preventDefault();return;}closeImageEditor();}});
 editElement('editRestoreOriginal').onclick=()=>{const s=activePhotoEditor;if(!s)return;if(!s.photo.originalSrc){imageEditorStatus('Esta imagem ainda não foi alterada.');return}
@@ -2461,6 +3232,105 @@ editElement('editSave').onclick=()=>{const s=activePhotoEditor;if(!s)return;
 // arrastar serve para trocar a posição dentro do mesmo grupo de fotografias.
 let galleryGesture=null, galleryIgnoreClick=false;
 const galleryReport=editElement('report');
+// Duplo clique COM O BOTÃO DA RODA DO MOUSE (não girar o scroll).
+// Cliques normais nas imagens continuam abrindo o editor de figuras.
+let previewMiddleClick={time:0,x:0,y:0};
+let lastPreviewNavFocus=null,previewNavFocusTimer=0;
+function editorGroupForPhoto(photo){
+ if(!photo)return null;
+ const group=String(photo.group||'');
+ const fixed={inicio:1,acessos:4,galeria:5,item4:6,analise:7,mercado:8,potencial:8,acessibilidade:8,avcb:8,padrao:8};
+ if(Object.hasOwn(fixed,group))return fixed[group];
+ if(group.startsWith('analise-subitem-'))return 7;
+ if(group.startsWith('obras-subitem-'))return 9;
+ if(group.startsWith('benfeitoria-subitem-'))return 10;
+ return null;
+}
+function jumpToPreviewEditTarget(e){
+ const from=e.target instanceof Element?e.target:e.target?.parentElement;
+ if(!from)return;
+ const img=from.closest('img[data-photo-index]');
+ const photoIndex=img?Number(img.dataset.photoIndex):-1;
+ const photo=Number.isInteger(photoIndex)&&photoIndex>=0?data.fotos[photoIndex]:null;
+ const origin=from.closest('[data-preview-group]');
+ let group=photo?editorGroupForPhoto(photo):Number(origin?.dataset.previewGroup);
+ const signature=from.closest('[data-preview-focus="responsaveis"]');
+ if(signature){group='responsaveis';}
+ if(group===null||group===undefined||!Number.isFinite(Number(group))&&group!=='responsaveis')return;
+ const editor=document.querySelector('.editor');if(!editor)return;
+ const details=group==='responsaveis'?document.querySelector('#responsaveisEditor details.responsaveis-panel'):
+  document.querySelector('#formGroups details.group[data-group-index="'+group+'"]');
+ if(!details)return;
+ details.open=true;
+ if(group==='responsaveis')responsaveisOpenState=true;
+ else groupOpenState[group]=true;
+ let target=details;
+ if(photo){target=details.querySelector('.repeat-item[data-photo-index="'+photoIndex+'"]')||details;}
+ else if(group==='responsaveis'){
+  const signatures=[...galleryReport.querySelectorAll('.responsavel-assinatura')];
+  const n=signatures.findIndex(node=>node===signature);
+  if(n>=0)target=details.querySelectorAll('.responsavel-row')[n]||details;
+ }
+ else{
+  const pickedField=from.closest('[data-preview-field]')?.dataset.previewField;
+  const pickedRecord=from.closest('[data-preview-record-type]');
+  const pickedArea=from.closest('[data-preview-area-index]');
+  const pickedOciosa=from.closest('[data-preview-ociosa-index]');
+  const pickedSummary=from.closest('[data-preview-summary-index]');
+  const fieldKey=pickedField || (group===1&&from.closest('.r-header')?'dataParecer':'');
+  if(fieldKey)target=details.querySelector('[data-form-field-key="'+fieldKey+'"]')||details;
+  else if(from.closest('[data-preview-focus="map"]'))target=details.querySelector('#editorLocationMapPanel')||details;
+  else if(pickedRecord?.dataset.previewRecordType==='documents'){
+   const n=Number(pickedRecord.dataset.previewRecordIndex);
+   target=details.querySelectorAll('.repeat-item[data-record-type="documents"]')[n]||details;
+  }
+  else if(pickedArea){const n=Number(pickedArea.dataset.previewAreaIndex);target=details.querySelectorAll('.area-editor .area-edit-table tbody tr')[n]||details.querySelector('.area-editor')||details;}
+  else if(pickedOciosa){const n=Number(pickedOciosa.dataset.previewOciosaIndex);target=details.querySelector('#areaOciosaEditorPanel tr[data-area-ociosa-index="'+n+'"]')||details.querySelector('#areaOciosaEditorPanel')||details;}
+  else if(pickedSummary){const n=Number(pickedSummary.dataset.previewSummaryIndex);target=details.querySelectorAll('.summary-static-row')[n]||details;}
+  else{
+   const nav=origin?.dataset||{};
+   const recordId=nav.previewRecordId;
+   if(recordId&&group===9)target=details.querySelector('.obra-record[data-obra-record-id="'+recordId+'"]')||details;
+   else if(recordId&&group===10)target=details.querySelector('[data-benfeitoria-record-id="'+recordId+'"]')||details;
+   else if(nav.previewSubitem&&group===7)target=details.querySelector('[data-subitem-id="'+nav.previewSubitem+'"]')||details;
+   else if(nav.previewSub&&group===8){
+    target=[...details.querySelectorAll('.char-panel')].find(p=>p.querySelector('h3')?.textContent.trim().toLocaleLowerCase('pt-BR')===nav.previewSub.toLocaleLowerCase('pt-BR'))||details;
+   }else if(nav.previewCategory&&group===9){
+    target=[...details.querySelectorAll('.obra-category')].find(p=>p.querySelector('.char-subheading')?.textContent.trim()===OBRA_CATEGORIES.find(x=>x[0]===nav.previewCategory)?.[1])||details;
+   }else if(group===7&&from.closest('.r-p'))target=details.querySelector('[data-form-field-key="analise"]')||details;
+   else if(group===1)target=details.querySelector('[data-form-field-key="scap"]')||details;
+   else if(group===6)target=details.querySelector('.item4-contact-editor')||details;
+  }
+ }
+ const viewY=e.clientY;
+ requestAnimationFrame(()=>{
+  if(!target?.isConnected)return;
+  if(lastPreviewNavFocus)lastPreviewNavFocus.classList.remove('preview-nav-focus');
+  clearTimeout(previewNavFocusTimer);
+  lastPreviewNavFocus=target;
+  target.classList.add('preview-nav-focus');
+  previewNavFocusTimer=setTimeout(()=>{target.classList.remove('preview-nav-focus');if(lastPreviewNavFocus===target)lastPreviewNavFocus=null;},2100);
+  const editorRect=editor.getBoundingClientRect();
+  if(editor.scrollHeight>editor.clientHeight+4){
+   const desiredY=Math.max(editorRect.top+75,Math.min(editorRect.bottom-65,viewY));
+   editor.scrollTop+=target.getBoundingClientRect().top-desiredY;
+  }else{
+   target.scrollIntoView({block:'start',inline:'nearest',behavior:'instant'});
+  }
+  const canFocus=target.matches?.('input,select,textarea')?target:target.querySelector?.('input:not([type="file"]):not([type="hidden"]),textarea,select');
+  if(canFocus&&target!==details&&canFocus.matches(':not(:disabled)'))canFocus.focus({preventScroll:true});
+ });
+}
+galleryReport.addEventListener('mousedown',e=>{
+ if(e.button!==1||document.body.classList.contains('preview-exporting'))return;
+ // Impede o modo de rolagem automática acionado pelo botão central do navegador.
+ e.preventDefault();
+ const now=performance.now();
+ const isDouble=now-previewMiddleClick.time<600&&Math.hypot(e.clientX-previewMiddleClick.x,e.clientY-previewMiddleClick.y)<45;
+ previewMiddleClick=isDouble?{time:0,x:0,y:0}:{time:now,x:e.clientX,y:e.clientY};
+ if(isDouble)jumpToPreviewEditTarget(e);
+},true);
+galleryReport.addEventListener('auxclick',e=>{if(e.button===1)e.preventDefault()},true);
 galleryReport.addEventListener('pointerdown',e=>{
  const box=e.target.closest('.complementary-gallery-grid .gallery-photo-box');
  if(!box||e.button!==0)return;
@@ -2519,9 +3389,21 @@ galleryReport.addEventListener('load',e=>{
 function compressImage(file){return new Promise((resolve,reject)=>{const img=new Image(),url=URL.createObjectURL(file);img.onload=()=>{try{const scale=Math.min(1,1800/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale));c.getContext('2d').drawImage(img,0,0,c.width,c.height);resolve(c.toDataURL('image/jpeg',0.82))}catch(e){reject(e)}finally{URL.revokeObjectURL(url)}};img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('Formato de imagem não suportado'))};img.src=url})}
 // Arquivo BKP: JSON textual completo (inclui fotografias Base64, originais, camadas,
 // histórico, mapa e parâmetros do parecer). Somente o BKP permite recuperar a edição.
-function exportableParecerData(){const snapshot={...data,versao:'1.99'};delete snapshot.locationMapError;return snapshot}
+function exportableParecerData(){const snapshot={...data,versao:'2.25',locationMapZoom:18};delete snapshot.locationMapError;return snapshot}
 function backupFileName(){return pdfFileBase().replace(/\.pdf$/i,'.bkp')}
-function backupBlob(){return new Blob([JSON.stringify(exportableParecerData(),null,2)],{type:'application/json;charset=utf-8'})}
+function backupAutosaveSettings(){
+ // O nome da pasta pode ser serializado; a permissão de escrita e o handle não podem.
+ const state=autoState;
+ return {ativado:!!state.enabled,intervaloMinutos:state.minutes,
+  pastaSelecionada:state.folder?.name||state.folderNameHint||'',
+  downloadsAutomaticos:!!state.browserDownload,
+  destino:state.folder?'pasta':state.browserDownload?'downloads':'navegador'};
+}
+function backupBlob(){
+ const snapshot=exportableParecerData();
+ snapshot.salvamentoAutomatico=backupAutosaveSettings();
+ return new Blob([JSON.stringify(snapshot,null,2)],{type:'application/json;charset=utf-8'});
+}
 // No PDF, o anexo JSON preserva todo o conteúdo descritivo e as camadas vetoriais,
 // sem os pixels das imagens. Fotografias completas ficam exclusivamente no BKP.
 function exportablePdfMetadata(){
@@ -2578,22 +3460,22 @@ window.addEventListener('beforeunload',()=>{if(activeBackupUrl)URL.revokeObjectU
 // indisponível, guardamos cópias de recuperação no IndexedDB do navegador.
 const AUTO_DB_NAME='bb-parecer-autosave', AUTO_DB_VERSION=1;
 const AUTO_PREFS_FALLBACK='bb-parecer-autosave-preferencias-v1';
-const autoState={enabled:false,minutes:5,folder:null,browserDownload:false,dbAvailable:false,timer:null,saving:false,lastRun:'',initDone:false};
+const autoState={enabled:false,minutes:5,folder:null,folderNameHint:'',folderPermission:'prompt',browserDownload:false,dbAvailable:false,timer:null,saving:false,lastRun:'',initDone:false};
 const autoUI=id=>document.getElementById(id);
 // Mantém o aviso visível mesmo em navegadores sem o menu Configurações.
 function autoUpdateTopIndicator(mode='active', detail='', tooltip=''){
- const indicator=autoUI('autosaveTopIndicator');
- if(!indicator)return;
- indicator.hidden=!(autoState.enabled&&autoState.initDone);
- if(indicator.hidden)return;
- indicator.dataset.state=mode;
- const labels={active:'Salvamento automático ativo',saving:'Salvando formulário…',success:'Salvamento automático ativo',warning:'Atenção ao salvamento automático',error:'Erro no salvamento automático'};
- autoUI('autosaveTopLabel').textContent=labels[mode]||labels.active;
+ const indicator=autoUI('autosaveTopIndicator');if(!indicator)return;
+ // O indicador permanece sempre visível, mesmo antes da inicialização.
+ // A luz representa a ativação (verde), não a conclusão de uma cópia.
+ indicator.hidden=false;
+ const active=!!autoState.enabled;
+ indicator.dataset.state=active?mode:'disabled';
+ autoUI('autosaveTopLabel').textContent=active?'Salvamento automático ativo':'Salvamento automático desativado';
  const interval='A cada '+autoState.minutes+' min';
- autoUI('autosaveTopDetail').textContent=detail||(
-  autoState.lastRun?interval+' • última cópia: '+autoState.lastRun:interval+' • aguardando a primeira cópia'
- );
- indicator.title=tooltip||(mode==='active'?'Salvamento automático ligado. '+interval+'.':'Salvamento automático: '+autoUI('autosaveTopDetail').textContent);
+ autoUI('autosaveTopDetail').textContent=active
+  ?(detail||(autoState.lastRun?interval+' • última cópia: '+autoState.lastRun:interval+' • aguardando a primeira cópia'))
+  :'Desativado • ative em Salvamento automático';
+ indicator.title=active?(tooltip||'Salvamento automático ativo. '+interval+'.'):'Salvamento automático desativado. Abra Salvamento automático para ativar.';
 }
 function autoNotice(message){
  autoUI('autosaveNotice').textContent=message;
@@ -2639,15 +3521,16 @@ function autoRenderSettings(){
  autoUI('autosaveBrowserDownload').checked=autoState.browserDownload;
  const supportsPicker=typeof window.showDirectoryPicker==='function';
  autoUI('autosaveFolderLabel').textContent=autoState.folder?'Pasta: '+autoState.folder.name
-  :supportsPicker?'Nenhuma pasta selecionada':autoState.browserDownload?'Downloads do navegador (destino definido no Firefox)':'Somente armazenamento interno do navegador';
+  :autoState.folderNameHint?'Pasta registrada no BKP: '+autoState.folderNameHint+(supportsPicker?' (selecione novamente para permitir a gravação)':' (configure a pasta de Downloads no navegador)')
+  :supportsPicker?'Nenhuma pasta selecionada':autoState.browserDownload?'Downloads do navegador (pasta padrão)':'Somente armazenamento interno do navegador';
  // Nunca desabilitar: no Firefox o clique abre a alternativa para downloads.
  autoUI('autosaveFolderBtn').disabled=false;
  autoUI('autosaveFolderBtn').textContent='Selecionar / alterar pasta';
- autoUI('autosaveAuthorizeBtn').hidden=!autoState.folder||!supportsPicker;
+ autoUI('autosaveAuthorizeBtn').hidden=!autoState.folder||!supportsPicker||autoState.folderPermission==='granted';
  autoUI('autosaveBrowserFolderOptions').hidden=supportsPicker||!autoState.browserDownload;
  autoUI('autosaveFolderHelp').textContent=supportsPicker
-  ? 'Os backups AUTO_*.bkp serão gravados na pasta escolhida, se a permissão estiver ativa. Ao reabrir o site, pode ser necessário autorizar a pasta novamente. Também tentamos manter uma cópia no navegador.'
-  : 'No Firefox, a pasta é definida nas configurações de Downloads do navegador. Clique em “Selecionar / alterar pasta” para ver os passos e habilitar, se desejar, os downloads automáticos. Sem essa opção, o backup automático permanece no armazenamento interno, quando disponível.';
+  ? 'Ao selecionar a pasta, o navegador solicita automaticamente a permissão de escrita. Em futuras aberturas pode exigir uma nova autorização. Também tentamos manter uma cópia no navegador.'
+  : 'Neste navegador, a pasta precisa ser definida nas configurações de Downloads. Clique em “Selecionar / alterar pasta” para ver os passos e habilitar, se desejar, os downloads automáticos. Sem essa opção, o backup automático permanece no armazenamento interno, quando disponível.';
 }
 async function autoReadLatest(){
  const records=await autoDatabaseRequest('snapshots','getAll');
@@ -2674,7 +3557,7 @@ async function autoFolderPermission(){
  }catch{return 'denied'}
 }
 async function autoSaveSnapshot(trigger='timer'){
- if(autoState.saving)return;
+ if(!autoState.enabled||autoState.saving)return;
  autoState.saving=true;
  autoUpdateTopIndicator('saving','Gravando cópia do formulário…');
  const now=new Date();
@@ -2750,24 +3633,58 @@ function autoSchedule(){
  if(autoState.enabled){autoState.timer=setInterval(()=>autoSaveSnapshot('timer'),autoState.minutes*60*1000)}
  autoUpdateTopIndicator('active');
 }
+function autoDisableForOpenedForm(){
+ autoState.enabled=false;autoState.lastRun='';
+ if(autoState.timer!==null){clearInterval(autoState.timer);autoState.timer=null;}
+ autoUpdateTopIndicator('disabled');
+ autoRenderSettings();
+}
+function autoRestoreBackupSettings(parsed){
+ const saved=parsed?.salvamentoAutomatico;
+ if(!saved||typeof saved!=='object'||Array.isArray(saved))return;
+ const minutes=Number(saved.intervaloMinutos);
+ if(Number.isInteger(minutes)&&minutes>=1&&minutes<=120)autoState.minutes=minutes;
+ autoState.browserDownload=!!saved.downloadsAutomaticos;
+ const name=String(saved.pastaSelecionada||'').slice(0,255);
+ autoState.folderNameHint=name;
+ // Nunca utilizar outra pasta do navegador para um BKP que registra um destino diferente.
+ if(autoState.folder&&autoState.folder.name!==name){autoState.folder=null;autoState.folderPermission='prompt';}
+ // Mesmo que o backup registre "ativado", abrir um formulário sempre exige nova ativação.
+ autoState.enabled=false;autoState.lastRun='';
+ autoWriteFallbackPreferences();
+ autoRenderSettings();autoUpdateTopIndicator('disabled');
+}
 function autoOpenModal(){
- autoRenderSettings();autoUI('autosaveOverlay').hidden=false;autoUI('autosaveEnabled').focus();
+ autoRenderSettings();autoUI('autosaveOverlay').hidden=false;autoUI('autosaveFolderBtn').focus();
 }
 function autoCloseModal(){autoUI('autosaveOverlay').hidden=true;autoUI('configBtn').focus()}
 async function autoChooseFolder(){
  if(typeof window.showDirectoryPicker!=='function'){
   autoUI('autosaveBrowserFolderOptions').hidden=false;
-  autoNotice('No Firefox, altere a pasta no próprio navegador em Configurações → Geral → Downloads → Salvar arquivos em → Procurar. Marque a opção abaixo caso deseje baixar BKPs automaticamente.');
+  autoNotice('Escolha a pasta padrão nas configurações de Downloads do navegador. Marque a opção abaixo caso deseje baixar BKPs automaticamente.');
   autoUI('autosaveBrowserDownload').focus();
   return;
  }
  try{
   // Chamada direta da API pelo clique, sem aguardar outra promessa antes.
+  const pendingMinutes=autoUI('autosaveMinutes').value;
+  // A seleção já solicita leitura/escrita. Quando necessário, pede permissão
+  // imediatamente nesta mesma interação do usuário, sem botão intermediário.
   const folder=await window.showDirectoryPicker({id:'bb-parecer-autosave',mode:'readwrite'});
-  autoState.folder=folder;
+  autoState.folder=folder;autoState.folderNameHint=folder.name;
+  let permission='prompt';
+  try{
+   permission=typeof folder.requestPermission==='function'
+    ?await folder.requestPermission({mode:'readwrite'})
+    :await autoFolderPermission();
+  }catch(error){console.warn('O navegador exigiu autorização adicional para a pasta',error)}
+  autoState.folderPermission=permission;
   try{await autoDatabaseRequest('settings','put',{key:'folder',handle:folder})}
   catch(error){console.warn('A pasta não pôde ser lembrada para a próxima sessão',error)}
-  autoRenderSettings();autoNotice('Pasta “'+folder.name+'” selecionada. Salve a configuração para ativar o intervalo.');
+  autoRenderSettings();autoUI('autosaveMinutes').value=pendingMinutes;
+  autoNotice(permission==='granted'
+   ?'Pasta “'+folder.name+'” selecionada e autorizada para escrita. Marque “Ativar salvamento automático do formulário” e salve as configurações.'
+   :'Pasta “'+folder.name+'” selecionada, mas o navegador ainda exige autorização. Use “Autorizar acesso à pasta” se necessário.');
  }catch(error){if(error?.name!=='AbortError')autoNotice('Não foi possível selecionar a pasta: '+error.message)}
 }
 async function autoAuthorizeFolder(){
@@ -2777,6 +3694,8 @@ async function autoAuthorizeFolder(){
   if(permission!=='granted'&&typeof autoState.folder.requestPermission==='function'){
    permission=await autoState.folder.requestPermission({mode:'readwrite'});
   }
+  autoState.folderPermission=permission;
+  autoRenderSettings();
   autoNotice(permission==='granted'
    ?'Pasta “'+autoState.folder.name+'” autorizada para os próximos salvamentos.'
    :'Acesso à pasta não autorizado. A cópia local no navegador continuará disponível, se permitida.');
@@ -2798,7 +3717,7 @@ async function autoApplySettings(){
  }
  autoSchedule();
  const msg=enabled?'Salvamento automático ativado a cada '+n+' minuto(s).':'Salvamento automático desativado.';
- autoNotice(msg+(autoState.folder?' Pasta: '+autoState.folder.name+'.':autoState.dbAvailable?' Cópias no armazenamento do navegador.':'')+(browserDownload?' Também serão solicitados downloads de BKP para a pasta configurada no Firefox.':''));
+ autoNotice(msg+(autoState.folder?' Pasta: '+autoState.folder.name+'.':autoState.dbAvailable?' Cópias no armazenamento do navegador.':'')+(browserDownload?' Também serão solicitados downloads de BKP para a pasta configurada no navegador.':''));
  status(msg);
  autoCloseModal();
 }
@@ -2811,7 +3730,7 @@ async function autoRecoverSnapshot(downloadOnly=false){
   if(!confirm('Restaurar a cópia automática “'+latest.filename+'” de '+date+'? Isso substituirá os dados atuais do formulário.'))return;
   const parsed=JSON.parse(await latest.blob.text());
   if(!parsed||!Array.isArray(parsed.fotos)||!Array.isArray(parsed.resumo)||!Array.isArray(parsed.documentos))throw Error('Cópia automática inválida.');
-  data=normalizeImportedData(parsed);handle=null;
+  data=normalizeImportedData(parsed);handle=null;autoDisableForOpenedForm();autoRestoreBackupSettings(parsed);
   Object.keys(groupOpenState).forEach(k=>delete groupOpenState[k]);
   resetTracking();renderEditor();renderReport();
   autoNotice('Cópia automática restaurada ('+date+'). Fotografias e campos recuperados.');
@@ -2820,14 +3739,18 @@ async function autoRecoverSnapshot(downloadOnly=false){
 }
 async function autoInit(){
  const fallback=autoReadFallbackPreferences();
- if(fallback){autoState.enabled=!!fallback.enabled;autoState.minutes=Number(fallback.minutes)||5;autoState.browserDownload=!!fallback.browserDownload}
+ if(fallback){autoState.minutes=Number(fallback.minutes)||5;autoState.browserDownload=!!fallback.browserDownload}
  try{
   const stored=await autoDatabaseRequest('settings','get','preferences');
   autoState.dbAvailable=true;
-  if(stored){autoState.enabled=!!stored.enabled;autoState.minutes=Number(stored.minutes)||5;autoState.browserDownload=!!stored.browserDownload}
+  if(stored){autoState.minutes=Number(stored.minutes)||5;autoState.browserDownload=!!stored.browserDownload}
   try{
    const savedFolder=await autoDatabaseRequest('settings','get','folder');
-   if(savedFolder?.handle)autoState.folder=savedFolder.handle;
+   if(savedFolder?.handle){
+    autoState.folder=savedFolder.handle;
+    autoState.folderNameHint=savedFolder.handle.name;
+    autoState.folderPermission=await autoFolderPermission();
+   }
   }catch(error){console.warn('A pasta selecionada não pôde ser restaurada',error)}
  }catch(error){
   autoState.dbAvailable=false;
@@ -2835,20 +3758,22 @@ async function autoInit(){
   autoNotice('Armazenamento interno não está disponível. Para salvar automaticamente, use um navegador com suporte à seleção de pasta.');
  }
  if(!Number.isInteger(autoState.minutes)||autoState.minutes<1||autoState.minutes>120)autoState.minutes=5;
- if(autoState.enabled&&!autoState.dbAvailable&&!autoState.folder&&!autoState.browserDownload){autoState.enabled=false;autoNotice('Salvamento automático pausado: não há armazenamento disponível. Abra Configurações para escolher uma pasta compatível.')}
+ // Cada nova abertura da página começa desativada, independentemente da preferência anterior.
+ autoState.enabled=false;autoState.lastRun='';
  autoState.initDone=true;autoRenderSettings();autoSchedule();
 }
-// v1.89: exibir Configurações somente no Google Chrome (não no Firefox, Edge ou Opera).
-// O botão fica oculto no HTML por padrão, para não piscar nos demais navegadores.
-// O salvamento automático já configurado continua funcionando independentemente do menu.
+// Configurações disponíveis no Google Chrome e no Microsoft Edge Chromium.
+// Ambos suportam a seleção de pasta quando a File System Access API está liberada.
 const browserBrands=navigator.userAgentData?.brands;
 const browserUA=navigator.userAgent||'';
+const isMicrosoftEdge=/(?:Edg|Edge|EdgiOS|EdgA)\/\d+/i.test(browserUA)
+ || (Array.isArray(browserBrands)&&browserBrands.some(x=>/Microsoft Edge/i.test(x.brand)));
 const googleChromeByBrand=Array.isArray(browserBrands)&&browserBrands.some(x=>x.brand==='Google Chrome');
 const googleChromeByUA=/(?:Chrome|CriOS)\/\d+/i.test(browserUA)
  && !/(?:Edg|Edge|EdgiOS|EdgA|OPR|Opera|SamsungBrowser|Vivaldi|YaBrowser|Firefox|FxiOS|DuckDuckGo)\/\d+/i.test(browserUA);
 const isBraveBrowser=!!(navigator.brave&&typeof navigator.brave.isBrave==='function');
-const isGoogleChrome=(Array.isArray(browserBrands)?googleChromeByBrand:googleChromeByUA)&&!isBraveBrowser;
-autoUI('configBtn').hidden=!isGoogleChrome;
+const isGoogleChrome=(Array.isArray(browserBrands)?googleChromeByBrand:googleChromeByUA)&&!isBraveBrowser&&!isMicrosoftEdge;
+autoUI('configBtn').hidden=!(isGoogleChrome||isMicrosoftEdge);
 autoUI('configBtn').onclick=autoOpenModal;
 autoUI('autosaveCloseBtn').onclick=autoCloseModal;
 autoUI('autosaveFolderBtn').onclick=autoChooseFolder;
@@ -2856,7 +3781,7 @@ autoUI('autosaveAuthorizeBtn').onclick=autoAuthorizeFolder;
 autoUI('autosaveApplyBtn').onclick=autoApplySettings;
 autoUI('autosaveBrowserDownload').onchange=()=>{
  autoNotice(autoUI('autosaveBrowserDownload').checked
- ? 'Ao salvar as configurações, o navegador tentará baixar um BKP a cada intervalo. A pasta é escolhida nas configurações do Firefox.'
+ ? 'Ao salvar as configurações, o navegador tentará baixar um BKP a cada intervalo. A pasta é escolhida nas configurações de Downloads do navegador.'
  : 'O salvamento permanecerá apenas no armazenamento interno do navegador, quando disponível.');
 };
 autoUI('autosaveOverlay').addEventListener('click',event=>{if(event.target===autoUI('autosaveOverlay'))autoCloseModal()});
@@ -2871,7 +3796,7 @@ async function restoreBackup(file){
    throw Error('Arquivo sem a estrutura de backup de um parecer válido.');
   if(!confirm('Carregar este BKP e substituir os dados que estão atualmente no formulário?'))return;
   const restored=normalizeImportedData(parsed);
-  data=restored;handle=null;
+  data=restored;handle=null;autoDisableForOpenedForm();autoRestoreBackupSettings(parsed);locationMapEditIndex=-1;locationMapEditDrag=null;locationMapDrawMode=false;locationMapDrawState=null;
   Object.keys(groupOpenState).forEach(k=>delete groupOpenState[k]);
   resetTracking();renderEditor();renderReport();
   status(`Backup aberto: ${file.name}. Dados, imagens, anotações e histórico restaurados.`);
@@ -2916,7 +3841,7 @@ function pdfLayout(){
  ],[1,3],9);
  return (async()=>{
  await photos('inicio');section(1,'Documentação fornecida');table(['Documentação','Descrição'],(d.documentos||[]).map(x=>[x.nome,x.descricao]),[1.1,2],9);
- section(2,'Ocupação e Áreas');table(areaTableHeaders(),areaPdfRows(),[1.8,1.4,...(data.areaColunas||[]).map(()=>1.1)],Math.max(5.5,Math.min(8,35/(data.areaColunas||[]).length)));if(d.observacoesAreas)sub('Observações:',d.observacoesAreas);
+ section(2,'Ocupação e Áreas');table(areaTableHeaders(),areaPdfRows(),[1.8,1.4,...(data.areaColunas||[]).map(()=>1.1)],Math.max(5.5,Math.min(8,35/(data.areaColunas||[]).length)));if(d.observacoesAreas)sub('Observações:',d.observacoesAreas);if(d.existeAreaOciosa){text('Ocupação por pavimento',{size:10,bold:true,after:5});const idleCols=d.areaOciosaColunas||[];table(['Pavimento',...idleCols.map(c=>c.titulo||'Área ociosa (m²)')],areaOciosaPdfRows(),[1.45,...idleCols.map(()=>1.15)],Math.max(5,Math.min(9,34/(idleCols.length+1))));}
  section(3,'Ocupação / Acessos');if(d.acessos)text(d.acessos,{after:8});await photos('acessos');await photos('galeria');if(d.plantasObs)sub('Plantas e pavimentos',d.plantasObs);
  section(4,'Áreas subutilizadas e/ou ociosas');text(`${ITEM4_RETORNO_QUESTION} ${d.retornoAgencia||'—'}`,{bold:true,after:6});if(d.retornoAgencia==='NÃO')table(['Justificativa'],[[d.justificativaRetorno]],[1],9);else{table(['Nome do contato','Cargo','Data'],[[d.contato,d.cargo,d.dataContato]],[2,1,1],9);sub('Breve relato',d.relato)}
  section(5,'Análise');text(pdfSafe(d.analise),{after:10});
@@ -3021,46 +3946,45 @@ function paginatePreview(){
    }
    node.remove();
   }
-  // Guarda o título do item (e do subitem, se houver) para páginas com figura exclusiva.
-  // Quando o título ficou no final da folha anterior, transfere-se o original,
-  // evitando uma folha composta apenas por um cabeçalho órfão.
-  let currentItemHeading=null,currentSubHeading=null;
+  // Só acompanhar o título quando a próxima figura A4 exclusiva vier
+  // IMEDIATAMENTE após o cabeçalho na ordem original do relatório.
+  // Não repetir títulos em figuras seguintes nem se houver texto entre eles.
+  let consecutiveHeadingCount=0;
   while(source.firstChild){
    const node=source.firstChild;
    if(node.nodeType!==1){source.removeChild(node);continue}
-   if(node.matches('.r-section')){currentItemHeading=node.cloneNode(true);currentSubHeading=null;}
-   else if(node.matches('.r-sub'))currentSubHeading=node.cloneNode(true);
+   const isHeading=node.matches('.r-section,.r-sub');
+   const isPageFigure=node.matches('.figure.image-size-pagina');
+   const isMosaicToSplit=node.matches('.mosaic-grid')&&!!node.querySelector('.image-size-pagina');
+   const titleImmediatelyBeforeFigure=isPageFigure&&consecutiveHeadingCount>0;
+   if(isHeading)consecutiveHeadingCount++;
+   else if(!isMosaicToSplit)consecutiveHeadingCount=0;
    if(node.matches('table')){moveTable(node);continue}
    if(node.matches('.r-p,.image-annotation')){sheet.append(node);if(!canFit()){node.remove();placeFlowText(node)}continue}
    // O resumo sempre inicia uma folha nova; as figuras em modo 'pagina' também.
    if(node.classList.contains('force-new-page')&&sheet.children.length)sheet=newSheet();
    // Na galeria, as imagens exclusivas precisam deixar o mosaico para ocupar uma folha inteira.
-   if(node.matches('.mosaic-grid')&&node.querySelector('.image-size-pagina')){
+   if(isMosaicToSplit){
     const figs=[...node.querySelectorAll(':scope > .figure')];
     node.remove();
     figs.reverse().forEach(fig=>source.insertBefore(fig,source.firstChild));
     continue;
    }
-   if(node.matches('.figure.image-size-pagina')){
+   if(isPageFigure){
     node.classList.add('single-page-figure');
     if(node.querySelector('.caption,.image-annotation'))node.classList.add('has-page-caption');
-    // Apanhar os títulos imediatamente anteriores à figura, sem os deixar
-    // sozinhos na folha de origem. Quando há conteúdo entre título e imagem,
-    // repetir o título do item como contexto na folha A4 exclusiva.
+    // Transfere apenas os títulos imediatamente anteriores à primeira figura.
+    // Se houver conteúdo entre o título e a foto, a foto fica sozinha.
     const precedingHeadings=[];
-    while(sheet.lastElementChild?.matches('.r-section,.r-sub')){
-     precedingHeadings.unshift(sheet.lastElementChild);
-     sheet.lastElementChild.remove();
+    if(titleImmediatelyBeforeFigure){
+     while(sheet.lastElementChild?.matches('.r-section,.r-sub')){
+      precedingHeadings.unshift(sheet.lastElementChild);
+      sheet.lastElementChild.remove();
+     }
     }
     if(sheet.children.length)sheet=newSheet();
     sheet.classList.add('exclusive-image-sheet');
-    if(!precedingHeadings.some(heading=>heading.matches('.r-section'))&&currentItemHeading){
-     sheet.append(currentItemHeading.cloneNode(true));
-    }
     for(const heading of precedingHeadings)sheet.append(heading);
-    if(!precedingHeadings.some(heading=>heading.matches('.r-sub'))&&currentSubHeading){
-     sheet.append(currentSubHeading.cloneNode(true));
-    }
     sheet.append(node);
     // O flexbox reserva o espaço dos cabeçalhos antes de enquadrar a figura;
     // a margem mínima de 0,4 cm permanece aplicada na folha inteira.
@@ -3069,10 +3993,10 @@ function paginatePreview(){
    }
    sheet.append(node);
    // Dimensionamento 1.17: respeitar a escolha da imagem. A versão anterior
-   // redefinia width:auto durante a paginação e anulava "largura" / "pagina".
+   // redefinia width:auto durante a paginação e anulava "pagina".
    if(node.matches('.figure,.photo-grid')){
     const figures=node.matches('.figure')?[node]:[...node.querySelectorAll('.figure')];
-    const preferred=figures.some(fig=>fig.classList.contains('image-size-largura')||fig.classList.contains('image-size-pagina')||fig.classList.contains('image-size-manual'));
+    const preferred=figures.some(fig=>fig.classList.contains('image-size-pagina')||fig.classList.contains('image-size-manual'));
     if(!canFit() && preferred && sheet.children.length>1){
      node.remove();sheet=newSheet();sheet.append(node);
     }
@@ -3092,9 +4016,9 @@ function paginatePreview(){
      const targetHeight=Math.floor(room-captionReserve);
      if(targetHeight>=150 && !node.classList.contains('complementary-gallery-grid')){
       for(const im of images){
-       const isPage=im.closest('.image-size-pagina'),isWidth=im.closest('.image-size-largura'),isManual=im.closest('.image-size-manual');
+       const isPage=im.closest('.image-size-pagina'),isManual=im.closest('.image-size-manual');
        if(isManual)continue;
-       const naturalLimit=node.matches('.mosaic-grid')?300:(isPage?970:isWidth?700:500);
+       const naturalLimit=node.matches('.mosaic-grid')?300:(isPage?970:500);
        im.style.setProperty('max-height',Math.min(naturalLimit,targetHeight)+'px','important');
       }
      }
@@ -3434,7 +4358,7 @@ async function savePdfByBrowser(){
  }
 }
 document.getElementById('pdfBtn').onclick=savePdfByBrowser;
-document.getElementById('newBtn').onclick=()=>{if(confirm('Criar novo relatório? Clique em Baixar BackUp para conservar os dados no BKP antes de criar um novo parecer.')){data=blank();handle=null;Object.keys(groupOpenState).forEach(k=>delete groupOpenState[k]);resetTracking();renderEditor();renderReport();status('Novo parecer iniciado.')}};
+document.getElementById('newBtn').onclick=()=>{if(confirm('Criar novo relatório? Clique em Baixar BackUp para conservar os dados no BKP antes de criar um novo parecer.')){data=blank();handle=null;autoDisableForOpenedForm();locationMapEditIndex=-1;locationMapEditDrag=null;locationMapDrawMode=false;locationMapDrawState=null;Object.keys(groupOpenState).forEach(k=>delete groupOpenState[k]);resetTracking();renderEditor();renderReport();status('Novo parecer iniciado.')}};
 renderEditor();renderReport();fitPreviewWidth();
 autoInit().catch(error=>{console.error(error);autoNotice('Não foi possível inicializar o salvamento automático: '+error.message)});
 window.addEventListener('resize',fitPreviewWidth);
