@@ -391,6 +391,10 @@ textarea{ text-align:justify; overflow-wrap:normal; word-break:normal; hyphens:n
 .autosave-help{font-size:12px;color:#536879;margin:6px 0 0;line-height:1.45}
 .autosave-bottom{border-top:1px solid #d7e1ea;margin-top:18px;padding-top:15px;display:flex;flex-wrap:wrap;gap:9px}
 .autosave-bottom .btn{font-size:13px}
+.exit-recovery-banner{position:fixed;bottom:16px;right:16px;left:16px;z-index:4900;margin:auto;width:min(840px,calc(100% - 32px));box-sizing:border-box;background:#f4f9fc;border:1px solid #90b3c9;border-radius:11px;padding:12px 14px;box-shadow:0 5px 28px #0b253b40;display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:#003857;font-size:12px}
+.exit-recovery-banner[hidden]{display:none!important}
+.exit-recovery-banner span{flex:1 1 240px}
+.exit-recovery-dismiss{border:0;background:transparent;color:#003857;font-size:24px;cursor:pointer;padding:0 6px}
 .autosave-notice{border:1px solid #cddde8;border-radius:7px;background:#f2f7fa;padding:10px 12px;color:#2d4b60;
  font-size:12px;margin-top:13px;overflow-wrap:anywhere;white-space:pre-wrap}
 @media(max-width:550px){.autosave-dialog{padding:15px}.autosave-bottom .btn{flex:1 1 auto}}
@@ -433,6 +437,19 @@ textarea{ text-align:justify; overflow-wrap:normal; word-break:normal; hyphens:n
 .extraction-table th,.extraction-table td{border-bottom:1px solid #d7e3ec;padding:7px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
 .extraction-table th{width:56%;color:#003857}
 
+
+
+/* v2.33 — conferência de chaves de documentos livres e definição de campo de destino. */
+.extraction-free-table{width:100%;border-collapse:collapse;font-size:12px;table-layout:fixed}
+.extraction-free-table th,.extraction-free-table td{border-bottom:1px solid #d7e3ec;padding:8px 6px;vertical-align:top;text-align:left;overflow-wrap:anywhere}
+.extraction-free-table th:first-child{width:24%}.extraction-free-table th:nth-child(2){width:31%}.extraction-free-table th:nth-child(3){width:45%}
+.extraction-free-table .extract-value{width:100%;min-height:34px;min-width:0;font-size:12px;line-height:1.3;padding:6px;resize:vertical}
+.extraction-free-table .extract-target{width:100%;min-width:0;font-size:12px;padding:7px;white-space:normal}
+.extraction-free-table .extraction-select-label{font-size:12px;line-height:1.3}
+.extraction-free-table .extract-source{display:block;font-size:10px;color:#667784;margin:3px 0 0 26px}
+.extraction-free-table select:disabled{opacity:.6}
+.extraction-free-table tr.extract-active{background:#ebf4fc}
+@media(max-width:650px){.extraction-free-table{table-layout:auto;min-width:650px}.extraction-results{overflow:auto}}
 
 /* v1.97 — mosaico reutilizável e dimensionamento percentual. */
 .extraction-choices{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 9px}
@@ -524,17 +541,17 @@ input[type="button"], input[type="submit"], input[type="reset"],
    <a class="btn" href="https://prestoprestopresto.github.io/editor_dwg/" target="_blank" rel="noopener noreferrer">Editor DWG</a>
   </nav>
  </details>
- <div class="brand">PARECER TÉCNICO <small>Versão 2.28</small></div>
+ <div class="brand">PARECER TÉCNICO <small>Versão 2.33</small></div>
  <div id="autosaveTopIndicator" class="autosave-top-indicator" data-state="disabled" role="status" aria-live="polite" aria-atomic="true" title="Salvamento automático desativado">
   <span class="autosave-top-dot" aria-hidden="true"></span>
   <span class="autosave-top-text"><strong id="autosaveTopLabel">Salvamento automático desativado</strong><small id="autosaveTopDetail">Desativado • ative em Salvamento automático</small></span>
  </div>
 </div><input id="bkpPicker" type="file" accept=".bkp,.json,application/json" hidden>
-<input id="extractionFilePicker" type="file" accept=".pdf,application/pdf" hidden>
+<input id="extractionFilePicker" type="file" accept=".pdf,.json,.bkp,application/pdf,application/json" hidden>
 <div id="extractionOverlay" class="autosave-overlay" hidden>
- <section class="autosave-dialog" role="dialog" aria-modal="true" aria-labelledby="extractionTitle" style="width:min(720px,100%)">
-  <div class="autosave-head"><h2 id="extractionTitle">Extração de Ficha Extrato de Avaliação</h2><button id="extractionCloseBtn" class="autosave-close" type="button" aria-label="Fechar extração">✕</button></div>
-  <p class="autosave-intro">Confira os dados reconhecidos e desmarque as informações que não deseja incorporar. PDFs digitalizados são reconhecidos por OCR no próprio navegador (para carregar o OCR, é necessária conexão com a internet).</p>
+ <section class="autosave-dialog" role="dialog" aria-modal="true" aria-labelledby="extractionTitle" style="width:min(1060px,100%)">
+  <div class="autosave-head"><h2 id="extractionTitle">Extração de informações de documentos</h2><button id="extractionCloseBtn" class="autosave-close" type="button" aria-label="Fechar extração">✕</button></div>
+  <p class="autosave-intro">Documentos conhecidos seguem o padrão de extração. Para arquivos não padronizados, selecione as informações e indique o campo de destino no Parecer Técnico. PDFs digitalizados utilizam OCR no navegador (com internet para carregar as bibliotecas).</p>
   <div id="extractionResult" class="extraction-results" aria-live="polite"></div>
   <div class="autosave-bottom"><button class="btn primary" id="extractionApplyBtn" type="button" disabled>Preencher formulário</button><button class="btn" id="extractionCancelBtn" type="button">Cancelar</button></div>
  </section>
@@ -554,6 +571,10 @@ input[type="button"], input[type="submit"], input[type="reset"],
    </div>
   </div>
   <div class="autosave-row"><label class="autosave-check" for="autosaveEnabled"><input id="autosaveEnabled" type="checkbox"> Ativar salvamento automático do formulário</label></div>
+  <div class="autosave-row"><label class="autosave-check" for="backupOnClose"><input id="backupOnClose" type="checkbox" checked> Tentar baixar o BKP ao fechar a aba ou o navegador</label>
+   <p class="autosave-help">O navegador pode impedir downloads durante o fechamento. Uma cópia de recuperação também é gravada internamente quando possível. Para garantir um arquivo na pasta Downloads, use o botão abaixo antes de fechar.</p>
+   <button class="btn" type="button" id="backupBeforeClose">Baixar BKP antes de fechar</button>
+  </div>
   <div class="autosave-bottom">
    <button id="autosaveApplyBtn" class="btn primary" type="button">Salvar configurações</button>
   </div>
@@ -564,6 +585,12 @@ input[type="button"], input[type="submit"], input[type="reset"],
  <span>Backup preparado. Caso o download não tenha iniciado, clique neste link:</span>
  <a id="backupDownloadLink" href="#" download="parecer.bkp">Baixar arquivo .bkp</a>
  <button id="backupNoticeClose" type="button" aria-label="Fechar aviso de backup">×</button>
+</div>
+<div class="exit-recovery-banner" id="exitRecoveryBanner" hidden role="status" aria-live="polite">
+ <span id="exitRecoveryMessage">Uma cópia de recuperação do formulário foi encontrada.</span>
+ <button class="btn primary" type="button" id="exitRecoveryRestore">Recuperar formulário</button>
+ <button class="btn" type="button" id="exitRecoveryDownload">Baixar BKP</button>
+ <button class="exit-recovery-dismiss" type="button" id="exitRecoveryDismiss" aria-label="Dispensar aviso">×</button>
 </div><style id="embeddedBankFont">.area-actions{display:flex;gap:14px;align-items:end;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}.area-table-wrap{overflow-x:auto;max-width:100%}.area-edit-table{border-collapse:collapse;min-width:580px;width:100%;font-size:12px}.area-edit-table th,.area-edit-table td{border:1px solid #d4dee7;padding:6px;min-width:130px;vertical-align:middle}.area-edit-table th:nth-child(2),.area-edit-table td:nth-child(2){min-width:205px}.area-edit-table thead{background:#e8f0f7}.area-edit-table input,.area-edit-table select{padding:7px;font-size:12px}.area-edit-table .remove{margin-top:5px;font-size:10px}.area-totals{background:#e5f3e8;font-weight:bold}.area-totals input{font-weight:bold;background:#eef6ef!important}.r-table.area{table-layout:fixed;width:100%;font-size:9px}.r-table.area th{white-space:normal;word-break:normal;overflow-wrap:normal;hyphens:manual;line-height:1.3}.r-table.area td{white-space:normal;word-break:keep-all;overflow-wrap:normal;hyphens:none}.area-editor{min-width:0}
 
 /* 1.16 — controle por imagem do enquadramento na folha A4. */
@@ -611,6 +638,7 @@ input[type="button"], input[type="submit"], input[type="reset"],
 .preview .r-table.area-ociosa td:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
 .preview .r-table.area-ociosa .ociosa-total-row{font-weight:700;background:#eef4ef}
 @media print{.preview .r-table.area-ociosa{max-width:100%!important}.preview .r-table.area-ociosa th,.preview .r-table.area-ociosa td{padding:3px 4px;overflow-wrap:anywhere!important}}
+
 </style>
 <div class="layout"><aside class="editor"><h2>Dados do parecer</h2><p class="hint">Preencha os campos e, quando desejar, clique em “Mostrar prévia” para conferir o relatório. Gere o PDF compacto e salve o BKP completo. Para continuar a edição, abra o arquivo BKP.</p><div id="formGroups"></div><div id="responsaveisEditor"></div><div class="status" id="status" style="color:#42596d"></div></aside><main class="preview"><div class="preview-title"><span class="preview-summary">Prévia paginada • folhas A4</span><span class="preview-help">Clique na imagem para editar • Visualização A4</span></div><article id="report" class="paper"></article></main></div>
 <div class="image-edit-overlay" id="imageEditOverlay" role="presentation" hidden>
@@ -947,7 +975,7 @@ function item4ContatoEditor(){
  return container;
 }
 let data=blank(),handle=null;
-function blank(){const d={versao:'2.29',revisao:'R0',...FIXED_HEADER,dataParecer:new Date().toLocaleDateString('en-CA'),subordinada:'00',dataScap:'',mciCliente:'',numeroQL:'',valorImovel:'',padraoSaa:'',indicadoresItens:{},logradouro:'',numero:'',complemento:'',bairro:'',municipio:'',enderecoUf:'',cep:'',documentos:[],areas:[],areaColunas:[{id:'area_principal',titulo:'Área (m²)'}],areaTerreno:{},areaTotaisEditados:{},qtdPavimentos:0,existeAreaOciosa:false,areaOciosaColunas:[{id:'ociosa_principal',titulo:'Área ociosa (m²)'}],areaOciosaValores:[],areaOciosaTotaisEditados:{},legendasMosaico:{},observacoesResumo:'',dataConsultaInfra4all:'',responsaveisTecnicos:[{matricula:'',nome:''},{matricula:'',nome:''}],benfeitoriasRegistros:[],resumoRManual:false,resumoSManual:false,retornoAgencia:'',justificativaRetorno:'',areasSubutilizadasStatus:'',fotos:[],subitensAnalise:[],obrasRegistros:{obrasScap:[],fluxo:[],rede:[],planejamento:[],projetos:[]},historicoEdicao:[],potencialStatus:'',acessibilidadeStatus:'',avcbStatus:'',avcbVigencia:'',locationMapDataUrl:'',locationMapKey:'',locationMapError:'',locationMapSource:'',locationMapCredit:'',locationMapZoom:18,locationMapMode:'streets',locationMapShapes:[],locationMapRenderedUrl:'',locationMapLabelsStatus:'',resumo:SUMMARY_LABELS.map(rotulo=>({rotulo,valor:''}))};ensureSummaryChoices(d);return d}
+function blank(){const d={versao:'2.33',revisao:'R0',...FIXED_HEADER,dataParecer:new Date().toLocaleDateString('en-CA'),subordinada:'00',dataScap:'',mciCliente:'',numeroQL:'',valorImovel:'',padraoSaa:'',indicadoresItens:{},logradouro:'',numero:'',complemento:'',bairro:'',municipio:'',enderecoUf:'',cep:'',documentos:[],areas:[],areaColunas:[{id:'area_principal',titulo:'Área (m²)'}],areaTerreno:{},areaTotaisEditados:{},qtdPavimentos:0,existeAreaOciosa:false,areaOciosaColunas:[{id:'ociosa_principal',titulo:'Área ociosa (m²)'}],areaOciosaValores:[],areaOciosaTotaisEditados:{},legendasMosaico:{},observacoesResumo:'',dataConsultaInfra4all:'',responsaveisTecnicos:[{matricula:'',nome:''},{matricula:'',nome:''}],benfeitoriasRegistros:[],resumoRManual:false,resumoSManual:false,retornoAgencia:'',justificativaRetorno:'',areasSubutilizadasStatus:'',fotos:[],subitensAnalise:[],obrasRegistros:{obrasScap:[],fluxo:[],rede:[],planejamento:[],projetos:[]},historicoEdicao:[],potencialStatus:'',acessibilidadeStatus:'',avcbStatus:'',avcbVigencia:'',locationMapDataUrl:'',locationMapKey:'',locationMapError:'',locationMapSource:'',locationMapCredit:'',locationMapZoom:18,locationMapMode:'streets',locationMapShapes:[],locationMapRenderedUrl:'',locationMapLabelsStatus:'',resumo:SUMMARY_LABELS.map(rotulo=>({rotulo,valor:''}))};ensureSummaryChoices(d);return d}
 function example(){let d=blank();Object.assign(d,{dataParecer:'2026-11-06',scap:'90552675426',prefixo:'0938',subordinada:'00',dependencia:'JUNQUEIRÓPOLIS',logradouro:'Praça Álvaro Oliveira Junqueira',numero:'85',complemento:'',bairro:'Centro',municipio:'Junqueirópolis',enderecoUf:'SP',cep:'17890-008',descricao:'Imóvel comercial de três pavimentos (subsolo, térreo e 1º andar).',bemTerreno:'1022124',bemEdificacao:'1022125',perfil:'C',archibus:'SP0000193_001',latitude:'-21.511303',longitude:'-51.435462',retornoAgencia:'SIM',areasSubutilizadasStatus:'SIM',contato:'ANA LUCIA PELEGRINO',cargo:'GER MODULO UA',dataContato:'2026-11-05',relato:'O prédio da Agência está sendo totalmente utilizado pela Agência. Temos no subsolo uma sala de almoxarifado, que está ocupada com alguns móveis e documentos antigos, desde a fusão das Agências no nosso município. No segundo andar temos a sala de suporte que é utilizada diariamente por alguns funcionários e temos também a sala de reuniões.',analise:'Ocupação integral.',mercado:'Liquidez do imóvel é BAIXA (segundo o laudo de avaliações finalidade alienação número 260160120).',potencial:'O laudo 260160120 não apresentou parâmetros construtivos. Não localizado material na internet para definição do potencial construtivo. Prejudicado — existência de edificações de mais de dois pavimentos na região, indicando possível potencial construtivo.',acessibilidade:'Dependência acessível.',avcb:'A dependência não possui AVCB vigente.',padrao:'Varejo 2.0',obrasScap:'90992643012 — Manutenção no telhado: surgimento de goteiras em chuvas fortes.\n90992594670 — Subestação: OS 250161710, envolvendo transformador provisório.',fluxo:'Sem registros relevantes.',rede:'Sem registros relevantes.',planejamento:'Sem registros relevantes.',projetos:'2026-002259 PPCI / AVCB RENOVAÇÃO;\n2026001687 REFORMA DE TELHADO COBERTURA.',benfeitorias:'Sinais de infiltração.',documentos:[['Laudo de Avaliação final. Alienação','260160120','13/10/2026'],['Laudo de Avaliação final. Locação','260160120','13/10/2026'],['Laudo Circunstanciado','260160313','20/10/2026'],['Certidão de inteiro teor','2.001','07/08/2025'],['Certidão Negativa','001080000','2025'],['AVCB - CLCB','-','-'],['Projetos em DWG (mapoteca)','','']].map(x=>({nome:canonicalDoc(x[0]),descricao:[x[1]&&'Registro: '+x[1],x[2]&&'Data: '+x[2]].filter(Boolean).join(' | ')})),areas:[['1º Andar','Banco do Brasil','-','-','400,00','-','408,95','391,24','-','405,00'],['Térreo','Banco do Brasil','-','-','412,90','-','408,95','444,20','-','435,00'],['Subsolo','Banco do Brasil','-','-','135,00','-','130,00','137,30','-','-'],['Construída total','','947,90','947,90','947,90','947,90','947,90','972,74','948,00','-'],['Terreno','','988,00','988,00','-','988,00','988,00','988,00','988,00','988,00']].map(x=>Object.fromEntries(['pavimento','ocupacao',...LEGACY_AREA_KEYS].map((k,i)=>[k,x[i]])))});const vals=['3','988,00 m²','972,74 m²','947,90 m²','972,74 m²','100%','0,00 m²','SIM','-','-','-','-','-','-','-','NÃO','SIM','SIM','SIM','PREJUDICADO','SIM','NÃO','BAIXA'];d.resumo.forEach((x,i)=>x.valor=vals[i]);d.documentos=d.documentos.map(normalizeDocument);setupArea(d,{areas:d.areas});d.potencialStatus='Prejudicado';d.acessibilidadeStatus='Agencia acessível';d.liquidez='BAIXA';d.laudoAlienacaoNumero='260160120';return d}
 function el(tag,attrs={},children=[]){const e=document.createElement(tag);Object.entries(attrs).forEach(([k,v])=>{if(k==='class')e.className=v;else if(k==='text')e.textContent=v;else e.setAttribute(k,v)});children.forEach(c=>e.append(c));return e}
 // Máscaras locais, sem bibliotecas externas. Evitar remonta do formulário a cada tecla.
@@ -1019,7 +1047,7 @@ function normalizeImportedData(parsed){
   }
  }
  // Campos institucionais são imutáveis mesmo nos arquivos de versões anteriores.
- Object.assign(d,FIXED_HEADER);d.versao='2.25';d.revisao=String(parsed.revisao??parsed.numeroRevisao??'R0');
+ Object.assign(d,FIXED_HEADER);d.versao='2.33';d.revisao=String(parsed.revisao??parsed.numeroRevisao??'R0');
  // As preferências de salvamento pertencem ao BKP, não ao conteúdo do parecer ou ao PDF.
  delete d.salvamentoAutomatico;
  d.dataConsultaInfra4all=String(parsed.dataConsultaInfra4all||'');
@@ -2240,6 +2268,7 @@ function trackChanges(){
  }
  inspect(lastTracked,now,'');
  if(differences.length){
+  scheduleExitRecovery();
   data.historicoEdicao??=[];
   const entries=data.historicoEdicao, timestamp=timeStamp();
   for(const delta of differences){
@@ -3474,7 +3503,7 @@ galleryReport.addEventListener('load',e=>{
 function compressImage(file){return new Promise((resolve,reject)=>{const img=new Image(),url=URL.createObjectURL(file);img.onload=()=>{try{const scale=Math.min(1,1800/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale));c.getContext('2d').drawImage(img,0,0,c.width,c.height);resolve(c.toDataURL('image/jpeg',0.82))}catch(e){reject(e)}finally{URL.revokeObjectURL(url)}};img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('Formato de imagem não suportado'))};img.src=url})}
 // Arquivo BKP: JSON textual completo (inclui fotografias Base64, originais, camadas,
 // histórico, mapa e parâmetros do parecer). Somente o BKP permite recuperar a edição.
-function exportableParecerData(){const snapshot={...data,versao:'2.29',locationMapZoom:18};delete snapshot.locationMapError;return snapshot}
+function exportableParecerData(){const snapshot={...data,versao:'2.33',locationMapZoom:18};delete snapshot.locationMapError;return snapshot}
 function backupFileName(){return pdfFileBase().replace(/\.pdf$/i,'.bkp')}
 function backupAutosaveSettings(){
  // O nome da pasta pode ser serializado; a permissão de escrita e o handle não podem.
@@ -3482,6 +3511,7 @@ function backupAutosaveSettings(){
  return {ativado:!!state.enabled,intervaloMinutos:state.minutes,
   pastaSelecionada:isFirefoxBrowser?'Downloads (padrão do Firefox)':state.folder?.name||state.folderNameHint||'',
   downloadsAutomaticos:!!state.browserDownload,
+  baixarAoFechar:!!state.backupOnClose,
   destino:state.folder?'pasta':state.browserDownload?'downloads':'navegador'};
 }
 function backupBlob(){
@@ -3545,7 +3575,7 @@ window.addEventListener('beforeunload',()=>{if(activeBackupUrl)URL.revokeObjectU
 // indisponível, guardamos cópias de recuperação no IndexedDB do navegador.
 const AUTO_DB_NAME='bb-parecer-autosave', AUTO_DB_VERSION=1;
 const AUTO_PREFS_FALLBACK='bb-parecer-autosave-preferencias-v1';
-const autoState={enabled:false,minutes:5,folder:null,folderNameHint:'',folderPermission:'prompt',browserDownload:false,dbAvailable:false,timer:null,saving:false,lastRun:'',initDone:false};
+const autoState={enabled:false,minutes:5,folder:null,folderNameHint:'',folderPermission:'prompt',browserDownload:false,backupOnClose:true,dbAvailable:false,timer:null,saving:false,lastRun:'',initDone:false};
 const autoUI=id=>document.getElementById(id);
 // Mantém o aviso visível mesmo em navegadores sem o menu Configurações.
 function autoUpdateTopIndicator(mode='active', detail='', tooltip=''){
@@ -3598,7 +3628,7 @@ function autoReadFallbackPreferences(){
  try{return JSON.parse(localStorage.getItem(AUTO_PREFS_FALLBACK)||'null')}catch{return null}
 }
 function autoWriteFallbackPreferences(){
- try{localStorage.setItem(AUTO_PREFS_FALLBACK,JSON.stringify({enabled:autoState.enabled,minutes:autoState.minutes,browserDownload:autoState.browserDownload}))}catch{}
+ try{localStorage.setItem(AUTO_PREFS_FALLBACK,JSON.stringify({enabled:autoState.enabled,minutes:autoState.minutes,browserDownload:autoState.browserDownload,backupOnClose:autoState.backupOnClose}))}catch{}
 }
 function autoRenderSettings(){
  // Firefox: o destino é a pasta Downloads do próprio navegador.
@@ -3607,6 +3637,7 @@ function autoRenderSettings(){
  autoUI('autosaveEnabled').checked=autoState.enabled;
  autoUI('autosaveMinutes').value=autoState.minutes;
  autoUI('autosaveBrowserDownload').checked=autoState.browserDownload;
+ autoUI('backupOnClose').checked=autoState.backupOnClose;
  const supportsPicker=!isFirefoxBrowser&&typeof window.showDirectoryPicker==='function';
  const folderBtn=autoUI('autosaveFolderBtn');
  folderBtn.disabled=isFirefoxBrowser;
@@ -3739,6 +3770,7 @@ function autoRestoreBackupSettings(parsed){
  const minutes=Number(saved.intervaloMinutos);
  if(Number.isInteger(minutes)&&minutes>=1&&minutes<=120)autoState.minutes=minutes;
  autoState.browserDownload=isFirefoxBrowser||!!saved.downloadsAutomaticos;
+ if(typeof saved.baixarAoFechar==='boolean')autoState.backupOnClose=saved.baixarAoFechar;
  const name=String(saved.pastaSelecionada||'').slice(0,255);
  autoState.folderNameHint=isFirefoxBrowser?'Downloads (padrão do Firefox)':name;
  // Nunca utilizar outra pasta do navegador para um BKP que registra um destino diferente.
@@ -3802,13 +3834,14 @@ async function autoApplySettings(){
  if(!Number.isInteger(n)||n<1||n>120){alert('Informe um intervalo de 1 a 120 minutos.');autoUI('autosaveMinutes').focus();return}
  const enabled=autoUI('autosaveEnabled').checked;
  const browserDownload=isFirefoxBrowser||(typeof window.showDirectoryPicker!=='function'&&autoUI('autosaveBrowserDownload').checked);
+ const backupOnClose=autoUI('backupOnClose').checked;
  if(enabled&&!autoState.dbAvailable&&!autoState.folder&&!browserDownload){
   alert('Não foi possível ativar: o navegador não oferece armazenamento interno e nenhuma pasta foi autorizada.');return;
  }
- autoState.enabled=enabled;autoState.minutes=n;autoState.browserDownload=browserDownload;
+ autoState.enabled=enabled;autoState.minutes=n;autoState.browserDownload=browserDownload;autoState.backupOnClose=backupOnClose;
  autoWriteFallbackPreferences();
  if(autoState.dbAvailable){
-  try{await autoDatabaseRequest('settings','put',{key:'preferences',enabled,minutes:n,browserDownload})}
+  try{await autoDatabaseRequest('settings','put',{key:'preferences',enabled,minutes:n,browserDownload,backupOnClose})}
   catch(error){console.warn('Falha ao persistir configuração no IndexedDB',error)}
  }
  autoSchedule();
@@ -3835,11 +3868,11 @@ async function autoRecoverSnapshot(downloadOnly=false){
 }
 async function autoInit(){
  const fallback=autoReadFallbackPreferences();
- if(fallback){autoState.minutes=Number(fallback.minutes)||5;autoState.browserDownload=!!fallback.browserDownload}
+ if(fallback){autoState.minutes=Number(fallback.minutes)||5;autoState.browserDownload=!!fallback.browserDownload;if(typeof fallback.backupOnClose==='boolean')autoState.backupOnClose=fallback.backupOnClose}
  try{
   const stored=await autoDatabaseRequest('settings','get','preferences');
   autoState.dbAvailable=true;
-  if(stored){autoState.minutes=Number(stored.minutes)||5;autoState.browserDownload=!!stored.browserDownload}
+  if(stored){autoState.minutes=Number(stored.minutes)||5;autoState.browserDownload=!!stored.browserDownload;if(typeof stored.backupOnClose==='boolean')autoState.backupOnClose=stored.backupOnClose}
   try{
    const savedFolder=await autoDatabaseRequest('settings','get','folder');
    if(savedFolder?.handle){
@@ -3858,7 +3891,98 @@ async function autoInit(){
  // Cada nova abertura da página começa desativada, independentemente da preferência anterior.
  autoState.enabled=false;autoState.lastRun='';
  autoState.initDone=true;autoRenderSettings();autoSchedule();
+ showExitRecoveryBanner().catch(error=>console.warn('Falha ao verificar recuperação',error));
 }
+// v2.31 — Proteção ao fechar a aba ou o navegador.
+// Downloads disparados durante beforeunload/pagehide NÃO são garantidos pelo navegador.
+// A recuperação interna é salva antecipadamente, fora do evento de fechamento.
+let exitRecoveryTimer=null,exitRecoveryWrites=Promise.resolve(),exitDirty=false;
+let exitDownloadAttempted=false,exitRecoveredRecord=null;
+function exitHasUsefulForm(){
+ if(exitDirty)return true;
+ if((data.fotos||[]).length||(data.documentos||[]).length)return true;
+ return ['prefixo','dependencia','scap','logradouro','bairro','municipio','nomePrefixo','numeroBem','descricaoImovel','observacoesAreas'].some(k=>String(data[k]||'').trim());
+}
+function exitQueueLocalWrite(){
+ if(!autoState.dbAvailable||!exitHasUsefulForm())return Promise.resolve(false);
+ const blob=backupBlob(),filename='SAIDA_'+backupFileName(),key='SAIDA_'+autoDocumentKey(),savedAt=new Date().toISOString();
+ exitRecoveryWrites=exitRecoveryWrites.catch(()=>{}).then(async()=>{
+  await autoDatabaseRequest('snapshots','put',{key,filename,savedAt,blob});
+  return true;
+ });
+ return exitRecoveryWrites;
+}
+function scheduleExitRecovery(){
+ exitDirty=true;
+ if(exitRecoveryTimer!==null)clearTimeout(exitRecoveryTimer);
+ exitRecoveryTimer=setTimeout(()=>{exitRecoveryTimer=null;exitQueueLocalWrite().catch(e=>console.warn('Não foi possível gravar a recuperação ao sair',e));},1500);
+}
+function flushExitRecovery(){
+ if(exitRecoveryTimer!==null){clearTimeout(exitRecoveryTimer);exitRecoveryTimer=null;}
+ exitQueueLocalWrite().catch(e=>console.warn('Não foi possível gravar a recuperação ao sair',e));
+}
+function exitFileName(){
+ const stamp=new Date().toISOString().replace(/[-:]/g,'').replace('T','_').slice(0,15);
+ return 'SAIDA_'+backupFileName().replace(/\.bkp$/i,'_'+stamp+'.bkp');
+}
+function attemptExitBackupDownload(){
+ if(exitDownloadAttempted||!autoState.backupOnClose||!exitHasUsefulForm())return false;
+ exitDownloadAttempted=true;
+ try{
+  // Não usar timers, tarefas assíncronas nem o link temporário do BKP manual.
+  // Alguns navegadores bloqueiam este download após a perda da ativação de usuário.
+  const blob=backupBlob(),url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download=exitFileName();a.style.display='none';document.body.append(a);a.click();a.remove();
+  return true; // Solicitação de download, não comprovação de arquivo gravado.
+ }catch(error){console.warn('O navegador não permitiu iniciar o download ao sair',error);return false;}
+}
+function hideExitRecoveryBanner(){autoUI('exitRecoveryBanner').hidden=true;}
+async function showExitRecoveryBanner(){
+ if(!autoState.dbAvailable)return;
+ try{
+  const stored=await autoReadLatest();
+  if(!stored?.blob||!stored.savedAt)return;
+  exitRecoveredRecord=stored;
+  const when=new Date(stored.savedAt).toLocaleString('pt-BR');
+  autoUI('exitRecoveryMessage').textContent='Cópia local do formulário disponível ('+when+'). Você pode recuperá-la ou baixar o BKP.';
+  autoUI('exitRecoveryBanner').hidden=false;
+ }catch(error){console.warn('Não foi possível consultar a última cópia local',error)}
+}
+async function restoreExitRecovery(){
+ const record=exitRecoveredRecord;
+ if(!record?.blob)return;
+ if(!confirm('Recuperar a cópia local de '+new Date(record.savedAt).toLocaleString('pt-BR')+'? Os dados atuais serão substituídos.'))return;
+ try{
+  const parsed=JSON.parse(await record.blob.text());
+  if(!parsed||!Array.isArray(parsed.fotos)||!Array.isArray(parsed.resumo)||!Array.isArray(parsed.documentos))throw Error('Cópia inválida.');
+  data=normalizeImportedData(parsed);handle=null;autoDisableForOpenedForm();autoRestoreBackupSettings(parsed);
+  Object.keys(groupOpenState).forEach(k=>delete groupOpenState[k]);
+  resetTracking();renderEditor();renderReport();hideExitRecoveryBanner();scheduleExitRecovery();
+  status('Cópia local recuperada com fotografias, anotações e campos.');
+ }catch(error){console.error(error);alert('Não foi possível recuperar o formulário: '+error.message)}
+}
+// beforeunload/pagehide não podem aguardar que a gravação ou o download terminem.
+window.addEventListener('beforeunload',()=>{flushExitRecovery();attemptExitBackupDownload();});
+window.addEventListener('pagehide',()=>{flushExitRecovery();attemptExitBackupDownload();});
+document.addEventListener('visibilitychange',()=>{
+ if(document.visibilityState==='hidden')flushExitRecovery();
+});
+window.addEventListener('pageshow',()=>{exitDownloadAttempted=false});
+// Cópia preventiva: salva após mudanças relevantes, inclusive com salvamento periódico desligado.
+document.addEventListener('input',e=>{if(e.target.closest?.('.editor'))scheduleExitRecovery();},true);
+document.addEventListener('change',e=>{if(e.target.closest?.('.editor'))scheduleExitRecovery();},true);
+document.addEventListener('paste',e=>{if(e.target.closest?.('.editor'))scheduleExitRecovery();},true);
+document.addEventListener('pointerup',e=>{if(e.target.closest?.('#report,.image-edit-dialog'))scheduleExitRecovery();},false);
+autoUI('exitRecoveryDismiss').onclick=hideExitRecoveryBanner;
+autoUI('exitRecoveryRestore').onclick=restoreExitRecovery;
+autoUI('exitRecoveryDownload').onclick=()=>{
+ if(!exitRecoveredRecord?.blob)return;
+ download(exitRecoveredRecord.blob,exitRecoveredRecord.filename||'recuperacao.bkp');
+};
+autoUI('backupBeforeClose').onclick=()=>{
+ saveBackup();
+ autoNotice('BKP preparado para download. Confirme que ele apareceu na pasta Downloads antes de fechar a aba ou o navegador.');
+};
 // Configurações disponíveis no Google Chrome e no Microsoft Edge Chromium.
 // Ambos suportam a seleção de pasta quando a File System Access API está liberada.
 const browserBrands=navigator.userAgentData?.brands;
@@ -3894,7 +4018,7 @@ async function restoreBackup(file){
    throw Error('Arquivo sem a estrutura de backup de um parecer válido.');
   if(!confirm('Carregar este BKP e substituir os dados que estão atualmente no formulário?'))return;
   const restored=normalizeImportedData(parsed);
-  data=restored;handle=null;autoDisableForOpenedForm();autoRestoreBackupSettings(parsed);locationMapEditIndex=-1;locationMapEditDrag=null;locationMapDrawMode=false;locationMapDrawState=null;
+  data=restored;handle=null;autoDisableForOpenedForm();autoRestoreBackupSettings(parsed);scheduleExitRecovery();locationMapEditIndex=-1;locationMapEditDrag=null;locationMapDrawMode=false;locationMapDrawState=null;
   Object.keys(groupOpenState).forEach(k=>delete groupOpenState[k]);
   resetTracking();renderEditor();renderReport();
   status(`Backup aberto: ${file.name}. Dados, imagens, anotações e histórico restaurados.`);
@@ -4456,7 +4580,7 @@ async function savePdfByBrowser(){
  }
 }
 document.getElementById('pdfBtn').onclick=savePdfByBrowser;
-document.getElementById('newBtn').onclick=()=>{if(confirm('Criar novo relatório? Clique em Baixar BackUp para conservar os dados no BKP antes de criar um novo parecer.')){data=blank();handle=null;autoDisableForOpenedForm();locationMapEditIndex=-1;locationMapEditDrag=null;locationMapDrawMode=false;locationMapDrawState=null;Object.keys(groupOpenState).forEach(k=>delete groupOpenState[k]);resetTracking();renderEditor();renderReport();status('Novo parecer iniciado.')}};
+document.getElementById('newBtn').onclick=()=>{if(confirm('Criar novo relatório? Clique em Baixar BackUp para conservar os dados no BKP antes de criar um novo parecer.')){data=blank();exitDirty=false;handle=null;autoDisableForOpenedForm();locationMapEditIndex=-1;locationMapEditDrag=null;locationMapDrawMode=false;locationMapDrawState=null;Object.keys(groupOpenState).forEach(k=>delete groupOpenState[k]);resetTracking();renderEditor();renderReport();status('Novo parecer iniciado.')}};
 renderEditor();renderReport();fitPreviewWidth();
 autoInit().catch(error=>{console.error(error);autoNotice('Não foi possível inicializar o salvamento automático: '+error.message)});
 window.addEventListener('resize',fitPreviewWidth);
@@ -4618,7 +4742,7 @@ function fichaOcrRows(text){
  }
  return rows;
 }
-async function fichaOCRFromImagePDF(file,session){
+async function fichaOCRFromImagePDF(file,session,generic=false){
  const active=()=>fichaAssertExtractionOpen(session);
  fichaOcrStatus(session,'Este PDF não contém texto selecionável. Preparando leitura de imagem (OCR)...');
  const pdfjs=await fichaLoadScript(fichaOcrDependencies.pdfjs,'pdfjsLib');active();
@@ -4634,16 +4758,16 @@ async function fichaOCRFromImagePDF(file,session){
    logger:p=>{
     if(session!==extractionSession||!p||p.status!=='recognizing text')return;
     const value=Math.round((p.progress||0)*100);
-    fichaOcrStatus(session,`Reconhecendo a página ${fichaOcrCurrentPage} de ${Math.min(doc.numPages,3)}: ${value}%`);
+    fichaOcrStatus(session,`Reconhecendo a página ${fichaOcrCurrentPage} de ${Math.min(doc.numPages,generic?10:3)}: ${value}%`);
    }
   });
   active();extractionOcrWorker=worker;
   // Modo de bloco único mantém rótulos e valores na mesma linha nas fichas-extrato.
   await worker.setParameters({tessedit_pageseg_mode:'6',preserve_interword_spaces:'1'});
   const texts=[];
-  for(let i=1;i<=Math.min(doc.numPages,3);i++){
+  for(let i=1;i<=Math.min(doc.numPages,generic?10:3);i++){
    active();fichaOcrCurrentPage=i;
-   fichaOcrStatus(session,`Reconhecendo a página ${i} de ${Math.min(doc.numPages,3)}...`);
+   fichaOcrStatus(session,`Reconhecendo a página ${i} de ${Math.min(doc.numPages,generic?10:3)}...`);
    const page=await doc.getPage(i);active();
    const viewport=page.getViewport({scale:2.7});
    const canvas=document.createElement('canvas');canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height);
@@ -4654,7 +4778,7 @@ async function fichaOCRFromImagePDF(file,session){
    canvas.width=1;canvas.height=1;page.cleanup();
    const candidate=fichaExtratoFields(fichaOcrRows(texts.join('\n')));
    const enough=fichaImportChanges(candidate).length>=9&&candidate.laudo&&candidate.solicitacao&&candidate.valor;
-   if(enough)break; // Campos principais são normalmente todos encontrados na primeira folha.
+   if(!generic&&enough)break; // Ficha conhecida pode encerrar na primeira folha.
   }
   return fichaOcrRows(texts.join('\n'));
  }finally{
@@ -4741,6 +4865,350 @@ function fichaImportChanges(raw){
  if(desc)assignments.push(['__documento',desc,'Documentação fornecida: Laudo de avaliação final alienação']);
  return assignments;
 }
+// Acesso rápido ao JSON incorporado pelo próprio Parecer Técnico, sem baixar
+// bibliotecas: o PDF gerado contém um marcador inequívoco antes do anexo.
+async function nativeParecerPdfJson(file){
+ const bytes=new Uint8Array(await file.arrayBuffer());
+ if(bytes.length<8||!pdfWinAnsiBytesToText(bytes.slice(0,8)).startsWith('%PDF-'))return [];
+ const raw=pdfWinAnsiBytesToText(bytes);
+ const marker=raw.indexOf('%BBPARECER_JSON_ATTACHMENT_V1');if(marker<0)return [];
+ const stream=/\bstream(?:\r\n|\n|\r)/.exec(raw.slice(marker,marker+1200));
+ if(!stream)return [];
+ const start=marker+stream.index+stream[0].length;
+ const stop=raw.indexOf('endstream',start);if(stop<start)return [];
+ let content=bytes.slice(start,stop);
+ if(content.at(-1)===10)content=content.slice(0,-1);
+ if(content.at(-1)===13)content=content.slice(0,-1);
+ const dict=raw.slice(marker,start);
+ if(/\/FlateDecode/.test(dict)){
+  if(typeof DecompressionStream!=='function')return [];
+  const decompressed=new Blob([content]).stream().pipeThrough(new DecompressionStream('deflate'));
+  content=new Uint8Array(await new Response(decompressed).arrayBuffer());
+ }
+ try{return extractJsonEntries(JSON.parse(new TextDecoder('utf-8').decode(content)),'JSON incorporado no PDF');}
+ catch(err){console.info('O anexo JSON do PDF não pôde ser interpretado:',err?.message||err);return [];}
+}
+// v2.33 — extração não padronizada: ler texto PDF.js, JSON anexado ou OCR,
+// sem executar conteúdos de documentos e sem substituir o formulário integral.
+const EXTRACT_SKIP_JSON_PATH=/^(?:historicoEdicao|indicadoresItens|fotos|locationMap|legendasMosaico|salvamentoAutomatico|obrasRegistros|benfeitoriasRegistros|subitensAnalise|responsaveisTecnicos|areaOciosaValores|areaOciosaColunas|areaOciosaTotaisEditados|areaColunas|areaResumoColunas|areaTotaisEditados|pdfSemImagensNoJSON|revisao|versao|unidade|setor|titulo|cidadeData)(?:\.|\[|$)/i;
+function extractPlainValue(value){
+ if(value===null||value===undefined)return '';
+ if(typeof value==='boolean')return value?'SIM':'NÃO';
+ if(typeof value!=='string'&&typeof value!=='number')return '';
+ const text=String(value).trim();
+ if(!text||/^data:(?:image|application)\//i.test(text)||text.length>3500)return '';
+ return text;
+}
+function extractJsonEntries(value,source='JSON anexado',limit=170){
+ const found=[],seen=new Set();
+ function collect(label,v){
+  if(found.length>=limit)return;
+  const text=extractPlainValue(v),key=String(label||'').trim();
+  if(!text||!key||seen.has(key+'\u0000'+text))return;
+  seen.add(key+'\u0000'+text);found.push({id:'j'+found.length,label:key.slice(0,200),value:text,source});
+ }
+ function walk(node,path='',depth=0){
+  if(depth>7||found.length>=limit||node===undefined||node===null)return;
+  if(Array.isArray(node)){
+   for(let i=0;i<Math.min(node.length,60);i++){
+    const x=node[i];
+    if(x&&typeof x==='object'&&!Array.isArray(x)&&typeof x.rotulo==='string'&&x.valor!==undefined){collect(x.rotulo,x.valor);continue;}
+    if(x&&typeof x==='object'&&!Array.isArray(x)&&typeof x.nome==='string'&&x.descricao!==undefined){collect('Documentação · '+x.nome,x.descricao);continue;}
+    walk(x,path+' ['+(i+1)+']',depth+1);
+   }return;
+  }
+  if(typeof node==='object'){
+   const values=Object.entries(node).slice(0,200);
+   for(const [k,v] of values){
+    if(k==='__proto__'||k==='prototype'||k==='constructor')continue;
+    const next=path?path+' · '+k:k;
+    if(EXTRACT_SKIP_JSON_PATH.test(k)||EXTRACT_SKIP_JSON_PATH.test(next.replace(/ · /g,'.')))continue;
+    walk(v,next,depth+1);
+   }return;
+  }
+  collect(path,node);
+ }
+ walk(value);return found;
+}
+function extractPdfTextEntries(lines,source='Texto do PDF',limit=180){
+ const found=[],seen=new Set();
+ const combined=[];
+ for(let i=0;i<lines.length;i++){
+  const original=typeof lines[i]==='string'?lines[i]:lines[i]?.text||'';
+  const line=String(original).replace(/[\t\u00a0]+/g,' ').replace(/ {3,}/g,'  ').trim();
+  if(!line||line.length>850)continue;
+  combined.push(line);
+ }
+ for(let i=0;i<combined.length&&found.length<limit;i++){
+  const line=combined[i];
+  let m=line.match(/^(.{2,100}?)\s*[:：]\s*(.{1,600})$/);
+  if(!m)m=line.match(/^(.{3,90}?)\s+[–—-]\s+(.{2,500})$/);
+  if(!m)m=line.match(/^((?:área|area|latitude|longitude|n[úu]mero|inscri[çc][ãa]o|prefixo|endere[çc]o|munic[íi]pio|bairro|valor|liquidez|data|matr[íi]cula)[\wÀ-ÿ\s/().-]{0,80}?)\s{2,}(.{2,500})$/i);
+  let label,value;
+  if(m){label=m[1].trim();value=m[2].trim();}
+  else if(i+1<combined.length&&/^.{3,55}:$/.test(line)&&combined[i+1].length<400){label=line.slice(0,-1);value=combined[++i];}
+  else {label='Trecho '+(i+1);value=line;}
+  if(!value||/^[-–—\s]+$/.test(value))continue;
+  const dedup=label+'\u0000'+value;
+  if(seen.has(dedup))continue;seen.add(dedup);
+  found.push({id:'t'+found.length,label,value,source});
+ }
+ return found;
+}
+function extractJoinEntries(jsonEntries,textEntries){
+ const result=[],seen=new Set();
+ for(const e of [...jsonEntries,...textEntries]){
+  const text=(e.label+'\u0000'+e.value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  if(seen.has(text))continue;
+  seen.add(text);result.push({...e,id:'e'+result.length});
+  if(result.length>=180)break;
+ }
+ return result;
+}
+async function inspectPdfWithPdfJs(file,session){
+ const pdfjs=await fichaLoadScript(fichaOcrDependencies.pdfjs,'pdfjsLib');
+ fichaAssertExtractionOpen(session);
+ pdfjs.GlobalWorkerOptions.workerSrc=fichaOcrDependencies.pdfWorker;
+ const bytes=new Uint8Array(await file.arrayBuffer());fichaAssertExtractionOpen(session);
+ const task=pdfjs.getDocument({data:bytes});let doc;
+ try{
+  doc=await task.promise;fichaAssertExtractionOpen(session);
+  const entries=[];
+  const attachments=await doc.getAttachments().catch(()=>null);
+  for(const [name,attachment] of Object.entries(attachments||{})){
+   if(!/\.(?:json|bkp|txt)$/i.test(name)&&!/\.(?:json|bkp|txt)$/i.test(attachment?.filename||'')&&!/json/i.test(attachment?.contentType||''))continue;
+   if(!attachment?.content||attachment.content.length>8*1024*1024)continue;
+   try{
+    const decoded=new TextDecoder('utf-8',{fatal:false}).decode(attachment.content);
+    const parsed=JSON.parse(decoded.replace(/^\uFEFF/,''));
+    entries.push(...extractJsonEntries(parsed,'JSON incorporado: '+(attachment.filename||name)));
+   }catch(error){console.info('Anexo JSON não legível:',name,error.message);}
+  }
+  const lines=[];
+  const pages=Math.min(doc.numPages,16);
+  for(let i=1;i<=pages;i++){
+   fichaAssertExtractionOpen(session);
+   fichaOcrStatus(session,`Lendo texto da página ${i} de ${pages}...`);
+   const page=await doc.getPage(i);const content=await page.getTextContent();
+   const parts=(content.items||[]).filter(item=>String(item.str||'').trim()).map(item=>({str:String(item.str),x:Number(item.transform?.[4]||0),y:Number(item.transform?.[5]||0),width:Number(item.width||0)}));
+   // Agrupamento por linha para preservar pares título/valor em PDFs que dividem os rótulos em fragmentos.
+   const byLine=[];
+   for(const part of parts){
+    let group=byLine.find(g=>Math.abs(g.y-part.y)<=3.1);
+    if(!group){group={y:part.y,items:[]};byLine.push(group)}group.items.push(part);
+   }
+   byLine.sort((a,b)=>b.y-a.y);
+   for(const row of byLine){
+    row.items.sort((a,b)=>a.x-b.x);
+    let line='',lastEnd=-Infinity;
+    for(const part of row.items){
+     const gap=part.x-lastEnd;
+     if(line&&gap>1.5&&!/\s$/.test(line)&&!/^\s/.test(part.str))line+=' ';
+     line+=part.str;lastEnd=Math.max(lastEnd,part.x+part.width);
+    }
+    if(line.trim())lines.push(line.trim());
+   }
+   page.cleanup();
+  }
+  return {entries,lines,pages:doc.numPages,scanned:!lines.some(line=>/[A-Za-zÀ-ÿ]{3}/.test(line))};
+ }finally{if(doc)await doc.destroy().catch(()=>{});else task.destroy?.();}
+}
+function extractTargetOptions(){
+ const groups=[],added=new Set();
+ const add=(group,value,title)=>{
+  if(added.has(value))return;
+  let entry=groups.find(x=>x.name===group);
+  if(!entry){entry={name:group,options:[]};groups.push(entry)}
+  entry.options.push({value,title});added.add(value);
+ };
+ for(const g of FIELD_GROUPS){
+  for(const [key,title,type] of g.fields||[]){
+   if(type==='market-controls'||type==='date-ignored')continue;
+   add(g.title,'data:'+key,title);
+  }
+ }
+ for(const [key,title,group] of [
+  ['liquidez','Liquidez','6. Características do imóvel'],
+  ['laudoAlienacaoNumero','Número do laudo de avaliação final alienação','6. Características do imóvel'],
+  ['retornoAgencia','Houve retorno da agência?','4. Áreas subutilizadas e/ou ociosas'],
+  ['justificativaRetorno','Justificativa para ausência de retorno','4. Áreas subutilizadas e/ou ociosas'],
+  ['areasSubutilizadasStatus','Possui áreas subutilizadas?','4. Áreas subutilizadas e/ou ociosas']
+ ])add(group,'data:'+key,title);
+ add('9. Tabela resumo','data:observacoesResumo','Observações da tabela resumo');
+ add('9. Tabela resumo','special:areaAverbada','Área averbada em matrícula (criar coluna de referência)');
+ for(const c of data.areaColunas||[]){
+  const title=c.titulo||'Coluna de área';
+  add('2. Ocupação e áreas','area:terreno:'+c.id,'Terreno — '+title);
+  add('2. Ocupação e áreas','area:total:'+c.id,'Construída total — '+title);
+  (data.areas||[]).forEach((r,i)=>add('2. Ocupação e áreas','area:pavimento:'+i+':'+c.id,(r.pavimento||'Pavimento '+(i+1))+' — '+title));
+ }
+ for(const c of data.areaOciosaColunas||[]){
+  add('2. Ocupação por pavimento','ociosa:total:'+c.id,'Total — '+c.titulo);
+  (data.areas||[]).forEach((r,i)=>add('2. Ocupação por pavimento','ociosa:pavimento:'+i+':'+c.id,(r.pavimento||'Pavimento '+(i+1))+' — '+c.titulo));
+ }
+ for(const type of DOCUMENT_TYPES)add('1. Documentação fornecida','doc:'+type,'Adicionar documento — '+type);
+ for(const label of [...SUMMARY_SELECT_LABELS,...SUMMARY_EDITABLE_AREAS])add('9. Tabela resumo','summary:'+label,label);
+ for(const i of [0,1]){
+  add('Responsáveis pelo parecer',`responsavel:${i}:matricula`,`Responsável ${i+1} — Matrícula`);
+  add('Responsáveis pelo parecer',`responsavel:${i}:nome`,`Responsável ${i+1} — Nome`);
+ }
+ return groups;
+}
+function guessExtractTarget(label){
+ const k=fichaNormalize(String(label||'').replace(/[^A-Za-zÀ-ÿ0-9]+/g,' '));
+ const has=re=>re.test(k);
+ const dataKeys=new Set(extractTargetOptions().flatMap(g=>g.options.filter(o=>o.value.startsWith('data:')).map(o=>o.value.slice(5))));
+ const last=k.split(' ').at(-1);
+ const match=[...dataKeys].find(key=>fichaNormalize(key)===k||fichaNormalize(key)===last);
+ if(match)return 'data:'+match;
+ const hints=[
+  [/\bnumero (do )?ql\b|\bsolicitacao\b/,'data:numeroQL'],
+  [/\bvalor (do )?(bem|imovel)\b/,'data:valorImovel'],
+  [/\bnome (da )?dependencia\b|\bagencia\b/,'data:dependencia'],
+  [/\bbem (de )?edificacao\b|\bcodigo do bem\b/,'data:bemEdificacao'],
+  [/\bbem (do )?terreno\b/,'data:bemTerreno'],
+  [/\bcep\b/,'data:cep'],
+  [/\blatitude\b/,'data:latitude'],[/\blongitude\b/,'data:longitude'],
+  [/\bliquidez\b/,'data:liquidez'],
+  [/\barea (do )?terreno\b/,'area:terreno:'+String(data.areaColunas?.[0]?.id||'area_principal')],
+  [/\barea (?:total )?averbada\b|\baverbada em matricula\b/,'special:areaAverbada'],
+  [/\barea (total )?construida\b/,'area:total:'+String(data.areaColunas?.[0]?.id||'area_principal')]
+ ];
+ for(const [re,target] of hints)if(has(re))return target;
+ return '';
+}
+function renderGenericExtraction(file,entries,details=''){
+ const pending=pendingFichaExtrato;
+ if(!pending)return;
+ pending.mode='generic';pending.entries=entries.map(e=>({...e,target:guessExtractTarget(e.label),selected:false}));
+ extractionResult.replaceChildren();
+ const header=el('p',{class:'extraction-summary',text:`Arquivo: ${file.name} • ${entries.length} informações identificadas • documento não padronizado${details?' • '+details:''}.`});
+ extractionResult.append(header);
+ const guide=el('p',{class:'autosave-help',text:'Para cada informação, marque “Adicionar” e selecione o campo do Parecer Técnico. Verifique ou corrija o texto reconhecido. Nenhum campo será alterado antes da confirmação.'});
+ extractionResult.append(guide);
+ const actions=el('div',{class:'extraction-choices'}),count=el('span',{class:'extraction-selected-count'});
+ const all=el('button',{class:'small-btn',type:'button',text:'Marcar com destino'});
+ const none=el('button',{class:'small-btn',type:'button',text:'Desmarcar todas'});
+ const checkboxes=[];
+ function refresh(){const n=pending.entries.filter(e=>e.selected&&e.target).length;const missing=pending.entries.filter(e=>e.selected&&!e.target).length;
+  count.textContent=`${n} informação(ões) prontas${missing?' • '+missing+' sem destino':''}`;
+  extractionApplyButton.disabled=n===0||missing>0;
+  extractionApplyButton.textContent=n===1?'Adicionar 1 informação':`Adicionar ${n} informações`;
+ }
+ all.onclick=()=>{for(const [entry,check] of checkboxes){entry.selected=!!entry.target;check.checked=entry.selected;}refresh();};
+ none.onclick=()=>{for(const [entry,check] of checkboxes){entry.selected=false;check.checked=false;}refresh();};
+ actions.append(all,none,count);extractionResult.append(actions);
+ const table=el('table',{class:'extraction-free-table'});
+ const thead=el('thead');thead.innerHTML='<tr><th scope="col">Adicionar / Título ou chave</th><th scope="col">Informação extraída (editável)</th><th scope="col">Inserir no campo do Parecer Técnico</th></tr>';table.append(thead);
+ const tbody=el('tbody'),options=extractTargetOptions();
+ for(const entry of pending.entries){
+  const tr=el('tr'),cellLabel=el('th'),cellValue=el('td'),cellTarget=el('td');
+  const check=el('input',{type:'checkbox','aria-label':'Adicionar '+entry.label});check.checked=false;
+  const label=el('label',{class:'extraction-select-label'});label.append(check,el('span',{text:entry.label}));
+  const source=el('span',{class:'extract-source',text:entry.source});cellLabel.append(label,source);
+  const value=el('textarea',{class:'extract-value',rows:'2','aria-label':'Valor de '+entry.label});value.value=entry.value;
+  value.oninput=()=>{entry.value=value.value};cellValue.append(value);
+  const target=el('select',{class:'extract-target','aria-label':'Campo de destino para '+entry.label});
+  target.append(el('option',{value:'',text:'— Selecione o campo de destino —'}));
+  for(const group of options){const optgroup=el('optgroup',{label:group.name});
+   for(const item of group.options)optgroup.append(el('option',{value:item.value,text:item.title}));
+   target.append(optgroup);
+  }
+  target.value=entry.target;
+  target.onchange=()=>{entry.target=target.value;if(entry.target){entry.selected=true;check.checked=true;}tr.classList.toggle('extract-active',entry.selected);refresh();};
+  check.onchange=()=>{entry.selected=check.checked;tr.classList.toggle('extract-active',entry.selected);refresh();};
+  cellTarget.append(target);tr.append(cellLabel,cellValue,cellTarget);tbody.append(tr);checkboxes.push([entry,check]);
+ }
+ table.append(tbody);extractionResult.append(table);
+ extractionResult.append(el('p',{class:'autosave-help',text:'A classificação e o reconhecimento de caracteres são apenas sugestões. Confira os valores, principalmente datas, números, áreas, coordenadas e campos de matrícula. Textos e JSON são processados no navegador; o OCR necessita carregar bibliotecas da internet.'}));
+ refresh();
+}
+function normalizeExtractValue(target,raw){
+ const text=String(raw??'').trim();if(!text)return {ok:false,reason:'Valor vazio'};
+ const bad=reason=>({ok:false,reason});
+ const numericArea=()=>{const n=areaNumber(text.replace(/m[²2]/gi,'').replace(/\b(?:m2|metros quadrados)\b/gi,''));return n===null?null:areaFormatted(n)};
+ if(target==='special:areaAverbada'){const n=numericArea();return n===null?bad('Área averbada inválida em m²'):{ok:true,value:n};}
+ if(target.startsWith('area:')||target.startsWith('ociosa:')){
+  const n=numericArea();return n===null?bad('Área inválida em m²'): {ok:true,value:n};
+ }
+ if(target.startsWith('doc:'))return {ok:true,value:text.slice(0,1800)};
+ if(target.startsWith('summary:')){
+  const label=target.slice(8);
+  if(SUMMARY_EDITABLE_AREAS.includes(label)){const n=numericArea();return n===null?bad('Área inválida'): {ok:true,value:n+' m²'};}
+  const normalized=normalizeSummaryChoice(text,label);
+  if(normalized==='-'&&!/^[-–]$/.test(text))return bad('A opção não corresponde aos valores da tabela-resumo');
+  return {ok:true,value:normalized};
+ }
+ if(target.startsWith('responsavel:')){const f=target.split(':')[2];if(f==='matricula'){const digits=text.replace(/\D/g,'').slice(0,7);return digits?{ok:true,value:'F'+digits}:bad('Matrícula inválida');}return {ok:true,value:text.slice(0,160)};}
+ const key=target.slice(5),defs=FIELD_GROUPS.flatMap(g=>g.fields||[]),type=defs.find(f=>f[0]===key)?.[2]||'text';
+ if(type==='date'){
+  let m=text.match(/^(\d{2})\/(\d{2})\/(\d{4})$/),iso=m?`${m[3]}-${m[2]}-${m[1]}`:text.match(/^\d{4}-\d{2}-\d{2}$/)?.[0];
+  if(!iso||!/^\d{4}-\d{2}-\d{2}$/.test(iso))return bad('Data deve ser dd/mm/aaaa ou aaaa-mm-dd');
+  const d=new Date(iso+'T00:00:00Z');return !Number.isNaN(d.getTime())&&d.toISOString().slice(0,10)===iso?{ok:true,value:iso}:bad('Data inválida');
+ }
+ if(type==='currency'){const n=areaNumber(text.replace(/R\$/gi,''));return n===null?bad('Valor monetário inválido'):{ok:true,value:areaFormatted(n)};}
+ if(type==='coordinate'){const n=parseCoordinateValue(text,key==='latitude'?'lat':'lng');return n===null?bad('Coordenada inválida'):{ok:true,value:n.toFixed(6)+'°'};}
+ if(key==='prefixo'||key==='subordinada'||key==='scap'||key==='bemTerreno'||key==='bemEdificacao'){
+  const digits=normalizeDigits(text,NUMERIC_MASKS[key]);return digits?{ok:true,value:digits}:bad('Número inválido');
+ }
+ if(key==='cep'){const digits=normalizeDigits(text,8);return digits.length===8?{ok:true,value:digits.slice(0,5)+'-'+digits.slice(5)}:bad('CEP inválido');}
+ if(key==='enderecoUf'||type==='uf-select'){const uf=text.toUpperCase();return BRAZIL_STATES.includes(uf)?{ok:true,value:uf}:bad('UF inválida');}
+ if(type==='perfil-select'){const v=text.toUpperCase();return ['A','B','C'].includes(v)?{ok:true,value:v}:bad('Perfil inválido');}
+ if(type==='liquidez-select'||key==='liquidez'){const v=fichaNormalize(text).toUpperCase();const option={'ALTA':'ALTA','MEDIA':'MÉDIA','BAIXA':'BAIXA'}[v];return option?{ok:true,value:option}:bad('Liquidez deve ser ALTA, MÉDIA ou BAIXA');}
+ const choices=type==='potencial-select'?['Possui potencial construtivo','Não possui potencial construtivo','Prejudicado']:
+  type==='acessibilidade-select'?['Agencia acessível','Não acessível','Acessibilidade em andamento']:
+  type==='avcb-select'?['Possui AVCB','Não possui AVCB']:
+  type==='padrao-select'?['Padrão BNC','Padrão 98','Padrão 2.0','Padrão 3.0','Sem padrão']:
+  type==='padrao-saa-select'?['Padrão BNC','Padrão 98','Padrão 2.0','Padrão 3.0','Sem padrão','High-Tech']:null;
+ if(choices){let value=choices.find(c=>fichaNormalize(c)===fichaNormalize(text));
+  if(!value&&/^(sim|nao|não|prejudicado)$/i.test(text)){
+   if(type==='potencial-select')value=/^sim$/i.test(text)?choices[0]:/^prejudicado$/i.test(text)?choices[2]:choices[1];
+   if(type==='avcb-select')value=/^sim$/i.test(text)?choices[0]:choices[1];
+   if(type==='acessibilidade-select')value=/^sim$/i.test(text)?choices[0]:choices[1];
+  }
+  return value?{ok:true,value}:bad('Selecione um valor válido para este campo');
+ }
+ if(['retornoAgencia','areasSubutilizadasStatus'].includes(key)){
+  const v=fichaNormalize(text).toUpperCase();const normalized=v==='NAO'?'NÃO':v;
+  return ['SIM','NÃO',...(key==='areasSubutilizadasStatus'?['PREJUDICADO']:[])].includes(normalized)?{ok:true,value:normalized}:bad('Resposta deve ser SIM, NÃO'+(key==='areasSubutilizadasStatus'?' ou PREJUDICADO':''));
+ }
+ return {ok:true,value:text.slice(0,type==='textarea'?6000:500)};
+}
+function importExtractTarget(target,value,label){
+ if(target==='special:areaAverbada'){
+  const id='extracao_matricula_averbada';
+  data.areaColunas??=[];
+  if(!data.areaColunas.some(c=>c.id===id))data.areaColunas.push({id,titulo:'Matrícula — área averbada'});
+  data.areaTotaisEditados??={};data.areaTotaisEditados[id]=value;
+  data.areaResumoColunas??={};data.areaResumoColunas[SUMMARY_LABELS[3]]=id;
+  return;
+ }
+ if(target.startsWith('data:')){data[target.slice(5)]=value;return;}
+ if(target.startsWith('doc:')){
+  const name=target.slice(4);
+  const descricao=label&&!(label.toLowerCase().startsWith('trecho '))?label+': '+value:value;
+  if(!(data.documentos||[]).some(d=>canonicalDoc(d.nome)===name&&d.descricao===descricao))data.documentos.push({nome:name,descricao});return;
+ }
+ if(target.startsWith('summary:')){const label=target.slice(8);summaryItem(label).valor=value;
+  if(label===SUMMARY_WORKS_LABEL)data.resumoRManual=true;
+  if(label===SUMMARY_IMPROVEMENTS_LABEL)data.resumoSManual=true;
+  return;
+ }
+ if(target.startsWith('responsavel:')){const parts=target.split(':');data.responsaveisTecnicos[Number(parts[1])][parts[2]]=value;return;}
+ const parts=target.split(':'),type=parts[0],scope=parts[1];
+ if(type==='area'){
+  if(scope==='terreno'){data.areaTerreno??={};data.areaTerreno[parts[2]]=value;}
+  else if(scope==='total'){data.areaTotaisEditados??={};data.areaTotaisEditados[parts[2]]=value;}
+  else if(scope==='pavimento'&&data.areas[Number(parts[2])]){data.areas[Number(parts[2])].valores??={};data.areas[Number(parts[2])].valores[parts[3]]=value;}
+ }
+ if(type==='ociosa'){
+  data.existeAreaOciosa=true;
+  syncAreaOciosaRows();
+  if(scope==='total'){data.areaOciosaTotaisEditados??={};data.areaOciosaTotaisEditados[parts[2]]=value;}
+  else if(scope==='pavimento'&&data.areaOciosaValores[Number(parts[2])])data.areaOciosaValores[Number(parts[2])].valores[parts[3]]=value;
+ }
+}
+
 function renderFichaPreview(file,changes,viaOCR=false){
  extractionResult.replaceChildren();
  const pending=pendingFichaExtrato;
@@ -4787,39 +5255,105 @@ function renderFichaPreview(file,changes,viaOCR=false){
 }
 extractionFilePicker.addEventListener('change',async e=>{
  const file=e.target.files?.[0];e.target.value='';if(!file)return;
- if(!/\.pdf$/i.test(file.name)&&file.type!=='application/pdf'){
-  alert('Selecione um arquivo PDF.');return;
+ if(!/\.(pdf|json|bkp)$/i.test(file.name)&&!['application/pdf','application/json'].includes(file.type)){
+  alert('Selecione um arquivo PDF, JSON ou BKP.');return;
  }
  const session=++extractionSession;
  extractionOverlay.hidden=false;extractionApplyButton.disabled=true;pendingFichaExtrato=null;
- fichaOcrStatus(session,'Lendo o texto do PDF localmente...');
+ fichaOcrStatus(session,'Lendo o documento localmente...');
  try{
-  let rows=[],raw,changes,viaOCR=false;
-  try{
-   rows=pdfExtractTextRows(await pdfStreamStrings(file));
-   raw=fichaExtratoFields(rows);changes=fichaImportChanges(raw);
-  }catch(error){
-   // PDFs digitalizados não trazem operadores de texto; um parser de streams
-   // simples também pode não suportar compactação/fonte especial.
-   console.info('Tentativa de extração textual:',error.message);
+  let entries=[],rows=[],raw={},changes=[],viaOCR=false,source='';
+  if(/\.(json|bkp)$/i.test(file.name)||file.type==='application/json'){
+   const parsed=JSON.parse((await file.text()).replace(/^\uFEFF/,''));
+   entries=extractJsonEntries(parsed,'Arquivo '+file.name);
+   source='JSON/BKP';
+  }else{
+   // Primeiro manter o caminho já validado para fichas-extrato conhecidas.
+   try{
+    rows=pdfExtractTextRows(await pdfStreamStrings(file));
+    raw=fichaExtratoFields(rows);changes=fichaImportChanges(raw);
+   }catch(err){console.info('Texto PDF via fluxo nativo:',err?.message||err);}
+   fichaAssertExtractionOpen(session);
+   if(changes.length>=3&&(raw.laudo||raw.solicitacao||raw.bemEdificacao)){
+    pendingFichaExtrato={file,raw,changes,viaOCR:false,mode:'known'};
+    renderFichaPreview(file,changes,false);return;
+   }
+   let inspection=null;
+   let nativeEntries=[];
+   try{nativeEntries=await nativeParecerPdfJson(file);}catch(err){console.info('Anexo PDF:',err?.message||err)}
+   try{
+    inspection=await inspectPdfWithPdfJs(file,session);
+    source=inspection.entries.length?'JSON incorporado e texto do PDF':'Texto do PDF';
+    rows=fichaOcrRows(inspection.lines.join('\n'));
+    raw=fichaExtratoFields(rows);changes=fichaImportChanges(raw);
+   }catch(err){
+    if(session!==extractionSession)return;
+    console.info('Inspeção PDF.js:',err?.message||err);
+   }
+   fichaAssertExtractionOpen(session);
+   if(changes.length>=3&&(raw.laudo||raw.solicitacao||raw.bemEdificacao)){
+    pendingFichaExtrato={file,raw,changes,viaOCR:false,mode:'known'};
+    renderFichaPreview(file,changes,false);return;
+   }
+   const fromText=inspection?.lines?.length?inspection.lines:rows.map(r=>(r.parts||[]).map(p=>p.text||'').join(' '));
+   entries=extractJoinEntries([...nativeEntries,...(inspection?.entries||[])],extractPdfTextEntries(fromText));
+   if(!fromText.some(l=>/[a-zA-ZÀ-ÿ]{3}/.test(l))&&!inspection?.entries?.length&&!nativeEntries.length){
+    viaOCR=true;
+    rows=await fichaOCRFromImagePDF(file,session,true);
+    fichaAssertExtractionOpen(session);
+    raw=fichaExtratoFields(rows);changes=fichaImportChanges(raw);
+    if(changes.length>=3&&(raw.laudo||raw.solicitacao||raw.bemEdificacao)){
+     pendingFichaExtrato={file,raw,changes,viaOCR:true,mode:'known'};
+     renderFichaPreview(file,changes,true);return;
+    }
+    const texts=rows.map(r=>(r.parts||[]).map(p=>p.text||'').join(' '));
+    entries=extractJoinEntries(entries,extractPdfTextEntries(texts,'OCR da fotografia'));
+    source='OCR do PDF digitalizado';
+   }
+   if(inspection?.pages>16)source+=' (texto das 16 primeiras páginas)';
+   if(viaOCR&&inspection?.pages>10)source+=' (OCR das 10 primeiras páginas)';
   }
   fichaAssertExtractionOpen(session);
-  if(!changes||changes.length<3||(!raw.laudo&&!raw.solicitacao&&!raw.bemEdificacao)){
-   viaOCR=true;
-   rows=await fichaOCRFromImagePDF(file,session);
-   raw=fichaExtratoFields(rows);changes=fichaImportChanges(raw);
-  }
-  fichaAssertExtractionOpen(session);
-  if(changes.length<3||(!raw.laudo&&!raw.solicitacao&&!raw.bemEdificacao))throw new Error('Não foram encontrados campos suficientes de uma Ficha Extrato compatível. Confira a qualidade da digitalização.');
-  pendingFichaExtrato={file,raw,changes,viaOCR};renderFichaPreview(file,changes,viaOCR);extractionApplyButton.disabled=false;
+  if(!entries.length)throw new Error('Nenhuma informação legível encontrada. Verifique se o documento contém texto ou se a digitalização permite OCR.');
+  pendingFichaExtrato={file,entries,mode:'generic',viaOCR};
+  renderGenericExtraction(file,entries,source);
  }catch(error){
   if(session!==extractionSession)return;
-  console.error('Extração da ficha:',error);
-  extractionResult.textContent=`Não foi possível extrair os campos: ${error.message}\nSe o PDF for digitalizado, é preciso conexão à internet para carregar o OCR. O arquivo PDF não é enviado a servidores.`;
+  console.error('Extração:',error);
+  extractionResult.textContent=`Não foi possível extrair informações: ${error.message}\nPara PDF digitalizado, é necessária conexão à internet para carregar o OCR. O arquivo não é enviado a servidores pelo aplicativo.`;
  }
 });
 extractionApplyButton.addEventListener('click',()=>{
  const pending=pendingFichaExtrato;if(!pending)return;
+ if(pending.mode==='generic'){
+  const selected=pending.entries.filter(e=>e.selected);
+  if(!selected.length)return;
+  const issues=[],ready=[];
+  for(const entry of selected){
+   if(!entry.target){issues.push(entry.label+': selecione o campo de destino');continue;}
+   const norm=normalizeExtractValue(entry.target,entry.value);
+   if(!norm.ok){issues.push(entry.label+': '+norm.reason);continue;}
+   ready.push({target:entry.target,value:norm.value,label:entry.label});
+  }
+  if(issues.length){alert('Confira os seguintes dados antes de preencher:\n• '+issues.slice(0,12).join('\n• ')+(issues.length>12?'\n...':''));return;}
+  const duplicates=new Set(),repeated=[];
+  for(const item of ready){if(item.target.startsWith('doc:'))continue;if(duplicates.has(item.target))repeated.push(item.target);duplicates.add(item.target);}
+  if(repeated.length){alert('O mesmo campo de destino foi selecionado para mais de uma informação. Escolha um destino diferente para evitar perda de valores.');return;}
+  const overrides=ready.filter(x=>{
+   if(x.target.startsWith('data:'))return String(data[x.target.slice(5)]??'').trim()&&String(data[x.target.slice(5)]).trim()!==x.value;
+   if(x.target.startsWith('summary:'))return String(summaryItem(x.target.slice(8)).valor??'').trim()&&!['','-'].includes(String(summaryItem(x.target.slice(8)).valor).trim());
+   if(x.target==='special:areaAverbada')return !!data.areaTotaisEditados?.extracao_matricula_averbada;
+   if(x.target.startsWith('area:total:'))return !!data.areaTotaisEditados?.[x.target.slice(11)];
+   if(x.target.startsWith('area:terreno:'))return !!data.areaTerreno?.[x.target.slice(13)];
+   return false;
+  });
+  if(overrides.length&&!confirm(`Você selecionou ${ready.length} informação(ões). ${overrides.length} campo(s) já têm conteúdo e poderão ser substituídos. Deseja continuar?`))return;
+  for(const {target,value,label} of ready)importExtractTarget(target,value,label);
+  closeExtractionDialog();syncSummaryFields();renderEditor();renderReport();updateEditorLocationMap();trackChanges();
+  status(`${ready.length} informação(ões) extraída(s) e incorporada(s) aos campos selecionados. Confira o parecer.`);
+  return;
+ }
+ // Ficha Extrato conhecida: preservar o mapeamento padrão e a seleção individual.
  const changes=pending.changes.filter(([key])=>pending.selected?.has(key));
  if(!changes.length)return;
  const overrides=changes.filter(([key,value])=>key!=='__documento'&&String(data[key]??'').trim()&&String(data[key]).trim()!==String(value).trim());
@@ -4830,13 +5364,12 @@ extractionApplyButton.addEventListener('click',()=>{
    if(!data.documentos.some(doc=>canonicalDoc(doc.nome)===nome&&String(doc.descricao||'').trim()===value))data.documentos.push({nome,descricao:value});
   }else data[key]=value;
  }
- closeExtractionDialog();
- // Não excluir fotografias, áreas e registros anteriores; atualizar os controles e a prévia.
- syncSummaryFields();renderEditor();renderReport();updateEditorLocationMap();
+ closeExtractionDialog();syncSummaryFields();renderEditor();renderReport();updateEditorLocationMap();trackChanges();
  status(`${changes.length} informações extraídas da Ficha Extrato. Confira os campos e a documentação fornecida.`);
  const g=document.querySelector('#formGroups > details.group:nth-child(2)');
  if(g){g.open=true;groupOpenState[1]=true;}
 });
+
 
 </script>
 </body></html>
