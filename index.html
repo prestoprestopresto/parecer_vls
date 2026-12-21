@@ -99,6 +99,7 @@
 .summary-static-label{overflow-wrap:anywhere}
 .summary-static-value{font-weight:700;text-align:center;overflow-wrap:anywhere}
 .summary-choice{width:100%;min-width:0;padding:5px 7px;font:inherit;border:1px solid #a8b9c9;border-radius:5px;background:#fff;color:#16384c}.summary-choice:disabled{opacity:1;background:#eef1f5;color:#435464;border-color:#c5d0d9;cursor:not-allowed}
+.summary-f-controls{display:flex;flex-direction:column;gap:5px;min-width:0}.summary-f-input-wrap{display:flex;gap:5px;align-items:center;min-width:0}.summary-f-input-wrap .summary-choice{flex:1;min-width:0}.summary-f-input-wrap .summary-f-sign{font-weight:700;color:#003857}.summary-f-controls select{font-size:11px}
 @media print{.preview .mosaic-grid .figure .r-img{width:auto!important;height:auto!important;max-width:100%!important;object-fit:contain!important}}
 /* 1.28 — folhas exclusivas para figuras e resumo em folha separada. */
 .preview .single-page-figure{width:100%!important;max-width:100%!important;margin:0 auto!important;text-align:center;break-inside:avoid}
@@ -541,7 +542,7 @@ input[type="button"], input[type="submit"], input[type="reset"],
    <a class="btn" href="https://prestoprestopresto.github.io/editor_dwg/" target="_blank" rel="noopener noreferrer">Editor DWG</a>
   </nav>
  </details>
- <div class="brand">PARECER TÉCNICO <small>Versão 2.33</small></div>
+ <div class="brand">PARECER TÉCNICO <small>Versão 2.34</small></div>
  <div id="autosaveTopIndicator" class="autosave-top-indicator" data-state="disabled" role="status" aria-live="polite" aria-atomic="true" title="Salvamento automático desativado">
   <span class="autosave-top-dot" aria-hidden="true"></span>
   <span class="autosave-top-text"><strong id="autosaveTopLabel">Salvamento automático desativado</strong><small id="autosaveTopDetail">Desativado • ative em Salvamento automático</small></span>
@@ -872,7 +873,11 @@ function syncAreaSummary(){
  }
  const used=areaNumber(summaryItem(SUMMARY_LABELS[4]).valor);
  const built=areaNumber(summaryItem(SUMMARY_LABELS[2]).valor);
- summaryItem(SUMMARY_LABELS[5]).valor=built!==null&&built>0&&used!==null
+ const percentualF=summaryItem(SUMMARY_LABELS[5]);
+ if(data.resumoFManual){
+  const manual=areaNumber(data.resumoFValorManual);
+  percentualF.valor=manual!==null&&manual<=100?areaFormatted(manual)+'%':'-';
+ }else percentualF.valor=built!==null&&built>0&&used!==null
   ?(used/built*100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+'%':'-';
 }
 function updateSummaryAreaControls(){
@@ -975,7 +980,7 @@ function item4ContatoEditor(){
  return container;
 }
 let data=blank(),handle=null;
-function blank(){const d={versao:'2.33',revisao:'R0',...FIXED_HEADER,dataParecer:new Date().toLocaleDateString('en-CA'),subordinada:'00',dataScap:'',mciCliente:'',numeroQL:'',valorImovel:'',padraoSaa:'',indicadoresItens:{},logradouro:'',numero:'',complemento:'',bairro:'',municipio:'',enderecoUf:'',cep:'',documentos:[],areas:[],areaColunas:[{id:'area_principal',titulo:'Área (m²)'}],areaTerreno:{},areaTotaisEditados:{},qtdPavimentos:0,existeAreaOciosa:false,areaOciosaColunas:[{id:'ociosa_principal',titulo:'Área ociosa (m²)'}],areaOciosaValores:[],areaOciosaTotaisEditados:{},legendasMosaico:{},observacoesResumo:'',dataConsultaInfra4all:'',responsaveisTecnicos:[{matricula:'',nome:''},{matricula:'',nome:''}],benfeitoriasRegistros:[],resumoRManual:false,resumoSManual:false,retornoAgencia:'',justificativaRetorno:'',areasSubutilizadasStatus:'',fotos:[],subitensAnalise:[],obrasRegistros:{obrasScap:[],fluxo:[],rede:[],planejamento:[],projetos:[]},historicoEdicao:[],potencialStatus:'',acessibilidadeStatus:'',avcbStatus:'',avcbVigencia:'',locationMapDataUrl:'',locationMapKey:'',locationMapError:'',locationMapSource:'',locationMapCredit:'',locationMapZoom:18,locationMapMode:'streets',locationMapShapes:[],locationMapRenderedUrl:'',locationMapLabelsStatus:'',resumo:SUMMARY_LABELS.map(rotulo=>({rotulo,valor:''}))};ensureSummaryChoices(d);return d}
+function blank(){const d={versao:'2.34',revisao:'R0',...FIXED_HEADER,dataParecer:new Date().toLocaleDateString('en-CA'),subordinada:'00',dataScap:'',mciCliente:'',numeroQL:'',valorImovel:'',padraoSaa:'',indicadoresItens:{},logradouro:'',numero:'',complemento:'',bairro:'',municipio:'',enderecoUf:'',cep:'',documentos:[],areas:[],areaColunas:[{id:'area_principal',titulo:'Área (m²)'}],areaTerreno:{},areaTotaisEditados:{},qtdPavimentos:0,existeAreaOciosa:false,areaOciosaColunas:[{id:'ociosa_principal',titulo:'Área ociosa (m²)'}],areaOciosaValores:[],areaOciosaTotaisEditados:{},legendasMosaico:{},observacoesResumo:'',dataConsultaInfra4all:'',responsaveisTecnicos:[{matricula:'',nome:''},{matricula:'',nome:''}],benfeitoriasRegistros:[],resumoRManual:false,resumoSManual:false,resumoFManual:false,resumoFValorManual:'',retornoAgencia:'',justificativaRetorno:'',areasSubutilizadasStatus:'',fotos:[],subitensAnalise:[],obrasRegistros:{obrasScap:[],fluxo:[],rede:[],planejamento:[],projetos:[]},historicoEdicao:[],potencialStatus:'',acessibilidadeStatus:'',avcbStatus:'',avcbVigencia:'',locationMapDataUrl:'',locationMapKey:'',locationMapError:'',locationMapSource:'',locationMapCredit:'',locationMapZoom:18,locationMapMode:'streets',locationMapShapes:[],locationMapRenderedUrl:'',locationMapLabelsStatus:'',resumo:SUMMARY_LABELS.map(rotulo=>({rotulo,valor:''}))};ensureSummaryChoices(d);return d}
 function example(){let d=blank();Object.assign(d,{dataParecer:'2026-11-06',scap:'90552675426',prefixo:'0938',subordinada:'00',dependencia:'JUNQUEIRÓPOLIS',logradouro:'Praça Álvaro Oliveira Junqueira',numero:'85',complemento:'',bairro:'Centro',municipio:'Junqueirópolis',enderecoUf:'SP',cep:'17890-008',descricao:'Imóvel comercial de três pavimentos (subsolo, térreo e 1º andar).',bemTerreno:'1022124',bemEdificacao:'1022125',perfil:'C',archibus:'SP0000193_001',latitude:'-21.511303',longitude:'-51.435462',retornoAgencia:'SIM',areasSubutilizadasStatus:'SIM',contato:'ANA LUCIA PELEGRINO',cargo:'GER MODULO UA',dataContato:'2026-11-05',relato:'O prédio da Agência está sendo totalmente utilizado pela Agência. Temos no subsolo uma sala de almoxarifado, que está ocupada com alguns móveis e documentos antigos, desde a fusão das Agências no nosso município. No segundo andar temos a sala de suporte que é utilizada diariamente por alguns funcionários e temos também a sala de reuniões.',analise:'Ocupação integral.',mercado:'Liquidez do imóvel é BAIXA (segundo o laudo de avaliações finalidade alienação número 260160120).',potencial:'O laudo 260160120 não apresentou parâmetros construtivos. Não localizado material na internet para definição do potencial construtivo. Prejudicado — existência de edificações de mais de dois pavimentos na região, indicando possível potencial construtivo.',acessibilidade:'Dependência acessível.',avcb:'A dependência não possui AVCB vigente.',padrao:'Varejo 2.0',obrasScap:'90992643012 — Manutenção no telhado: surgimento de goteiras em chuvas fortes.\n90992594670 — Subestação: OS 250161710, envolvendo transformador provisório.',fluxo:'Sem registros relevantes.',rede:'Sem registros relevantes.',planejamento:'Sem registros relevantes.',projetos:'2026-002259 PPCI / AVCB RENOVAÇÃO;\n2026001687 REFORMA DE TELHADO COBERTURA.',benfeitorias:'Sinais de infiltração.',documentos:[['Laudo de Avaliação final. Alienação','260160120','13/10/2026'],['Laudo de Avaliação final. Locação','260160120','13/10/2026'],['Laudo Circunstanciado','260160313','20/10/2026'],['Certidão de inteiro teor','2.001','07/08/2025'],['Certidão Negativa','001080000','2025'],['AVCB - CLCB','-','-'],['Projetos em DWG (mapoteca)','','']].map(x=>({nome:canonicalDoc(x[0]),descricao:[x[1]&&'Registro: '+x[1],x[2]&&'Data: '+x[2]].filter(Boolean).join(' | ')})),areas:[['1º Andar','Banco do Brasil','-','-','400,00','-','408,95','391,24','-','405,00'],['Térreo','Banco do Brasil','-','-','412,90','-','408,95','444,20','-','435,00'],['Subsolo','Banco do Brasil','-','-','135,00','-','130,00','137,30','-','-'],['Construída total','','947,90','947,90','947,90','947,90','947,90','972,74','948,00','-'],['Terreno','','988,00','988,00','-','988,00','988,00','988,00','988,00','988,00']].map(x=>Object.fromEntries(['pavimento','ocupacao',...LEGACY_AREA_KEYS].map((k,i)=>[k,x[i]])))});const vals=['3','988,00 m²','972,74 m²','947,90 m²','972,74 m²','100%','0,00 m²','SIM','-','-','-','-','-','-','-','NÃO','SIM','SIM','SIM','PREJUDICADO','SIM','NÃO','BAIXA'];d.resumo.forEach((x,i)=>x.valor=vals[i]);d.documentos=d.documentos.map(normalizeDocument);setupArea(d,{areas:d.areas});d.potencialStatus='Prejudicado';d.acessibilidadeStatus='Agencia acessível';d.liquidez='BAIXA';d.laudoAlienacaoNumero='260160120';return d}
 function el(tag,attrs={},children=[]){const e=document.createElement(tag);Object.entries(attrs).forEach(([k,v])=>{if(k==='class')e.className=v;else if(k==='text')e.textContent=v;else e.setAttribute(k,v)});children.forEach(c=>e.append(c));return e}
 // Máscaras locais, sem bibliotecas externas. Evitar remonta do formulário a cada tecla.
@@ -1047,11 +1052,14 @@ function normalizeImportedData(parsed){
   }
  }
  // Campos institucionais são imutáveis mesmo nos arquivos de versões anteriores.
- Object.assign(d,FIXED_HEADER);d.versao='2.33';d.revisao=String(parsed.revisao??parsed.numeroRevisao??'R0');
+ Object.assign(d,FIXED_HEADER);d.versao='2.34';d.revisao=String(parsed.revisao??parsed.numeroRevisao??'R0');
  // As preferências de salvamento pertencem ao BKP, não ao conteúdo do parecer ou ao PDF.
  delete d.salvamentoAutomatico;
  d.dataConsultaInfra4all=String(parsed.dataConsultaInfra4all||'');
  d.resumoSManual=parsed.resumoSManual===true; // Ausente nos backups antigos: manter o preenchimento automático.
+ d.resumoFManual=parsed.resumoFManual===true; // Linha F: porcentagem informada manualmente.
+ const percentualImportado=areaNumber(parsed.resumoFValorManual);
+ d.resumoFValorManual=percentualImportado!==null&&percentualImportado<=100?areaFormatted(percentualImportado):'';
  d.existeAreaOciosa=parsed.existeAreaOciosa===true; // Checkbox interna do item 2, sem conteúdo na prévia ou no PDF.
  // A legenda compartilhada utiliza Legenda e Fonte / data da primeira foto.
  // Backups 2.22 que possuíam texto separado conservam-no para compatibilidade.
@@ -1721,6 +1729,46 @@ function summaryReadonlyRow(item,index){
   if(isIdleArea){input.addEventListener('blur',()=>{const n=areaNumber(input.value);input.value=n===null||n===0?'0,00':areaFormatted(n);item.valor=n===null||n===0?'-':input.value+' m²';preserveEditScroll(renderReport)});}
   else attachAreaMask(input,value=>{item.valor=value?value+' m²':'-';preserveEditScroll(renderReport)});
   row.append(input);
+ }else if(item.rotulo===SUMMARY_LABELS[5]){
+  // Linha F: cálculo automático por padrão, com porcentagem manual opcional.
+  const controls=el('div',{class:'summary-f-controls'});
+  const mode=el('select',{class:'summary-choice','aria-label':'Modo de preenchimento da porcentagem F'});
+  mode.append(el('option',{value:'auto',text:'Automático'}),el('option',{value:'manual',text:'Informar manualmente'}));
+  const inputWrap=el('div',{class:'summary-f-input-wrap'});
+  const input=el('input',{type:'text',inputmode:'decimal',class:'summary-choice','aria-label':'Porcentagem manual da linha F',placeholder:'0,00'});
+  input.dataset.resumoFPercentual='1';
+  input.maxLength=8;
+  inputWrap.append(input,el('span',{class:'summary-f-sign',text:'%'}));
+  const updateMode=()=>{
+   mode.value=data.resumoFManual?'manual':'auto';
+   input.disabled=!data.resumoFManual;
+   input.value=data.resumoFManual?(data.resumoFValorManual||''):(item.valor==='-'?'':String(item.valor||'').replace('%',''));
+   input.title=data.resumoFManual?'Informe uma porcentagem de 0 a 100, com até duas casas decimais.':'Calculada a partir da área ocupada pelo BB e da área total construída.';
+  };
+  mode.onchange=()=>{
+   if(mode.value==='manual'){
+    if(!data.resumoFValorManual){const current=areaNumber(String(item.valor||'').replace('%',''));if(current!==null&&current<=100)data.resumoFValorManual=areaFormatted(current);}
+    data.resumoFManual=true;
+   }else data.resumoFManual=false;
+   syncSummaryFields();updateMode();preserveEditScroll(renderReport);
+  };
+  input.oninput=()=>{
+   if(!data.resumoFManual)return;
+   const raw=input.value.trim().replace(/%/g,'');
+   const n=areaNumber(raw);
+   const valid=(!raw||(/^[\d.,\s]+$/.test(raw)&&n!==null&&n<=100));
+   input.setCustomValidity(valid?'':'Informe um percentual de 0 a 100.');
+   if(!valid){input.style.borderColor='#c62828';return;}
+   input.style.borderColor='';data.resumoFValorManual=raw;
+   preserveEditScroll(renderReport);
+  };
+  input.onblur=()=>{
+   const n=areaNumber(input.value.replace(/%/g,''));
+   if(n===null||n>100){input.value=data.resumoFValorManual||'';input.setCustomValidity('');input.style.borderColor='';return;}
+   data.resumoFValorManual=areaFormatted(n);input.value=data.resumoFValorManual;input.setCustomValidity('');input.style.borderColor='';
+   preserveEditScroll(renderReport);
+  };
+  controls.append(mode,inputWrap);row.append(controls);updateMode();
  }else if(item.rotulo===SUMMARY_WORKS_LABEL||item.rotulo===SUMMARY_IMPROVEMENTS_LABEL){
   // Linhas R e S: o valor automático é substituído apenas quando a opção manual for escolhida.
   const isWorks=item.rotulo===SUMMARY_WORKS_LABEL;
@@ -1774,6 +1822,8 @@ function updateSummaryReadonly(){
    select.disabled=!unlock;
    select.title=unlock?'Editável porque a área ociosa (linha G) é maior que zero':'Disponível quando a área ociosa (linha G) for maior que zero';
   });
+ const automaticPercent=document.querySelector('input[data-resumo-f-percentual]');
+ if(automaticPercent&&!data.resumoFManual)automaticPercent.value=String(summaryItem(SUMMARY_LABELS[5]).valor||'').replace(/%/g,'').replace(/^-$|^—$/,'');
  document.querySelectorAll('.summary-static-value[data-summary-index]').forEach(node=>{
   const item=data.resumo[Number(node.dataset.summaryIndex)];
   node.textContent=item?.valor||'—';
@@ -3503,7 +3553,7 @@ galleryReport.addEventListener('load',e=>{
 function compressImage(file){return new Promise((resolve,reject)=>{const img=new Image(),url=URL.createObjectURL(file);img.onload=()=>{try{const scale=Math.min(1,1800/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale));c.getContext('2d').drawImage(img,0,0,c.width,c.height);resolve(c.toDataURL('image/jpeg',0.82))}catch(e){reject(e)}finally{URL.revokeObjectURL(url)}};img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('Formato de imagem não suportado'))};img.src=url})}
 // Arquivo BKP: JSON textual completo (inclui fotografias Base64, originais, camadas,
 // histórico, mapa e parâmetros do parecer). Somente o BKP permite recuperar a edição.
-function exportableParecerData(){const snapshot={...data,versao:'2.33',locationMapZoom:18};delete snapshot.locationMapError;return snapshot}
+function exportableParecerData(){const snapshot={...data,versao:'2.34',locationMapZoom:18};delete snapshot.locationMapError;return snapshot}
 function backupFileName(){return pdfFileBase().replace(/\.pdf$/i,'.bkp')}
 function backupAutosaveSettings(){
  // O nome da pasta pode ser serializado; a permissão de escrita e o handle não podem.
@@ -5190,6 +5240,10 @@ function importExtractTarget(target,value,label){
   if(!(data.documentos||[]).some(d=>canonicalDoc(d.nome)===name&&d.descricao===descricao))data.documentos.push({nome:name,descricao});return;
  }
  if(target.startsWith('summary:')){const label=target.slice(8);summaryItem(label).valor=value;
+  if(label===SUMMARY_LABELS[5]){
+   const n=areaNumber(String(value).replace(/%/g,''));
+   if(n!==null&&n<=100){data.resumoFManual=true;data.resumoFValorManual=areaFormatted(n);}
+  }
   if(label===SUMMARY_WORKS_LABEL)data.resumoRManual=true;
   if(label===SUMMARY_IMPROVEMENTS_LABEL)data.resumoSManual=true;
   return;
