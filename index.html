@@ -31,7 +31,7 @@
 .preview .photo-grid .r-img{max-height:325px}
 .area-note{margin:9px 0 12px;white-space:pre-wrap}
 
-.photo-picker{margin:9px 0}.photo-dropzone{grid-column:1/-1;border:2px dashed #91b3c8;border-radius:8px;padding:17px 12px;margin:9px 0 1px;background:#f0f7fc;color:#003857;text-align:center;font-size:12px;cursor:text;outline-offset:2px}
+.photo-picker{margin:9px 0}.photo-dropzone{grid-column:1/-1;border:2px dashed #91b3c8;border-radius:8px;padding:17px 12px;margin:9px 0 1px;background:#f0f7fc;color:#003857;text-align:center;font-size:12px;cursor:pointer;outline-offset:2px}
 .photo-dropzone.dragging,.photo-dropzone:focus{border-color:#003857;background:#dfeaf6;outline:2px solid #9ec3dc}
 .location-map-panel{grid-column:1/-1;border:1px solid #cbdce9;background:#f7fafc;border-radius:10px;padding:12px;margin-top:4px}
 .location-map-title{font-weight:700;color:#003857;margin:0 0 8px;font-size:14px}
@@ -524,6 +524,11 @@ input[type="button"], input[type="submit"], input[type="reset"],
   font-size: var(--button-font-size) !important;
 }
 </style>
+<style id="photo-picker-doubleclick">.photo-upload[hidden]{display:none!important}.photo-dropzone{user-select:none}.photo-dropzone:hover{border-color:#003857}.inserted-photo-preview{display:flex;align-items:center;justify-content:flex-start;gap:10px;margin:6px 0 3px}
+.inserted-photo-thumb{display:block;width:112px;height:78px;max-width:100%;object-fit:contain;background:#fff;border:1px solid #cbd5e1;border-radius:6px;user-select:none;-webkit-user-drag:none}
+.image-edit-btn.image-edit-icon{margin:0;padding:0;flex:0 0 36px;width:36px;height:36px;justify-content:center;align-items:center;gap:0}
+.image-edit-icon svg{display:block;pointer-events:none}
+.image-edit-icon:focus-visible{outline:2px solid #003857;outline-offset:2px}.photo-dropzone:focus-visible{outline:2px solid #003857}</style>
 </head>
 <body class="preview-hidden"><div class="toolbar">
  <details id="mainMenu" class="main-menu"><summary class="main-menu-trigger" aria-label="Abrir menu de ações"><span aria-hidden="true">☰</span> Menu</summary>
@@ -542,7 +547,7 @@ input[type="button"], input[type="submit"], input[type="reset"],
    <a class="btn" href="https://prestoprestopresto.github.io/editor_dwg/" target="_blank" rel="noopener noreferrer">Editor DWG</a>
   </nav>
  </details>
- <div class="brand">PARECER TÉCNICO <small>Versão 2.34</small></div>
+ <div class="brand">PARECER TÉCNICO <small>Versão 2.35</small></div>
  <div id="autosaveTopIndicator" class="autosave-top-indicator" data-state="disabled" role="status" aria-live="polite" aria-atomic="true" title="Salvamento automático desativado">
   <span class="autosave-top-dot" aria-hidden="true"></span>
   <span class="autosave-top-text"><strong id="autosaveTopLabel">Salvamento automático desativado</strong><small id="autosaveTopDetail">Desativado • ative em Salvamento automático</small></span>
@@ -980,7 +985,7 @@ function item4ContatoEditor(){
  return container;
 }
 let data=blank(),handle=null;
-function blank(){const d={versao:'2.34',revisao:'R0',...FIXED_HEADER,dataParecer:new Date().toLocaleDateString('en-CA'),subordinada:'00',dataScap:'',mciCliente:'',numeroQL:'',valorImovel:'',padraoSaa:'',indicadoresItens:{},logradouro:'',numero:'',complemento:'',bairro:'',municipio:'',enderecoUf:'',cep:'',documentos:[],areas:[],areaColunas:[{id:'area_principal',titulo:'Área (m²)'}],areaTerreno:{},areaTotaisEditados:{},qtdPavimentos:0,existeAreaOciosa:false,areaOciosaColunas:[{id:'ociosa_principal',titulo:'Área ociosa (m²)'}],areaOciosaValores:[],areaOciosaTotaisEditados:{},legendasMosaico:{},observacoesResumo:'',dataConsultaInfra4all:'',responsaveisTecnicos:[{matricula:'',nome:''},{matricula:'',nome:''}],benfeitoriasRegistros:[],resumoRManual:false,resumoSManual:false,resumoFManual:false,resumoFValorManual:'',retornoAgencia:'',justificativaRetorno:'',areasSubutilizadasStatus:'',fotos:[],subitensAnalise:[],obrasRegistros:{obrasScap:[],fluxo:[],rede:[],planejamento:[],projetos:[]},historicoEdicao:[],potencialStatus:'',acessibilidadeStatus:'',avcbStatus:'',avcbVigencia:'',locationMapDataUrl:'',locationMapKey:'',locationMapError:'',locationMapSource:'',locationMapCredit:'',locationMapZoom:18,locationMapMode:'streets',locationMapShapes:[],locationMapRenderedUrl:'',locationMapLabelsStatus:'',resumo:SUMMARY_LABELS.map(rotulo=>({rotulo,valor:''}))};ensureSummaryChoices(d);return d}
+function blank(){const d={versao:'2.35',revisao:'R0',...FIXED_HEADER,dataParecer:new Date().toLocaleDateString('en-CA'),subordinada:'00',dataScap:'',mciCliente:'',numeroQL:'',valorImovel:'',padraoSaa:'',indicadoresItens:{},logradouro:'',numero:'',complemento:'',bairro:'',municipio:'',enderecoUf:'',cep:'',documentos:[],areas:[],areaColunas:[{id:'area_principal',titulo:'Área (m²)'}],areaTerreno:{},areaTotaisEditados:{},qtdPavimentos:0,existeAreaOciosa:false,areaOciosaColunas:[{id:'ociosa_principal',titulo:'Área ociosa (m²)'}],areaOciosaValores:[],areaOciosaTotaisEditados:{},legendasMosaico:{},observacoesResumo:'',dataConsultaInfra4all:'',responsaveisTecnicos:[{matricula:'',nome:''},{matricula:'',nome:''}],benfeitoriasRegistros:[],resumoRManual:false,resumoSManual:false,resumoFManual:false,resumoFValorManual:'',retornoAgencia:'',justificativaRetorno:'',areasSubutilizadasStatus:'',fotos:[],subitensAnalise:[],obrasRegistros:{obrasScap:[],fluxo:[],rede:[],planejamento:[],projetos:[]},historicoEdicao:[],potencialStatus:'',acessibilidadeStatus:'',avcbStatus:'',avcbVigencia:'',locationMapDataUrl:'',locationMapKey:'',locationMapError:'',locationMapSource:'',locationMapCredit:'',locationMapZoom:18,locationMapMode:'streets',locationMapShapes:[],locationMapRenderedUrl:'',locationMapLabelsStatus:'',resumo:SUMMARY_LABELS.map(rotulo=>({rotulo,valor:''}))};ensureSummaryChoices(d);return d}
 function example(){let d=blank();Object.assign(d,{dataParecer:'2026-11-06',scap:'90552675426',prefixo:'0938',subordinada:'00',dependencia:'JUNQUEIRÓPOLIS',logradouro:'Praça Álvaro Oliveira Junqueira',numero:'85',complemento:'',bairro:'Centro',municipio:'Junqueirópolis',enderecoUf:'SP',cep:'17890-008',descricao:'Imóvel comercial de três pavimentos (subsolo, térreo e 1º andar).',bemTerreno:'1022124',bemEdificacao:'1022125',perfil:'C',archibus:'SP0000193_001',latitude:'-21.511303',longitude:'-51.435462',retornoAgencia:'SIM',areasSubutilizadasStatus:'SIM',contato:'ANA LUCIA PELEGRINO',cargo:'GER MODULO UA',dataContato:'2026-11-05',relato:'O prédio da Agência está sendo totalmente utilizado pela Agência. Temos no subsolo uma sala de almoxarifado, que está ocupada com alguns móveis e documentos antigos, desde a fusão das Agências no nosso município. No segundo andar temos a sala de suporte que é utilizada diariamente por alguns funcionários e temos também a sala de reuniões.',analise:'Ocupação integral.',mercado:'Liquidez do imóvel é BAIXA (segundo o laudo de avaliações finalidade alienação número 260160120).',potencial:'O laudo 260160120 não apresentou parâmetros construtivos. Não localizado material na internet para definição do potencial construtivo. Prejudicado — existência de edificações de mais de dois pavimentos na região, indicando possível potencial construtivo.',acessibilidade:'Dependência acessível.',avcb:'A dependência não possui AVCB vigente.',padrao:'Varejo 2.0',obrasScap:'90992643012 — Manutenção no telhado: surgimento de goteiras em chuvas fortes.\n90992594670 — Subestação: OS 250161710, envolvendo transformador provisório.',fluxo:'Sem registros relevantes.',rede:'Sem registros relevantes.',planejamento:'Sem registros relevantes.',projetos:'2026-002259 PPCI / AVCB RENOVAÇÃO;\n2026001687 REFORMA DE TELHADO COBERTURA.',benfeitorias:'Sinais de infiltração.',documentos:[['Laudo de Avaliação final. Alienação','260160120','13/10/2026'],['Laudo de Avaliação final. Locação','260160120','13/10/2026'],['Laudo Circunstanciado','260160313','20/10/2026'],['Certidão de inteiro teor','2.001','07/08/2025'],['Certidão Negativa','001080000','2025'],['AVCB - CLCB','-','-'],['Projetos em DWG (mapoteca)','','']].map(x=>({nome:canonicalDoc(x[0]),descricao:[x[1]&&'Registro: '+x[1],x[2]&&'Data: '+x[2]].filter(Boolean).join(' | ')})),areas:[['1º Andar','Banco do Brasil','-','-','400,00','-','408,95','391,24','-','405,00'],['Térreo','Banco do Brasil','-','-','412,90','-','408,95','444,20','-','435,00'],['Subsolo','Banco do Brasil','-','-','135,00','-','130,00','137,30','-','-'],['Construída total','','947,90','947,90','947,90','947,90','947,90','972,74','948,00','-'],['Terreno','','988,00','988,00','-','988,00','988,00','988,00','988,00','988,00']].map(x=>Object.fromEntries(['pavimento','ocupacao',...LEGACY_AREA_KEYS].map((k,i)=>[k,x[i]])))});const vals=['3','988,00 m²','972,74 m²','947,90 m²','972,74 m²','100%','0,00 m²','SIM','-','-','-','-','-','-','-','NÃO','SIM','SIM','SIM','PREJUDICADO','SIM','NÃO','BAIXA'];d.resumo.forEach((x,i)=>x.valor=vals[i]);d.documentos=d.documentos.map(normalizeDocument);setupArea(d,{areas:d.areas});d.potencialStatus='Prejudicado';d.acessibilidadeStatus='Agencia acessível';d.liquidez='BAIXA';d.laudoAlienacaoNumero='260160120';return d}
 function el(tag,attrs={},children=[]){const e=document.createElement(tag);Object.entries(attrs).forEach(([k,v])=>{if(k==='class')e.className=v;else if(k==='text')e.textContent=v;else e.setAttribute(k,v)});children.forEach(c=>e.append(c));return e}
 // Máscaras locais, sem bibliotecas externas. Evitar remonta do formulário a cada tecla.
@@ -1052,7 +1057,7 @@ function normalizeImportedData(parsed){
   }
  }
  // Campos institucionais são imutáveis mesmo nos arquivos de versões anteriores.
- Object.assign(d,FIXED_HEADER);d.versao='2.34';d.revisao=String(parsed.revisao??parsed.numeroRevisao??'R0');
+ Object.assign(d,FIXED_HEADER);d.versao='2.35';d.revisao=String(parsed.revisao??parsed.numeroRevisao??'R0');
  // As preferências de salvamento pertencem ao BKP, não ao conteúdo do parecer ou ao PDF.
  delete d.salvamentoAutomatico;
  d.dataConsultaInfra4all=String(parsed.dataConsultaInfra4all||'');
@@ -1919,9 +1924,81 @@ function mosaicCaptionEditor(group){
  block.append(label,help);
  return block;
 }
+// A single photo interaction: drag, paste, double-click, or Enter/Space.
+function photoDropzone(accept,{multiple=true}={}){
+ const zone=el('div',{class:'photo-dropzone',tabindex:'0',role:'button','aria-label':'Adicionar fotos. Dê duplo clique ou Enter para selecionar arquivos, arraste ou cole imagens.',title:'Duplo clique para escolher arquivo; arraste ou cole (Ctrl+V).'});
+ zone.append(el('span',{class:'photo-drop-copy',text:multiple?'Arraste fotos para cá, dê duplo clique para selecionar ou cole (Ctrl+V).':'Arraste uma foto para cá, dê duplo clique ou cole (Ctrl+V).'}));
+ const input=el('input',{type:'file',accept:'image/*',class:'photo-upload',hidden:'',tabindex:'-1','aria-hidden':'true'});
+ input.hidden=true;input.style.display='none';input.multiple=multiple;
+ zone.append(input);
+ let processing=false;
+ const receive=async files=>{
+  const images=Array.from(files||[]).filter(f=>f&&f.type.startsWith('image/'));
+  if(!images.length||processing)return;
+  processing=true;
+  try{await accept(multiple?images:images.slice(0,1))}finally{processing=false}
+ };
+ const choose=()=>{if(!processing){input.value='';input.click()}};
+ input.addEventListener('click',e=>e.stopPropagation());
+ input.addEventListener('change',()=>{const files=Array.from(input.files||[]);input.value='';receive(files)});
+ zone.addEventListener('click',e=>{if(e.target!==input)zone.focus()});
+ zone.addEventListener('dblclick',e=>{if(e.target===input)return;e.preventDefault();e.stopPropagation();choose()});
+ zone.addEventListener('keydown',e=>{if(e.target!==zone||!['Enter',' '].includes(e.key)||e.repeat)return;e.preventDefault();choose()});
+ const isFileDrag=e=>!photoDragSource&&(Array.from(e.dataTransfer?.types||[]).includes('Files')||Array.from(e.dataTransfer?.items||[]).some(i=>i.kind==='file')||e.dataTransfer?.files?.length);
+ for(const type of ['dragenter','dragover'])zone.addEventListener(type,e=>{if(!isFileDrag(e))return;e.preventDefault();e.stopPropagation();zone.classList.add('dragging')});
+ zone.addEventListener('dragleave',e=>{if(!zone.contains(e.relatedTarget))zone.classList.remove('dragging')});
+ zone.addEventListener('drop',e=>{zone.classList.remove('dragging');if(!isFileDrag(e))return;e.preventDefault();e.stopPropagation();receive(e.dataTransfer?.files||[])});
+ zone.addEventListener('paste',e=>{
+  const items=Array.from(e.clipboardData?.items||[]).filter(i=>i.kind==='file'&&i.type.startsWith('image/')).map(i=>i.getAsFile()).filter(Boolean);
+  const imgs=items.length?items:Array.from(e.clipboardData?.files||[]).filter(x=>x.type.startsWith('image/'));
+  if(imgs.length){e.preventDefault();e.stopPropagation();receive(imgs)}
+ });
+ return zone;
+}
+
 function editorRow(type,item,index,group){const div=el('div',{class:'repeat-item'});div.dataset.recordType=type;div.dataset.recordIndex=String(index);if(type==='photos')div.dataset.photoIndex=String(data.fotos.indexOf(item));const h=el('div',{class:'repeat-head'});h.append(el('span',{text:(type==='photos'?'Imagem':type==='summary'?'Linha':'Registro')+' '+(index+1)}));const rm=el('button',{class:'remove',type:'button',text:'Excluir'});rm.onclick=()=>{if(type==='photos')data.fotos.splice(data.fotos.indexOf(item),1);else data[type==='documents'?'documentos':type==='areas'?'areas':'resumo'].splice(index,1);renderEditor();renderReport()};if(type==='photos'){for(const [delta,buttonText] of [[-1,'↑ Mover'],[1,'↓ Mover']]){const shift=el('button',{class:'small-btn',type:'button',text:buttonText});shift.style.cssText='margin-left:5px;padding:4px 7px;font-size:11px';const subset=data.fotos.filter(x=>x.group===item.group),loc=subset.indexOf(item);shift.disabled=loc+delta<0||loc+delta>=subset.length;shift.onclick=()=>{const neighbor=subset[loc+delta],a=data.fotos.indexOf(item),b=data.fotos.indexOf(neighbor);if(a<0||b<0)return;[data.fotos[a],data.fotos[b]]=[data.fotos[b],data.fotos[a]];renderEditor();renderReport()};h.append(shift)}}h.append(rm);div.append(h);const g=el('div',{class:'repeat-fields'});let keys=[],labels=[];if(type==='documents'){keys=['nome','descricao'];labels=['Documentação','Descrição']}if(type==='summary'){keys=['rotulo','valor'];labels=['Indicador','Valor']}if(type==='photos'){keys=['legenda','fonte','anotacoes'];labels=['Legenda','Fonte / data','Anotações da imagem']}
 keys.forEach((k,i)=>{const f=field(k,labels[i],type==='documents'?(k==='nome'?'document-select':'textarea'):(k==='anotacoes'?'textarea':'text'),item);if(type==='summary'&&k==='valor'&&[SUMMARY_LABELS[0],SUMMARY_LABELS[22],SUMMARY_LABELS[19],SUMMARY_LABELS[16]].includes(item.rotulo)){const control=f.querySelector('input');if(control){control.readOnly=true;control.title='Preenchimento automático com os dados dos itens 2 e 6';control.style.background='#e8eff4'}}g.append(f)});
-if(type==='photos'){enablePhotoDragOrdering(div,item);const upload=el('input',{type:'file',accept:'image/*',class:'photo-upload'});upload.onchange=async()=>{const f=upload.files&&upload.files[0];if(!f)return;if(f.size>12*1024*1024){alert('Imagem muito grande. Escolha imagem de até 12 MB.');return}try{item.src=await compressImage(f);renderReport();renderEditor()}catch(e){alert('Falha ao carregar imagem: '+e.message)}};const imgbox=el('div',{class:'full'});imgbox.append(el('label',{text:'Imagem'}),upload);if(item.src){const im=el('img',{src:item.src,alt:'Foto anexada'});im.style.cssText='max-width:100%;max-height:110px;object-fit:contain;margin-top:5px;border:1px solid #dbe4ea;border-radius:5px';imgbox.append(im);const edit=el('button',{type:'button',class:'image-edit-btn',text:'✎ Editar figura'});edit.onclick=()=>openImageEditor(item);imgbox.append(edit)}g.append(imgbox);
+if(type==='photos'){
+ const imgbox=el('div',{class:'full'});
+ imgbox.append(el('label',{text:'Imagem'}));
+ if(item.src){
+  const preview=el('div',{class:'inserted-photo-preview'});
+  const im=el('img',{src:item.src,alt:'Miniatura da foto anexada',draggable:'false',class:'inserted-photo-thumb'});
+  const edit=el('button',{type:'button',class:'image-edit-btn image-edit-icon',title:'Editar figura','aria-label':'Editar figura'});
+  edit.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L9 17l-4 1 1-4Z"/><path d="m14.5 5.5 4 4"/></svg>';
+  edit.onclick=()=>openImageEditor(item);
+  const replace=el('button',{type:'button',class:'image-edit-btn image-edit-icon',title:'Trocar imagem','aria-label':'Trocar imagem'});
+  replace.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8V3m0 5h5m-5 0 2.5-2.5A8 8 0 0 1 19 7m2 9v5m0-5h-5m5 0-2.5 2.5A8 8 0 0 1 5 17"/></svg>';
+  const picker=el('input',{type:'file',accept:'image/*',hidden:'',tabindex:'-1','aria-hidden':'true',class:'photo-replace-picker'});
+  picker.style.display='none';
+  replace.onclick=()=>{picker.value='';picker.click()};
+  picker.onchange=async()=>{
+   const file=picker.files[0];picker.value='';if(!file)return;
+   if(file.type&&!file.type.startsWith('image/')){alert('Escolha um arquivo de imagem.');return}
+   if(file.size>12*1024*1024){alert('Imagem muito grande. Escolha imagem de até 12 MB.');return}
+   replace.disabled=true;edit.disabled=true;
+   try{
+    const src=await compressImage(file);if(!data.fotos.includes(item))return;
+    if((item.drawingLayers?.length||item.annotationBase||item.originalSrc)&&!confirm('A troca removerá as edições gráficas da imagem anterior. Continuar?'))return;
+    item.src=src;delete item.originalSrc;delete item.annotationBase;delete item.drawingLayers;
+    renderReport();renderEditor();status('Imagem substituída.');
+   }catch(e){alert('Falha ao carregar imagem: '+e.message)}
+   finally{replace.disabled=false;edit.disabled=false}
+  };
+  preview.append(im,edit,replace,picker);imgbox.append(preview);
+ }else{
+  // Preserve the ability to fill an empty image record in an older BKP.
+  const accept=async files=>{const file=files[0];if(!file)return;
+   if(file.size>12*1024*1024){alert('Imagem muito grande. Escolha imagem de até 12 MB.');return}
+   try{
+    const src=await compressImage(file);if(!data.fotos.includes(item))return;
+    item.src=src;delete item.originalSrc;delete item.annotationBase;delete item.drawingLayers;
+    renderReport();renderEditor();
+   }catch(e){alert('Falha ao carregar imagem: '+e.message)}
+  };
+  imgbox.append(photoDropzone(accept,{multiple:false}));
+ }
+ g.append(imgbox);
  const sizeLabel=el('label',{text:'Dimensionamento da imagem na folha A4'});
  const sizeSelect=el('select',{'aria-label':'Dimensionamento da imagem'});
  [['auto','Automático (ajustar ao espaço disponível)'],['pagina','Figura sozinha na página A4 (ampliar para caber)'],['manual','Tamanho pela porcentagem'],['mosaico','Mosaico (duas fotos por linha, como o registro complementar)']].forEach(([val,label])=>sizeSelect.append(el('option',{value:val,text:label})));
@@ -2049,14 +2126,7 @@ function caracteristicaFiguresEditor(group){
   if(f.size>12*1024*1024){alert('Imagem excede 12 MB: '+f.name);continue}
   try{data.fotos.push({group,src:await compressImage(f),legenda:'',fonte:'',anotacoes:'',dimensionamento:'auto'});count++}catch(e){alert('Erro ao ler imagem: '+e.message)}
  }if(count){renderEditor();renderReport();status(count+' imagem(ns) incluída(s) em '+(figureGroups[group]||group)+'.')}};
- const input=el('input',{type:'file',accept:'image/*',multiple:'',class:'photo-upload'});
- input.onchange=async()=>{await accept(input.files||[]);input.value=''};
- panel.append(el('label',{text:'Selecionar fotografias ou figuras'}),input);
- const zone=el('div',{class:'photo-dropzone',tabindex:'0',text:'Arraste figuras aqui ou clique e cole com Ctrl+V'});
- zone.ondragover=e=>{e.preventDefault();zone.classList.add('dragging')};zone.ondragleave=()=>zone.classList.remove('dragging');
- zone.ondrop=e=>{e.preventDefault();zone.classList.remove('dragging');accept(e.dataTransfer?.files||[])};
- zone.onpaste=e=>{const files=[...(e.clipboardData?.items||[])].filter(x=>x.type.startsWith('image/')).map(x=>x.getAsFile()).filter(Boolean);if(files.length){e.preventDefault();accept(files)}};
- zone.onclick=()=>zone.focus();panel.append(zone);return panel;
+ panel.append(photoDropzone(accept));return panel;
 }
 // Item 8 reutiliza os registros de controle, informação e figuras do item 7.
 function filledBenfeitorias(){return (data.benfeitoriasRegistros||[]).some(r=>
@@ -2273,20 +2343,10 @@ function renderEditor(){const scrollState=captureScrollPosition();syncSummaryFie
   list.append(observations);
  }
  if(group.type==='photos'){
-  const zone=el('div',{class:'photo-dropzone',tabindex:'0',role:'region','aria-label':'Adicionar imagens por arraste ou colagem',text:'Arraste fotos para cá ou clique aqui e cole uma imagem (Ctrl+V)'});
   const accept=async files=>{const images=[...files].filter(f=>f&&f.type.startsWith('image/'));if(!images.length)return;
    let ok=0;for(const f of images){if(f.size>12*1024*1024){alert('Imagem excede 12 MB: '+f.name);continue}try{const src=await compressImage(f);data.fotos.push({group:group.photoGroup,src,legenda:'',fonte:'',anotacoes:''});ok++}catch(e){alert('Não foi possível ler a imagem: '+e.message)}}
    if(ok){renderEditor();renderReport();status(ok+' imagem(ns) adicionada(s).')} };
-  zone.addEventListener('dragenter',e=>{e.preventDefault();zone.classList.add('dragging')});
-  zone.addEventListener('dragover',e=>{e.preventDefault();zone.classList.add('dragging')});
-  zone.addEventListener('dragleave',e=>{if(!zone.contains(e.relatedTarget))zone.classList.remove('dragging')});
-  zone.addEventListener('drop',e=>{e.preventDefault();zone.classList.remove('dragging');accept(e.dataTransfer?.files||[])});
-  zone.addEventListener('paste',e=>{const fs=[...(e.clipboardData?.items||[])].filter(x=>x.type.startsWith('image/')).map(x=>x.getAsFile()).filter(Boolean);if(fs.length){e.preventDefault();accept(fs)}});
-  zone.addEventListener('click',()=>zone.focus());
-  const multi=el('input',{type:'file',accept:'image/*',multiple:'',class:'photo-upload','aria-label':'Selecionar várias fotografias'});
-  multi.addEventListener('change',async()=>{await accept(multi.files||[]);multi.value=''});
-  const picker=el('div',{class:'photo-picker'});picker.append(el('label',{text:'Selecionar arquivos de fotografias (uma ou várias imagens)'}),multi);
-  list.append(picker,zone);
+  list.append(photoDropzone(accept));
   details.addEventListener('paste',e=>{if(e.defaultPrevented)return;const imgs=[...(e.clipboardData?.items||[])].filter(x=>x.type.startsWith('image/')).map(x=>x.getAsFile()).filter(Boolean);if(imgs.length){e.preventDefault();accept(imgs)}});
  }
  inner.append(list)}details.append(inner);root.append(details)})
@@ -2339,7 +2399,6 @@ function analysisSubitemImages(part,item){
  wrap.append(el('div',{class:'repeat-head',text:'Figuras e fotografias deste subitem'}));
  const photos=data.fotos.filter(f=>f.group===photoGroup);
  photos.forEach((photo,i)=>wrap.append(editorRow('photos',photo,i,photoGroup)));
- const select=el('input',{type:'file',accept:'image/*',multiple:'',class:'photo-upload','aria-label':'Selecionar figuras do subitem'});
  const accept=async fileList=>{
   const files=[...fileList].filter(f=>f&&f.type.startsWith('image/'));
   let added=0;
@@ -2350,15 +2409,7 @@ function analysisSubitemImages(part,item){
   }
   if(added){renderEditor();renderReport();status(added+' figura(s) incluída(s) no subitem.')}
  };
- select.onchange=async()=>{await accept(select.files||[]);select.value=''};
- const picker=el('div',{class:'photo-picker'});picker.append(el('label',{text:'Adicionar figuras ao subitem (selecionar arquivos)'}),select);
- const zone=el('div',{class:'photo-dropzone',tabindex:'0',role:'region','aria-label':'Arraste ou cole figuras neste subitem',text:'Arraste figuras para este subitem ou clique e cole (Ctrl+V)'});
- zone.addEventListener('dragover',e=>{e.preventDefault();zone.classList.add('dragging')});
- zone.addEventListener('dragleave',()=>zone.classList.remove('dragging'));
- zone.addEventListener('drop',e=>{e.preventDefault();e.stopPropagation();zone.classList.remove('dragging');accept(e.dataTransfer?.files||[])});
- zone.addEventListener('paste',e=>{const files=[...(e.clipboardData?.items||[])].filter(x=>x.type.startsWith('image/')).map(x=>x.getAsFile()).filter(Boolean);if(files.length){e.preventDefault();e.stopPropagation();accept(files)}});
- zone.onclick=()=>zone.focus();
- wrap.append(picker,zone);part.append(wrap);
+ wrap.append(photoDropzone(accept));part.append(wrap);
 }
 function analysisSubitemsEditor(){
  const box=el('div',{class:'wide analysis-subitems'});
@@ -3553,7 +3604,7 @@ galleryReport.addEventListener('load',e=>{
 function compressImage(file){return new Promise((resolve,reject)=>{const img=new Image(),url=URL.createObjectURL(file);img.onload=()=>{try{const scale=Math.min(1,1800/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale));c.getContext('2d').drawImage(img,0,0,c.width,c.height);resolve(c.toDataURL('image/jpeg',0.82))}catch(e){reject(e)}finally{URL.revokeObjectURL(url)}};img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('Formato de imagem não suportado'))};img.src=url})}
 // Arquivo BKP: JSON textual completo (inclui fotografias Base64, originais, camadas,
 // histórico, mapa e parâmetros do parecer). Somente o BKP permite recuperar a edição.
-function exportableParecerData(){const snapshot={...data,versao:'2.34',locationMapZoom:18};delete snapshot.locationMapError;return snapshot}
+function exportableParecerData(){const snapshot={...data,versao:'2.35',locationMapZoom:18};delete snapshot.locationMapError;return snapshot}
 function backupFileName(){return pdfFileBase().replace(/\.pdf$/i,'.bkp')}
 function backupAutosaveSettings(){
  // O nome da pasta pode ser serializado; a permissão de escrita e o handle não podem.
@@ -3845,7 +3896,7 @@ async function autoChooseFolder(){
  }
  try{
   // Chamada direta da API pelo clique, sem aguardar outra promessa antes.
-  const pendingMinutes=autoUI('autosaveMinutes').value;
+  const pendingMinutes=autoUI('autosaveMinutes').value,pendingEnabled=autoUI('autosaveEnabled').checked;
   // A seleção já solicita leitura/escrita. Quando necessário, pede permissão
   // imediatamente nesta mesma interação do usuário, sem botão intermediário.
   const folder=await window.showDirectoryPicker({id:'bb-parecer-autosave',mode:'readwrite'});
@@ -3859,7 +3910,7 @@ async function autoChooseFolder(){
   autoState.folderPermission=permission;
   try{await autoDatabaseRequest('settings','put',{key:'folder',handle:folder})}
   catch(error){console.warn('A pasta não pôde ser lembrada para a próxima sessão',error)}
-  autoRenderSettings();autoUI('autosaveMinutes').value=pendingMinutes;
+  autoRenderSettings();autoUI('autosaveMinutes').value=pendingMinutes;autoUI('autosaveEnabled').checked=pendingEnabled;
   autoNotice(permission==='granted'
    ?'Pasta “'+folder.name+'” selecionada e autorizada para escrita. Marque “Ativar salvamento automático do formulário” e salve as configurações.'
    :'Pasta “'+folder.name+'” selecionada, mas o navegador ainda exige autorização. Use “Autorizar acesso à pasta” se necessário.');
@@ -4063,7 +4114,7 @@ async function restoreBackup(file){
  if(!file)return;
  try{
   const content=await file.text();
-  const parsed=JSON.parse(content);
+  const parsed=JSON.parse(content.replace(/^\uFEFF/,''));
   if(!parsed||Array.isArray(parsed)||typeof parsed!=='object'||!Array.isArray(parsed.fotos)||!Array.isArray(parsed.resumo)||!Array.isArray(parsed.documentos))
    throw Error('Arquivo sem a estrutura de backup de um parecer válido.');
   if(!confirm('Carregar este BKP e substituir os dados que estão atualmente no formulário?'))return;
