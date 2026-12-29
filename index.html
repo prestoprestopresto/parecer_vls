@@ -392,10 +392,6 @@ textarea{ text-align:justify; overflow-wrap:normal; word-break:normal; hyphens:n
 .autosave-help{font-size:12px;color:#536879;margin:6px 0 0;line-height:1.45}
 .autosave-bottom{border-top:1px solid #d7e1ea;margin-top:18px;padding-top:15px;display:flex;flex-wrap:wrap;gap:9px}
 .autosave-bottom .btn{font-size:13px}
-.exit-recovery-banner{position:fixed;bottom:16px;right:16px;left:16px;z-index:4900;margin:auto;width:min(840px,calc(100% - 32px));box-sizing:border-box;background:#f4f9fc;border:1px solid #90b3c9;border-radius:11px;padding:12px 14px;box-shadow:0 5px 28px #0b253b40;display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:#003857;font-size:12px}
-.exit-recovery-banner[hidden]{display:none!important}
-.exit-recovery-banner span{flex:1 1 240px}
-.exit-recovery-dismiss{border:0;background:transparent;color:#003857;font-size:24px;cursor:pointer;padding:0 6px}
 .autosave-notice{border:1px solid #cddde8;border-radius:7px;background:#f2f7fa;padding:10px 12px;color:#2d4b60;
  font-size:12px;margin-top:13px;overflow-wrap:anywhere;white-space:pre-wrap}
 @media(max-width:550px){.autosave-dialog{padding:15px}.autosave-bottom .btn{flex:1 1 auto}}
@@ -529,6 +525,18 @@ input[type="button"], input[type="submit"], input[type="reset"],
 .image-edit-btn.image-edit-icon{margin:0;padding:0;flex:0 0 36px;width:36px;height:36px;justify-content:center;align-items:center;gap:0}
 .image-edit-icon svg{display:block;pointer-events:none}
 .image-edit-icon:focus-visible{outline:2px solid #003857;outline-offset:2px}.photo-dropzone:focus-visible{outline:2px solid #003857}</style>
+<style id="parecer-image-replace-v236">
+.inserted-photo-preview{flex-wrap:wrap}
+.inserted-photo-preview .apv-replace-zone{box-sizing:border-box;flex:0 0 78px;width:78px;min-width:78px;max-width:78px;height:78px;min-height:78px;max-height:78px;margin:0;padding:14px 4px 4px;resize:none;overflow:hidden;border:2px dashed #91b3c8;border-radius:6px;background:#f0f7fc;color:#003857;font-family:inherit;font-size:10.5px;font-weight:700;line-height:1.35;text-align:center;cursor:pointer}
+.inserted-photo-preview .apv-replace-zone::placeholder{color:#003857;opacity:1;text-align:center}
+.inserted-photo-preview .apv-replace-zone:hover{border-color:#003857}
+.inserted-photo-preview .apv-replace-zone:focus{outline:2px solid #9ec3dc;outline-offset:1px;border-color:#003857;background:#dfeaf6}
+.inserted-photo-preview .apv-replace-zone[aria-busy="true"]{opacity:.65;cursor:wait}
+.apv-replace-feedback{margin:7px 0 2px;color:#003857;font-size:12px}
+.apv-replace-feedback[hidden]{display:none!important}
+.apv-replace-feedback .apv-replace-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px}
+.apv-replace-feedback .apv-replace-actions[hidden]{display:none!important}
+</style>
 </head>
 <body class="preview-hidden"><div class="toolbar">
  <details id="mainMenu" class="main-menu"><summary class="main-menu-trigger" aria-label="Abrir menu de ações"><span aria-hidden="true">☰</span> Menu</summary>
@@ -547,7 +555,7 @@ input[type="button"], input[type="submit"], input[type="reset"],
    <a class="btn" href="https://prestoprestopresto.github.io/editor_dwg/" target="_blank" rel="noopener noreferrer">Editor DWG</a>
   </nav>
  </details>
- <div class="brand">PARECER TÉCNICO <small>Versão 2.35</small></div>
+ <div class="brand">PARECER TÉCNICO <small>Versão 2.38</small></div>
  <div id="autosaveTopIndicator" class="autosave-top-indicator" data-state="disabled" role="status" aria-live="polite" aria-atomic="true" title="Salvamento automático desativado">
   <span class="autosave-top-dot" aria-hidden="true"></span>
   <span class="autosave-top-text"><strong id="autosaveTopLabel">Salvamento automático desativado</strong><small id="autosaveTopDetail">Desativado • ative em Salvamento automático</small></span>
@@ -581,6 +589,10 @@ input[type="button"], input[type="submit"], input[type="reset"],
    <p class="autosave-help">O navegador pode impedir downloads durante o fechamento. Uma cópia de recuperação também é gravada internamente quando possível. Para garantir um arquivo na pasta Downloads, use o botão abaixo antes de fechar.</p>
    <button class="btn" type="button" id="backupBeforeClose">Baixar BKP antes de fechar</button>
   </div>
+  <div class="autosave-row"><label>Cópia local do navegador</label>
+   <div class="autosave-dir-select"><button class="btn" type="button" id="localRecoveryRestore">Recuperar última cópia local</button><button class="btn" type="button" id="localRecoveryDownload">Baixar última cópia local</button></div>
+   <p class="autosave-help">A recuperação fica disponível manualmente aqui, sem aviso ou janela ao abrir o formulário. A cópia é mantida no armazenamento do navegador, quando permitido.</p>
+  </div>
   <div class="autosave-bottom">
    <button id="autosaveApplyBtn" class="btn primary" type="button">Salvar configurações</button>
   </div>
@@ -592,12 +604,7 @@ input[type="button"], input[type="submit"], input[type="reset"],
  <a id="backupDownloadLink" href="#" download="parecer.bkp">Baixar arquivo .bkp</a>
  <button id="backupNoticeClose" type="button" aria-label="Fechar aviso de backup">×</button>
 </div>
-<div class="exit-recovery-banner" id="exitRecoveryBanner" hidden role="status" aria-live="polite">
- <span id="exitRecoveryMessage">Uma cópia de recuperação do formulário foi encontrada.</span>
- <button class="btn primary" type="button" id="exitRecoveryRestore">Recuperar formulário</button>
- <button class="btn" type="button" id="exitRecoveryDownload">Baixar BKP</button>
- <button class="exit-recovery-dismiss" type="button" id="exitRecoveryDismiss" aria-label="Dispensar aviso">×</button>
-</div><style id="embeddedBankFont">.area-actions{display:flex;gap:14px;align-items:end;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}.area-table-wrap{overflow-x:auto;max-width:100%}.area-edit-table{border-collapse:collapse;min-width:580px;width:100%;font-size:12px}.area-edit-table th,.area-edit-table td{border:1px solid #d4dee7;padding:6px;min-width:130px;vertical-align:middle}.area-edit-table th:nth-child(2),.area-edit-table td:nth-child(2){min-width:205px}.area-edit-table thead{background:#e8f0f7}.area-edit-table input,.area-edit-table select{padding:7px;font-size:12px}.area-edit-table .remove{margin-top:5px;font-size:10px}.area-totals{background:#e5f3e8;font-weight:bold}.area-totals input{font-weight:bold;background:#eef6ef!important}.r-table.area{table-layout:fixed;width:100%;font-size:9px}.r-table.area th{white-space:normal;word-break:normal;overflow-wrap:normal;hyphens:manual;line-height:1.3}.r-table.area td{white-space:normal;word-break:keep-all;overflow-wrap:normal;hyphens:none}.area-editor{min-width:0}
+<style id="embeddedBankFont">.area-actions{display:flex;gap:14px;align-items:end;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}.area-table-wrap{overflow-x:auto;max-width:100%}.area-edit-table{border-collapse:collapse;min-width:580px;width:100%;font-size:12px}.area-edit-table th,.area-edit-table td{border:1px solid #d4dee7;padding:6px;min-width:130px;vertical-align:middle}.area-edit-table th:nth-child(2),.area-edit-table td:nth-child(2){min-width:205px}.area-edit-table thead{background:#e8f0f7}.area-edit-table input,.area-edit-table select{padding:7px;font-size:12px}.area-edit-table .remove{margin-top:5px;font-size:10px}.area-totals{background:#e5f3e8;font-weight:bold}.area-totals input{font-weight:bold;background:#eef6ef!important}.r-table.area{table-layout:fixed;width:100%;font-size:9px}.r-table.area th{white-space:normal;word-break:normal;overflow-wrap:normal;hyphens:manual;line-height:1.3}.r-table.area td{white-space:normal;word-break:keep-all;overflow-wrap:normal;hyphens:none}.area-editor{min-width:0}
 
 /* 1.16 — controle por imagem do enquadramento na folha A4. */
 .preview .figure.image-size-auto .r-img{width:auto;max-width:min(100%,560px);height:auto;max-height:530px;object-fit:contain}
@@ -645,8 +652,38 @@ input[type="button"], input[type="submit"], input[type="reset"],
 .preview .r-table.area-ociosa .ociosa-total-row{font-weight:700;background:#eef4ef}
 @media print{.preview .r-table.area-ociosa{max-width:100%!important}.preview .r-table.area-ociosa th,.preview .r-table.area-ociosa td{padding:3px 4px;overflow-wrap:anywhere!important}}
 
+
+/* v2.37 — coluna de itens, conforme navegação lateral do formulário APV. */
+.parecer-item-sidebar{display:none;min-width:0}
+.parecer-item-sidebar h2{font-size:15px;color:var(--navy);margin:0 0 9px}
+.parecer-item-sidebar nav{display:grid;gap:0}
+.parecer-sidebar-row{min-width:0;padding:8px 0;border-top:1px solid #e2e8f0;display:grid;gap:3px}
+.parecer-sidebar-item{appearance:none;background:none;border:0;padding:0;text-align:left;color:var(--navy);font-weight:600;font-size:12px;line-height:1.35;overflow-wrap:anywhere;cursor:pointer}
+.parecer-sidebar-item:hover,.parecer-sidebar-item.active{text-decoration:underline}
+.parecer-sidebar-item.active{color:#0a63a0}
+.parecer-sidebar-status{justify-self:start;display:inline-flex;align-items:center;gap:5px;padding:2px 4px;background:none;border:0;border-radius:4px;font-size:11px;color:#46596d;text-align:left;cursor:pointer}
+.parecer-sidebar-status:hover{background:#eaf2f8}
+.parecer-sidebar-status::before{content:'';display:block;width:10px;height:10px;border-radius:50%;background:var(--lamp-color);border:1px solid #0002;flex:0 0 10px}
+.parecer-sidebar-status[data-status="vermelho"]{--lamp-color:#e72d2d}
+.parecer-sidebar-status[data-status="amarelo"]{--lamp-color:#f5d522}
+.parecer-sidebar-status[data-status="verde"]{--lamp-color:#16af4c}
+.parecer-sidebar-status[data-status="azul"]{--lamp-color:#167af5}
+.parecer-sidebar-item:focus-visible,.parecer-sidebar-status:focus-visible{outline:2px solid #1673cc;outline-offset:3px}
+@media screen and (min-width:1280px){
+ body:not(.preview-hidden) .layout{grid-template-columns:208px minmax(0,2fr) minmax(0,1fr);gap:14px}
+ body:not(.preview-hidden) .parecer-item-sidebar{display:block}
+}
+@media screen and (min-width:1170px){
+ body.preview-hidden .layout{max-width:1280px;grid-template-columns:208px minmax(0,1fr);gap:14px}
+ body.preview-hidden .parecer-item-sidebar{display:block}
+}
+@media screen{
+ .parecer-item-sidebar{position:sticky;top:87px;align-self:start;max-height:calc(100vh - 109px);overflow:auto;padding:13px;background:#fff;border:1px solid var(--border);border-radius:10px}
+ body.preview-exporting .parecer-item-sidebar{display:none!important}
+}
+@media print{.parecer-item-sidebar{display:none!important}}
 </style>
-<div class="layout"><aside class="editor"><h2>Dados do parecer</h2><p class="hint">Preencha os campos e, quando desejar, clique em “Mostrar prévia” para conferir o relatório. Gere o PDF compacto e salve o BKP completo. Para continuar a edição, abra o arquivo BKP.</p><div id="formGroups"></div><div id="responsaveisEditor"></div><div class="status" id="status" style="color:#42596d"></div></aside><main class="preview"><div class="preview-title"><span class="preview-summary">Prévia paginada • folhas A4</span><span class="preview-help">Clique na imagem para editar • Visualização A4</span></div><article id="report" class="paper"></article></main></div>
+<div class="layout"><aside class="parecer-item-sidebar" aria-label="Itens do formulário"><h2>Itens do formulário</h2><nav id="parecerItemList" aria-label="Navegação pelos itens e respectivos status"></nav></aside><aside class="editor"><h2>Dados do parecer</h2><p class="hint">Preencha os campos e, quando desejar, clique em “Mostrar prévia” para conferir o relatório. Gere o PDF compacto e salve o BKP completo. Para continuar a edição, abra o arquivo BKP.</p><div id="formGroups"></div><div id="responsaveisEditor"></div><div class="status" id="status" style="color:#42596d"></div></aside><main class="preview"><div class="preview-title"><span class="preview-summary">Prévia paginada • folhas A4</span><span class="preview-help">Clique na imagem para editar • Visualização A4</span></div><article id="report" class="paper"></article></main></div>
 <div class="image-edit-overlay" id="imageEditOverlay" role="presentation" hidden>
  <section class="image-edit-dialog" role="dialog" aria-modal="true" aria-labelledby="imageEditTitle">
   <header class="image-edit-titlebar"><h2 id="imageEditTitle">Editar fotografia ou figura</h2><div class="image-edit-window-actions"><button class="image-edit-circle-btn save" type="button" id="editCloseApply" aria-label="Fechar a janela de edição aplicando as alterações" title="Aplicar e fechar">✓</button><button class="image-edit-circle-btn cancel" type="button" id="editCloseDiscard" aria-label="Fechar a janela de edição sem salvar" title="Fechar sem salvar">×</button></div></header>
@@ -985,7 +1022,7 @@ function item4ContatoEditor(){
  return container;
 }
 let data=blank(),handle=null;
-function blank(){const d={versao:'2.35',revisao:'R0',...FIXED_HEADER,dataParecer:new Date().toLocaleDateString('en-CA'),subordinada:'00',dataScap:'',mciCliente:'',numeroQL:'',valorImovel:'',padraoSaa:'',indicadoresItens:{},logradouro:'',numero:'',complemento:'',bairro:'',municipio:'',enderecoUf:'',cep:'',documentos:[],areas:[],areaColunas:[{id:'area_principal',titulo:'Área (m²)'}],areaTerreno:{},areaTotaisEditados:{},qtdPavimentos:0,existeAreaOciosa:false,areaOciosaColunas:[{id:'ociosa_principal',titulo:'Área ociosa (m²)'}],areaOciosaValores:[],areaOciosaTotaisEditados:{},legendasMosaico:{},observacoesResumo:'',dataConsultaInfra4all:'',responsaveisTecnicos:[{matricula:'',nome:''},{matricula:'',nome:''}],benfeitoriasRegistros:[],resumoRManual:false,resumoSManual:false,resumoFManual:false,resumoFValorManual:'',retornoAgencia:'',justificativaRetorno:'',areasSubutilizadasStatus:'',fotos:[],subitensAnalise:[],obrasRegistros:{obrasScap:[],fluxo:[],rede:[],planejamento:[],projetos:[]},historicoEdicao:[],potencialStatus:'',acessibilidadeStatus:'',avcbStatus:'',avcbVigencia:'',locationMapDataUrl:'',locationMapKey:'',locationMapError:'',locationMapSource:'',locationMapCredit:'',locationMapZoom:18,locationMapMode:'streets',locationMapShapes:[],locationMapRenderedUrl:'',locationMapLabelsStatus:'',resumo:SUMMARY_LABELS.map(rotulo=>({rotulo,valor:''}))};ensureSummaryChoices(d);return d}
+function blank(){const d={versao:'2.38',revisao:'R0',...FIXED_HEADER,dataParecer:new Date().toLocaleDateString('en-CA'),subordinada:'00',dataScap:'',mciCliente:'',numeroQL:'',valorImovel:'',padraoSaa:'',indicadoresItens:{},logradouro:'',numero:'',complemento:'',bairro:'',municipio:'',enderecoUf:'',cep:'',documentos:[],areas:[],areaColunas:[{id:'area_principal',titulo:'Área (m²)'}],areaTerreno:{},areaTotaisEditados:{},qtdPavimentos:0,existeAreaOciosa:false,areaOciosaColunas:[{id:'ociosa_principal',titulo:'Área ociosa (m²)'}],areaOciosaValores:[],areaOciosaTotaisEditados:{},legendasMosaico:{},observacoesResumo:'',dataConsultaInfra4all:'',responsaveisTecnicos:[{matricula:'',nome:''},{matricula:'',nome:''}],benfeitoriasRegistros:[],resumoRManual:false,resumoSManual:false,resumoFManual:false,resumoFValorManual:'',retornoAgencia:'',justificativaRetorno:'',areasSubutilizadasStatus:'',fotos:[],subitensAnalise:[],obrasRegistros:{obrasScap:[],fluxo:[],rede:[],planejamento:[],projetos:[]},historicoEdicao:[],potencialStatus:'',acessibilidadeStatus:'',avcbStatus:'',avcbVigencia:'',locationMapDataUrl:'',locationMapKey:'',locationMapError:'',locationMapSource:'',locationMapCredit:'',locationMapZoom:18,locationMapMode:'streets',locationMapShapes:[],locationMapRenderedUrl:'',locationMapLabelsStatus:'',resumo:SUMMARY_LABELS.map(rotulo=>({rotulo,valor:''}))};ensureSummaryChoices(d);return d}
 function example(){let d=blank();Object.assign(d,{dataParecer:'2026-11-06',scap:'90552675426',prefixo:'0938',subordinada:'00',dependencia:'JUNQUEIRÓPOLIS',logradouro:'Praça Álvaro Oliveira Junqueira',numero:'85',complemento:'',bairro:'Centro',municipio:'Junqueirópolis',enderecoUf:'SP',cep:'17890-008',descricao:'Imóvel comercial de três pavimentos (subsolo, térreo e 1º andar).',bemTerreno:'1022124',bemEdificacao:'1022125',perfil:'C',archibus:'SP0000193_001',latitude:'-21.511303',longitude:'-51.435462',retornoAgencia:'SIM',areasSubutilizadasStatus:'SIM',contato:'ANA LUCIA PELEGRINO',cargo:'GER MODULO UA',dataContato:'2026-11-05',relato:'O prédio da Agência está sendo totalmente utilizado pela Agência. Temos no subsolo uma sala de almoxarifado, que está ocupada com alguns móveis e documentos antigos, desde a fusão das Agências no nosso município. No segundo andar temos a sala de suporte que é utilizada diariamente por alguns funcionários e temos também a sala de reuniões.',analise:'Ocupação integral.',mercado:'Liquidez do imóvel é BAIXA (segundo o laudo de avaliações finalidade alienação número 260160120).',potencial:'O laudo 260160120 não apresentou parâmetros construtivos. Não localizado material na internet para definição do potencial construtivo. Prejudicado — existência de edificações de mais de dois pavimentos na região, indicando possível potencial construtivo.',acessibilidade:'Dependência acessível.',avcb:'A dependência não possui AVCB vigente.',padrao:'Varejo 2.0',obrasScap:'90992643012 — Manutenção no telhado: surgimento de goteiras em chuvas fortes.\n90992594670 — Subestação: OS 250161710, envolvendo transformador provisório.',fluxo:'Sem registros relevantes.',rede:'Sem registros relevantes.',planejamento:'Sem registros relevantes.',projetos:'2026-002259 PPCI / AVCB RENOVAÇÃO;\n2026001687 REFORMA DE TELHADO COBERTURA.',benfeitorias:'Sinais de infiltração.',documentos:[['Laudo de Avaliação final. Alienação','260160120','13/10/2026'],['Laudo de Avaliação final. Locação','260160120','13/10/2026'],['Laudo Circunstanciado','260160313','20/10/2026'],['Certidão de inteiro teor','2.001','07/08/2025'],['Certidão Negativa','001080000','2025'],['AVCB - CLCB','-','-'],['Projetos em DWG (mapoteca)','','']].map(x=>({nome:canonicalDoc(x[0]),descricao:[x[1]&&'Registro: '+x[1],x[2]&&'Data: '+x[2]].filter(Boolean).join(' | ')})),areas:[['1º Andar','Banco do Brasil','-','-','400,00','-','408,95','391,24','-','405,00'],['Térreo','Banco do Brasil','-','-','412,90','-','408,95','444,20','-','435,00'],['Subsolo','Banco do Brasil','-','-','135,00','-','130,00','137,30','-','-'],['Construída total','','947,90','947,90','947,90','947,90','947,90','972,74','948,00','-'],['Terreno','','988,00','988,00','-','988,00','988,00','988,00','988,00','988,00']].map(x=>Object.fromEntries(['pavimento','ocupacao',...LEGACY_AREA_KEYS].map((k,i)=>[k,x[i]])))});const vals=['3','988,00 m²','972,74 m²','947,90 m²','972,74 m²','100%','0,00 m²','SIM','-','-','-','-','-','-','-','NÃO','SIM','SIM','SIM','PREJUDICADO','SIM','NÃO','BAIXA'];d.resumo.forEach((x,i)=>x.valor=vals[i]);d.documentos=d.documentos.map(normalizeDocument);setupArea(d,{areas:d.areas});d.potencialStatus='Prejudicado';d.acessibilidadeStatus='Agencia acessível';d.liquidez='BAIXA';d.laudoAlienacaoNumero='260160120';return d}
 function el(tag,attrs={},children=[]){const e=document.createElement(tag);Object.entries(attrs).forEach(([k,v])=>{if(k==='class')e.className=v;else if(k==='text')e.textContent=v;else e.setAttribute(k,v)});children.forEach(c=>e.append(c));return e}
 // Máscaras locais, sem bibliotecas externas. Evitar remonta do formulário a cada tecla.
@@ -1057,7 +1094,7 @@ function normalizeImportedData(parsed){
   }
  }
  // Campos institucionais são imutáveis mesmo nos arquivos de versões anteriores.
- Object.assign(d,FIXED_HEADER);d.versao='2.35';d.revisao=String(parsed.revisao??parsed.numeroRevisao??'R0');
+ Object.assign(d,FIXED_HEADER);d.versao='2.37';d.revisao=String(parsed.revisao??parsed.numeroRevisao??'R0');
  // As preferências de salvamento pertencem ao BKP, não ao conteúdo do parecer ou ao PDF.
  delete d.salvamentoAutomatico;
  d.dataConsultaInfra4all=String(parsed.dataConsultaInfra4all||'');
@@ -1956,6 +1993,65 @@ function photoDropzone(accept,{multiple=true}={}){
  return zone;
 }
 
+// A troca de imagem é isolada das zonas de inserção de novas fotos; sem janela adicional.
+function photoReplacementSquare(item){
+ const zone=el('textarea',{class:'apv-replace-zone',rows:'3','aria-label':'Trocar imagem: selecione e cole com Ctrl+V, ou dê dois cliques para escolher arquivo',title:'Clique e cole (Ctrl+V ou Command+V). Dois cliques para escolher nova imagem.',placeholder:'Trocar\nCtrl+V\n2 cliques',spellcheck:'false'});
+ const picker=el('input',{type:'file',accept:'image/*',hidden:'',tabindex:'-1','aria-hidden':'true'});
+ picker.style.display='none';
+ const feedback=el('div',{class:'apv-replace-feedback'});feedback.hidden=true;
+ const message=el('div',{role:'status','aria-live':'polite'});
+ const actions=el('div',{class:'apv-replace-actions'});actions.hidden=true;
+ const apply=el('button',{type:'button',class:'small-btn',text:'Substituir'});
+ const cancel=el('button',{type:'button',class:'remove',text:'Cancelar'});
+ actions.append(apply,cancel);feedback.append(message,actions,picker);
+ let busy=false,pending=null;
+ const tell=(text,confirmation=false)=>{message.textContent=text;feedback.hidden=!text;actions.hidden=!confirmation;};
+ const clear=()=>{pending=null;tell('');};
+ const attached=()=>zone.isConnected&&data.fotos.includes(item);
+ const commit=(src,previous)=>{
+  if(!attached()||item.src!==previous){clear();return;}
+  const refocus=document.activeElement===zone||actions.contains(document.activeElement);
+  item.src=src;delete item.originalSrc;delete item.annotationBase;delete item.drawingLayers;delete item.larguraImagemPx;delete item.alturaImagemPx;
+  clear();renderReport();renderEditor();status('Imagem substituída.');
+  if(refocus){const index=data.fotos.indexOf(item);document.querySelector('[data-photo-index="'+index+'"] .apv-replace-zone')?.focus({preventScroll:true});}
+ };
+ const accept=async blob=>{
+  if(!attached()||busy||!blob)return;
+  clear();
+  if(!blob.type?.startsWith('image/')){tell('Selecione ou copie um arquivo de imagem.');return;}
+  if(blob.size>12*1024*1024){tell('Imagem muito grande. Escolha uma imagem de até 12 MB.');return;}
+  const previous=item.src;
+  busy=true;zone.setAttribute('aria-busy','true');tell('Carregando imagem...');
+  try{
+   const src=await compressImage(blob);if(!attached()||item.src!==previous){clear();return;}
+   if(item.drawingLayers?.length||item.annotationBase||item.originalSrc){
+    pending={src,previous};tell('A troca removerá as edições gráficas da imagem anterior. Deseja continuar?',true);return;
+   }
+   commit(src,previous);
+  }catch(e){tell('Falha ao carregar imagem: '+e.message);}
+  finally{busy=false;zone.removeAttribute('aria-busy');}
+ };
+ const choose=()=>{if(!busy){picker.value='';picker.click();}};
+ zone.addEventListener('click',()=>zone.focus());
+ zone.addEventListener('dblclick',event=>{event.preventDefault();event.stopPropagation();choose();});
+ zone.addEventListener('keydown',event=>{
+  if(event.key==='Enter'&&!event.repeat){event.preventDefault();choose();}
+ });
+ zone.addEventListener('input',()=>{zone.value='';});
+ zone.addEventListener('drop',event=>{event.preventDefault();event.stopPropagation();});
+ zone.addEventListener('paste',event=>{
+  // Impedir que a colagem dispare o adicionador de imagens do item pai.
+  event.preventDefault();event.stopPropagation();zone.value='';
+  if(busy)return;
+  const items=Array.from(event.clipboardData?.items||[]).filter(x=>x.kind==='file'&&x.type.startsWith('image/')).map(x=>x.getAsFile()).filter(Boolean);
+  const imgs=items.length?items:Array.from(event.clipboardData?.files||[]).filter(x=>x.type.startsWith('image/'));
+  if(imgs.length)accept(imgs[0]);else tell('Nenhuma imagem encontrada na área de transferência.');
+ });
+ picker.addEventListener('change',()=>{const file=picker.files?.[0];picker.value='';if(file)accept(file);});
+ apply.onclick=()=>{if(pending&&!busy)commit(pending.src,pending.previous);};
+ cancel.onclick=()=>{clear();zone.focus();};
+ return {zone,feedback};
+}
 function editorRow(type,item,index,group){const div=el('div',{class:'repeat-item'});div.dataset.recordType=type;div.dataset.recordIndex=String(index);if(type==='photos')div.dataset.photoIndex=String(data.fotos.indexOf(item));const h=el('div',{class:'repeat-head'});h.append(el('span',{text:(type==='photos'?'Imagem':type==='summary'?'Linha':'Registro')+' '+(index+1)}));const rm=el('button',{class:'remove',type:'button',text:'Excluir'});rm.onclick=()=>{if(type==='photos')data.fotos.splice(data.fotos.indexOf(item),1);else data[type==='documents'?'documentos':type==='areas'?'areas':'resumo'].splice(index,1);renderEditor();renderReport()};if(type==='photos'){for(const [delta,buttonText] of [[-1,'↑ Mover'],[1,'↓ Mover']]){const shift=el('button',{class:'small-btn',type:'button',text:buttonText});shift.style.cssText='margin-left:5px;padding:4px 7px;font-size:11px';const subset=data.fotos.filter(x=>x.group===item.group),loc=subset.indexOf(item);shift.disabled=loc+delta<0||loc+delta>=subset.length;shift.onclick=()=>{const neighbor=subset[loc+delta],a=data.fotos.indexOf(item),b=data.fotos.indexOf(neighbor);if(a<0||b<0)return;[data.fotos[a],data.fotos[b]]=[data.fotos[b],data.fotos[a]];renderEditor();renderReport()};h.append(shift)}}h.append(rm);div.append(h);const g=el('div',{class:'repeat-fields'});let keys=[],labels=[];if(type==='documents'){keys=['nome','descricao'];labels=['Documentação','Descrição']}if(type==='summary'){keys=['rotulo','valor'];labels=['Indicador','Valor']}if(type==='photos'){keys=['legenda','fonte','anotacoes'];labels=['Legenda','Fonte / data','Anotações da imagem']}
 keys.forEach((k,i)=>{const f=field(k,labels[i],type==='documents'?(k==='nome'?'document-select':'textarea'):(k==='anotacoes'?'textarea':'text'),item);if(type==='summary'&&k==='valor'&&[SUMMARY_LABELS[0],SUMMARY_LABELS[22],SUMMARY_LABELS[19],SUMMARY_LABELS[16]].includes(item.rotulo)){const control=f.querySelector('input');if(control){control.readOnly=true;control.title='Preenchimento automático com os dados dos itens 2 e 6';control.style.background='#e8eff4'}}g.append(f)});
 if(type==='photos'){
@@ -1967,32 +2063,15 @@ if(type==='photos'){
   const edit=el('button',{type:'button',class:'image-edit-btn image-edit-icon',title:'Editar figura','aria-label':'Editar figura'});
   edit.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L9 17l-4 1 1-4Z"/><path d="m14.5 5.5 4 4"/></svg>';
   edit.onclick=()=>openImageEditor(item);
-  const replace=el('button',{type:'button',class:'image-edit-btn image-edit-icon',title:'Trocar imagem','aria-label':'Trocar imagem'});
-  replace.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8V3m0 5h5m-5 0 2.5-2.5A8 8 0 0 1 19 7m2 9v5m0-5h-5m5 0-2.5 2.5A8 8 0 0 1 5 17"/></svg>';
-  const picker=el('input',{type:'file',accept:'image/*',hidden:'',tabindex:'-1','aria-hidden':'true',class:'photo-replace-picker'});
-  picker.style.display='none';
-  replace.onclick=()=>{picker.value='';picker.click()};
-  picker.onchange=async()=>{
-   const file=picker.files[0];picker.value='';if(!file)return;
-   if(file.type&&!file.type.startsWith('image/')){alert('Escolha um arquivo de imagem.');return}
-   if(file.size>12*1024*1024){alert('Imagem muito grande. Escolha imagem de até 12 MB.');return}
-   replace.disabled=true;edit.disabled=true;
-   try{
-    const src=await compressImage(file);if(!data.fotos.includes(item))return;
-    if((item.drawingLayers?.length||item.annotationBase||item.originalSrc)&&!confirm('A troca removerá as edições gráficas da imagem anterior. Continuar?'))return;
-    item.src=src;delete item.originalSrc;delete item.annotationBase;delete item.drawingLayers;
-    renderReport();renderEditor();status('Imagem substituída.');
-   }catch(e){alert('Falha ao carregar imagem: '+e.message)}
-   finally{replace.disabled=false;edit.disabled=false}
-  };
-  preview.append(im,edit,replace,picker);imgbox.append(preview);
+  const replacement=photoReplacementSquare(item);
+  preview.append(im,replacement.zone,edit);imgbox.append(preview,replacement.feedback);
  }else{
   // Preserve the ability to fill an empty image record in an older BKP.
   const accept=async files=>{const file=files[0];if(!file)return;
    if(file.size>12*1024*1024){alert('Imagem muito grande. Escolha imagem de até 12 MB.');return}
    try{
     const src=await compressImage(file);if(!data.fotos.includes(item))return;
-    item.src=src;delete item.originalSrc;delete item.annotationBase;delete item.drawingLayers;
+    item.src=src;delete item.originalSrc;delete item.annotationBase;delete item.drawingLayers;delete item.larguraImagemPx;delete item.alturaImagemPx;
     renderReport();renderEditor();
    }catch(e){alert('Falha ao carregar imagem: '+e.message)}
   };
@@ -2278,27 +2357,69 @@ function renderResponsaveisEditor(){
 }
 const groupOpenState={};
 const ITEM_LIGHT_COLORS=['vermelho','amarelo','verde','azul'];
-function makeItemStatusLight(groupIndex,groupTitle){
+const PARECER_ITEM_STATUS_LABELS={vermelho:'Pendente',amarelo:'Em preenchimento',verde:'Concluído',azul:'Revisado'};
+let parecerSidebarActiveKey='';
+function currentItemStatus(key){
+ return ITEM_LIGHT_COLORS.includes(data.indicadoresItens?.[key])?data.indicadoresItens[key]:'vermelho';
+}
+function syncItemStatusLight(button){
+ const key=button.dataset.statusKey,groupTitle=button.dataset.statusTitle;
+ const cor=currentItemStatus(key);
+ const proxima=ITEM_LIGHT_COLORS[(ITEM_LIGHT_COLORS.indexOf(cor)+1)%ITEM_LIGHT_COLORS.length];
+ button.dataset.status=cor;
+ if(button.classList.contains('parecer-sidebar-status'))button.textContent=PARECER_ITEM_STATUS_LABELS[cor];
+ button.setAttribute('aria-label',`Indicador do item ${groupTitle}: ${PARECER_ITEM_STATUS_LABELS[cor]} (${cor}). Clique para mudar para ${PARECER_ITEM_STATUS_LABELS[proxima]}.`);
+ button.title=`Status: ${PARECER_ITEM_STATUS_LABELS[cor]}. Clique para mudar para ${PARECER_ITEM_STATUS_LABELS[proxima]}.`;
+}
+function makeItemStatusLight(groupIndex,groupTitle,sidebar=false){
  const key=String(groupIndex);
- const button=el('button',{type:'button',class:'item-status-lamp'});
- function syncLight(){
-  const cor=ITEM_LIGHT_COLORS.includes(data.indicadoresItens?.[key])?data.indicadoresItens[key]:'vermelho';
-  const proxima=ITEM_LIGHT_COLORS[(ITEM_LIGHT_COLORS.indexOf(cor)+1)%ITEM_LIGHT_COLORS.length];
-  button.dataset.status=cor;
-  button.setAttribute('aria-label',`Indicador do item ${groupTitle}: ${cor}. Clique para mudar para ${proxima}.`);
-  button.title=`Indicador: ${cor}. Clique para mudar para ${proxima}.`;
- }
+ const button=el('button',{type:'button',class:sidebar?'parecer-sidebar-status':'item-status-lamp'});
+ button.dataset.statusKey=key;button.dataset.statusTitle=groupTitle;
  button.addEventListener('click',event=>{
-  // Um clique na luz não deve recolher/expandir o título de <details>.
   event.preventDefault();event.stopPropagation();
-  const atual=ITEM_LIGHT_COLORS.includes(data.indicadoresItens?.[key])?data.indicadoresItens[key]:'vermelho';
+  const atual=currentItemStatus(key);
   const proxima=ITEM_LIGHT_COLORS[(ITEM_LIGHT_COLORS.indexOf(atual)+1)%ITEM_LIGHT_COLORS.length];
   data.indicadoresItens??={};data.indicadoresItens[key]=proxima;
-  syncLight();trackChanges();
+  document.querySelectorAll('[data-status-key="'+key+'"]').forEach(syncItemStatusLight);
+  trackChanges();
  });
- // O clique no botão não pode iniciar a alternância de <summary>.
  button.addEventListener('dblclick',event=>{event.preventDefault();event.stopPropagation()});
- syncLight();return button;
+ syncItemStatusLight(button);return button;
+}
+function openParecerSidebarItem(key){
+ const details=key==='responsaveis'?document.querySelector('#responsaveisEditor details.responsaveis-panel'):
+  document.querySelector('#formGroups details.group[data-group-index="'+key+'"]');
+ if(!details)return;
+ details.open=true;
+ if(key==='responsaveis')responsaveisOpenState=true;else groupOpenState[key]=true;
+ parecerSidebarActiveKey=key;
+ document.querySelectorAll('.parecer-sidebar-item').forEach(btn=>{
+  const active=btn.dataset.groupKey===key;
+  btn.classList.toggle('active',active);
+  if(active)btn.setAttribute('aria-current','true');else btn.removeAttribute('aria-current');
+ });
+ const expandBtn=document.getElementById('expandAllBtn');
+ if(expandBtn)expandBtn.textContent=[...document.querySelectorAll('#formGroups > details.group,#responsaveisEditor > details.responsaveis-panel')].every(d=>d.open)?'Recolher todos os itens':'Abrir todos os itens';
+ requestAnimationFrame(()=>{
+  if(!details.isConnected)return;
+  const editor=details.closest('.editor');
+  if(editor&&editor.scrollHeight>editor.clientHeight+4&&getComputedStyle(editor).overflowY==='auto'){
+   editor.scrollTo({top:editor.scrollTop+details.getBoundingClientRect().top-editor.getBoundingClientRect().top-12,behavior:'smooth'});
+  }else details.scrollIntoView({block:'start',inline:'nearest',behavior:'smooth'});
+ });
+}
+function renderParecerItemSidebar(){
+ const list=document.getElementById('parecerItemList');if(!list)return;
+ list.replaceChildren();
+ const entries=FIELD_GROUPS.map((g,i)=>[String(i),g.title]);entries.push(['responsaveis','Responsáveis pelo parecer']);
+ for(const [key,title] of entries){
+  const row=el('div',{class:'parecer-sidebar-row'});
+  const item=el('button',{type:'button',class:'parecer-sidebar-item',text:title});
+  item.dataset.groupKey=key;
+  if(parecerSidebarActiveKey===key){item.classList.add('active');item.setAttribute('aria-current','true');}
+  item.addEventListener('click',()=>openParecerSidebarItem(key));
+  row.append(item,makeItemStatusLight(key,title,true));list.append(row);
+ }
 }
 function renderEditor(){const scrollState=captureScrollPosition();syncSummaryFields();renderResponsaveisEditor();const root=document.getElementById('formGroups');
  [...root.querySelectorAll(':scope > details.group')].forEach(d=>{if(d.dataset.groupIndex!==undefined)groupOpenState[d.dataset.groupIndex]=d.open});
@@ -2351,6 +2472,7 @@ function renderEditor(){const scrollState=captureScrollPosition();syncSummaryFie
  }
  inner.append(list)}details.append(inner);root.append(details)})
  const ed=root.closest('.editor');if(ed)ed.scrollTop=oldScroll;restoreScrollPosition(scrollState);const expandBtn=document.getElementById('expandAllBtn');if(expandBtn)expandBtn.textContent=[...root.querySelectorAll(':scope > details.group')].every(d=>d.open)?'Recolher todos os itens':'Abrir todos os itens';
+ renderParecerItemSidebar();
 }
 // Histórico registrado junto aos dados dentro do PDF. Imagens são representadas no histórico apenas por metadados.
 let lastTracked=null;
@@ -3604,7 +3726,7 @@ galleryReport.addEventListener('load',e=>{
 function compressImage(file){return new Promise((resolve,reject)=>{const img=new Image(),url=URL.createObjectURL(file);img.onload=()=>{try{const scale=Math.min(1,1800/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale));c.getContext('2d').drawImage(img,0,0,c.width,c.height);resolve(c.toDataURL('image/jpeg',0.82))}catch(e){reject(e)}finally{URL.revokeObjectURL(url)}};img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('Formato de imagem não suportado'))};img.src=url})}
 // Arquivo BKP: JSON textual completo (inclui fotografias Base64, originais, camadas,
 // histórico, mapa e parâmetros do parecer). Somente o BKP permite recuperar a edição.
-function exportableParecerData(){const snapshot={...data,versao:'2.35',locationMapZoom:18};delete snapshot.locationMapError;return snapshot}
+function exportableParecerData(){const snapshot={...data,versao:'2.38',locationMapZoom:18};delete snapshot.locationMapError;return snapshot}
 function backupFileName(){return pdfFileBase().replace(/\.pdf$/i,'.bkp')}
 function backupAutosaveSettings(){
  // O nome da pasta pode ser serializado; a permissão de escrita e o handle não podem.
@@ -3992,13 +4114,12 @@ async function autoInit(){
  // Cada nova abertura da página começa desativada, independentemente da preferência anterior.
  autoState.enabled=false;autoState.lastRun='';
  autoState.initDone=true;autoRenderSettings();autoSchedule();
- showExitRecoveryBanner().catch(error=>console.warn('Falha ao verificar recuperação',error));
 }
 // v2.31 — Proteção ao fechar a aba ou o navegador.
 // Downloads disparados durante beforeunload/pagehide NÃO são garantidos pelo navegador.
 // A recuperação interna é salva antecipadamente, fora do evento de fechamento.
 let exitRecoveryTimer=null,exitRecoveryWrites=Promise.resolve(),exitDirty=false;
-let exitDownloadAttempted=false,exitRecoveredRecord=null;
+let exitDownloadAttempted=false;
 function exitHasUsefulForm(){
  if(exitDirty)return true;
  if((data.fotos||[]).length||(data.documentos||[]).length)return true;
@@ -4037,28 +4158,18 @@ function attemptExitBackupDownload(){
   return true; // Solicitação de download, não comprovação de arquivo gravado.
  }catch(error){console.warn('O navegador não permitiu iniciar o download ao sair',error);return false;}
 }
-function hideExitRecoveryBanner(){autoUI('exitRecoveryBanner').hidden=true;}
-async function showExitRecoveryBanner(){
- if(!autoState.dbAvailable)return;
- try{
-  const stored=await autoReadLatest();
-  if(!stored?.blob||!stored.savedAt)return;
-  exitRecoveredRecord=stored;
-  const when=new Date(stored.savedAt).toLocaleString('pt-BR');
-  autoUI('exitRecoveryMessage').textContent='Cópia local do formulário disponível ('+when+'). Você pode recuperá-la ou baixar o BKP.';
-  autoUI('exitRecoveryBanner').hidden=false;
- }catch(error){console.warn('Não foi possível consultar a última cópia local',error)}
-}
 async function restoreExitRecovery(){
- const record=exitRecoveredRecord;
- if(!record?.blob)return;
+ let record;
+ try{record=await autoReadLatest()}catch(error){autoNotice('Não foi possível consultar a recuperação local: '+error.message);return;}
+ if(!record?.blob){autoNotice('Não há cópia local disponível neste navegador.');return;}
  if(!confirm('Recuperar a cópia local de '+new Date(record.savedAt).toLocaleString('pt-BR')+'? Os dados atuais serão substituídos.'))return;
  try{
   const parsed=JSON.parse(await record.blob.text());
   if(!parsed||!Array.isArray(parsed.fotos)||!Array.isArray(parsed.resumo)||!Array.isArray(parsed.documentos))throw Error('Cópia inválida.');
   data=normalizeImportedData(parsed);handle=null;autoDisableForOpenedForm();autoRestoreBackupSettings(parsed);
   Object.keys(groupOpenState).forEach(k=>delete groupOpenState[k]);
-  resetTracking();renderEditor();renderReport();hideExitRecoveryBanner();scheduleExitRecovery();
+  resetTracking();renderEditor();renderReport();scheduleExitRecovery();
+  autoNotice('Cópia local recuperada com fotografias, anotações e campos.');
   status('Cópia local recuperada com fotografias, anotações e campos.');
  }catch(error){console.error(error);alert('Não foi possível recuperar o formulário: '+error.message)}
 }
@@ -4074,11 +4185,14 @@ document.addEventListener('input',e=>{if(e.target.closest?.('.editor'))scheduleE
 document.addEventListener('change',e=>{if(e.target.closest?.('.editor'))scheduleExitRecovery();},true);
 document.addEventListener('paste',e=>{if(e.target.closest?.('.editor'))scheduleExitRecovery();},true);
 document.addEventListener('pointerup',e=>{if(e.target.closest?.('#report,.image-edit-dialog'))scheduleExitRecovery();},false);
-autoUI('exitRecoveryDismiss').onclick=hideExitRecoveryBanner;
-autoUI('exitRecoveryRestore').onclick=restoreExitRecovery;
-autoUI('exitRecoveryDownload').onclick=()=>{
- if(!exitRecoveredRecord?.blob)return;
- download(exitRecoveredRecord.blob,exitRecoveredRecord.filename||'recuperacao.bkp');
+autoUI('localRecoveryRestore').onclick=restoreExitRecovery;
+autoUI('localRecoveryDownload').onclick=async()=>{
+ try{
+  const record=await autoReadLatest();
+  if(!record?.blob){autoNotice('Não há cópia local disponível neste navegador.');return;}
+  download(record.blob,record.filename||'recuperacao.bkp');
+  autoNotice('Download da última cópia local solicitado. Confirme a conclusão na pasta Downloads.');
+ }catch(error){autoNotice('Não foi possível baixar a cópia local: '+error.message);}
 };
 autoUI('backupBeforeClose').onclick=()=>{
  saveBackup();
@@ -4681,7 +4795,7 @@ async function savePdfByBrowser(){
  }
 }
 document.getElementById('pdfBtn').onclick=savePdfByBrowser;
-document.getElementById('newBtn').onclick=()=>{if(confirm('Criar novo relatório? Clique em Baixar BackUp para conservar os dados no BKP antes de criar um novo parecer.')){data=blank();exitDirty=false;handle=null;autoDisableForOpenedForm();locationMapEditIndex=-1;locationMapEditDrag=null;locationMapDrawMode=false;locationMapDrawState=null;Object.keys(groupOpenState).forEach(k=>delete groupOpenState[k]);resetTracking();renderEditor();renderReport();status('Novo parecer iniciado.')}};
+document.getElementById('newBtn').onclick=()=>{if(confirm('Criar novo relatório? Clique em Baixar BackUp para conservar os dados no BKP antes de criar um novo parecer.')){data=blank();exitDirty=false;handle=null;autoDisableForOpenedForm();locationMapEditIndex=-1;locationMapEditDrag=null;locationMapDrawMode=false;locationMapDrawState=null;Object.keys(groupOpenState).forEach(k=>delete groupOpenState[k]);parecerSidebarActiveKey='';resetTracking();renderEditor();renderReport();status('Novo parecer iniciado.')}};
 renderEditor();renderReport();fitPreviewWidth();
 autoInit().catch(error=>{console.error(error);autoNotice('Não foi possível inicializar o salvamento automático: '+error.message)});
 window.addEventListener('resize',fitPreviewWidth);
